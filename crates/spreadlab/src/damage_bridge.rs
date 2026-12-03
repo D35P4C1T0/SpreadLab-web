@@ -25,6 +25,7 @@ pub struct DamageBenchmark {
     pub fairy_aura: bool,
     pub attacker_boosts: Option<Boosts>,
     pub defender_boosts: Option<Boosts>,
+    pub attacker_hp_percent: Option<f32>,
     pub defender_current_hp: Option<u16>,
 }
 
@@ -44,6 +45,7 @@ impl DamageBenchmark {
             fairy_aura: false,
             attacker_boosts: None,
             defender_boosts: None,
+            attacker_hp_percent: None,
             defender_current_hp: None,
         }
     }
@@ -74,6 +76,15 @@ pub(crate) fn prepare_benchmark(
     }
     if let Some(boosts) = benchmark.defender_boosts {
         defender.boosts = boosts;
+    }
+    if let Some(hp_percent) = benchmark.attacker_hp_percent {
+        if hp_percent.is_finite() && hp_percent < 100.0 {
+            let stats = damage_calc::calculate_stats(&attacker, Ruleset::Champions)
+                .map_err(|error| BridgeError::Damage(error.to_string()))?;
+            attacker.current_hp = Some(crate::optimize::current_hp_from_percent(
+                stats.hp, hp_percent,
+            ));
+        }
     }
     if let Some(current_hp) = benchmark.defender_current_hp {
         defender.current_hp = Some(current_hp);

@@ -1301,6 +1301,9 @@ struct FieldForm {
     #[serde(default)]
     #[serde(deserialize_with = "de_bool")]
     defender_friend_guard: bool,
+    #[serde(default = "default_hp_percent")]
+    #[serde(deserialize_with = "de_f32")]
+    attacker_hp_percent: f32,
     #[serde(default)]
     #[serde(deserialize_with = "de_i8")]
     attacker_attack: i8,
@@ -1446,6 +1449,7 @@ impl FieldForm {
             "defender_light_screen": self.defender_light_screen,
             "defender_aurora_veil": self.defender_aurora_veil,
             "defender_friend_guard": self.defender_friend_guard,
+            "attacker_hp_percent": self.attacker_hp_percent,
             "attacker_boosts": {
                 "attack": self.attacker_attack,
                 "defense": self.attacker_defense,
@@ -2644,6 +2648,41 @@ mod tests {
             with_stone["summary"]["max_damage"].as_u64().unwrap() * 2
                 <= without_stone["summary"]["max_damage"].as_u64().unwrap() + 1,
             "holding Floettite must keep Acrobatics at 55 BP instead of 110 BP"
+        );
+    }
+
+    #[tokio::test]
+    async fn attacker_hp_percent_affects_defensive_survival_damage() {
+        let state = AppState::new(Arc::new(ChampionsData::load().unwrap()));
+        let calc_for_hp = |attacker_hp_percent: f32| {
+            let state = state.clone();
+            async move {
+                let request: api::HpDefSurvivalRequest = from_value(json!({
+                    "attacker_set": "Regidrago\nAbility: Dragon’s Maw\nModest Nature\nSPs: 32 SpA\n- Dragon Energy",
+                    "defender_set": "Kingambit\nAbility: Defiant\nAdamant Nature",
+                    "move_name": "Dragon Energy",
+                    "move_times_affected": 0,
+                    "max_ko_chance": 0.125,
+                    "hp_percent": 100.0,
+                    "optimize_nature": false,
+                    "limit": 1,
+                    "field": {
+                        "format": "Doubles",
+                        "attacker_hp_percent": attacker_hp_percent
+                    }
+                }))
+                .unwrap();
+                api_survive(State(state), Json(request)).await.unwrap().0
+            }
+        };
+
+        let full = calc_for_hp(100.0).await;
+        let half = calc_for_hp(50.0).await;
+        let full_max = full["best"]["result"]["max_damage"].as_u64().unwrap();
+        let half_max = half["best"]["result"]["max_damage"].as_u64().unwrap();
+        assert!(
+            half_max < full_max,
+            "50% attacker HP should reduce Dragon Energy damage ({half_max} vs {full_max})"
         );
     }
 }

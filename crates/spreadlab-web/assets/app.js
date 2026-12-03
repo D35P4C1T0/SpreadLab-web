@@ -526,9 +526,11 @@ function renderTypes(card, name) {
   if (!target) return;
   const types = speciesTypes[normalizeName(name)] || speciesTypes[normalizeName(megaAlias(name))] || [];
   if (!types.length) {
+    delete card.dataset.primaryType;
     target.innerHTML = `<span class="type type-unknown">Unknown</span>`;
     return;
   }
+  card.dataset.primaryType = String(types[0]).toLowerCase().replace(/[^a-z0-9]+/g, "-");
   target.innerHTML = types.map((type) => pokemonTypeIcon(type)).join("");
 }
 
@@ -591,10 +593,10 @@ function syncRawEditorValue(editor) {
 function applyNatureClasses(card) {
   const nature = card.querySelector("[data-card-nature]")?.value || "Hardy";
   const [boost, nerf] = natureEffects[nature] || [];
-  card.querySelectorAll("[data-sp-key], [data-preview-sp]").forEach((input) => {
-    const stat = input.dataset.spKey || input.dataset.previewSp;
-    input.classList.toggle("nature-boost", stat === boost);
-    input.classList.toggle("nature-nerf", stat === nerf);
+  card.querySelectorAll("[data-sp-key], [data-preview-sp], [data-stat-label]").forEach((node) => {
+    const stat = node.dataset.spKey || node.dataset.previewSp || node.dataset.statLabel;
+    node.classList.toggle("nature-boost", stat === boost);
+    node.classList.toggle("nature-nerf", stat === nerf);
   });
 }
 
@@ -654,24 +656,52 @@ function initSpBoxes() {
       autoRun();
     });
   });
+
+  document.querySelectorAll("[data-sp-slider]").forEach((slider) => {
+    slider.addEventListener("input", () => {
+      const card = slider.closest("[data-set-card]");
+      const key = slider.dataset.spSlider;
+      const input = card?.querySelector(`[data-sp-key="${key}"]`);
+      if (!card || !input) return;
+      input.value = slider.value;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+
+  document.querySelectorAll("[data-sp-max]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest("[data-set-card]");
+      const key = button.dataset.spMax;
+      const input = card?.querySelector(`[data-sp-key="${key}"]`);
+      if (!card || !input) return;
+      input.value = Number(input.value || 0) >= 32 ? "0" : "32";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
 }
 
 function initBoostBoxes() {
   document.querySelectorAll("[data-boost-key]").forEach((input) => {
-    input.addEventListener("input", () => {
+    const commit = () => {
       delete input.dataset.auto;
       delete input.dataset.base;
       if (input.value === "" || input.value === "-") return;
       input.value = Math.max(-6, Math.min(6, Number(input.value || 0)));
+      syncStatPresentation();
       saveState();
       autoRun();
-    });
-    input.addEventListener("blur", () => {
-      const parsed = Number(input.value);
-      input.value = Number.isFinite(parsed) ? Math.max(-6, Math.min(6, parsed)) : 0;
-      saveState();
-      autoRun();
-    });
+    };
+    input.addEventListener("change", commit);
+    if (input.tagName !== "SELECT") {
+      input.addEventListener("input", commit);
+      input.addEventListener("blur", () => {
+        const parsed = Number(input.value);
+        input.value = Number.isFinite(parsed) ? Math.max(-6, Math.min(6, parsed)) : 0;
+        syncStatPresentation();
+        saveState();
+        autoRun();
+      });
+    }
   });
 }
 
@@ -994,7 +1024,7 @@ function deleteMoveFromAttackerSet(moveName) {
 }
 
 function initPersistentInputs() {
-  document.querySelectorAll('[name="hp_percent"], [name="max_ko_chance"], [name="min_ko_chance"], [name="limit"], [name="hit_goal"], [data-move-effect-count]').forEach((input) => {
+  document.querySelectorAll('[name="attacker_hp_percent"], [name="hp_percent"], [name="max_ko_chance"], [name="min_ko_chance"], [name="limit"], [name="hit_goal"], [data-move-effect-count]').forEach((input) => {
     input.addEventListener("input", () => {
       saveState();
       autoRun();
@@ -1407,6 +1437,9 @@ function initSwap() {
     const attackerToggle = attacker.closest("[data-set-card]").querySelector("[data-ability-toggle]");
     const defenderToggle = defender.closest("[data-set-card]").querySelector("[data-ability-toggle]");
     [attackerToggle.checked, defenderToggle.checked] = [defenderToggle.checked, attackerToggle.checked];
+    const attackerHp = document.querySelector('[name="attacker_hp_percent"]');
+    const defenderHp = document.querySelector('[name="hp_percent"]');
+    if (attackerHp && defenderHp) [attackerHp.value, defenderHp.value] = [defenderHp.value, attackerHp.value];
     delete attacker.closest("[data-set-card]")?.dataset.activeSavedSet;
     delete defender.closest("[data-set-card]")?.dataset.activeSavedSet;
     syncRawEditor(attacker);
@@ -1438,7 +1471,8 @@ function fieldPayload() {
     helping_hand: checked("helping_hand"), attacker_tailwind: false,
     defender_tailwind: false, defender_reflect: checked("defender_reflect"),
     defender_light_screen: checked("defender_light_screen"), defender_aurora_veil: checked("defender_aurora_veil") && value("weather") === "Snow",
-    defender_friend_guard: checked("defender_friend_guard"), attacker_boosts: boosts("attacker"), defender_boosts: boosts("defender"),
+    defender_friend_guard: checked("defender_friend_guard"), attacker_hp_percent: number("attacker_hp_percent", 100),
+    attacker_boosts: boosts("attacker"), defender_boosts: boosts("defender"),
   };
 }
 
@@ -1529,6 +1563,7 @@ function collectState() {
     defenderTypes: cardTypes("defender"),
     move: document.querySelector('[name="move_name"]')?.value || "",
     moveTimesAffected: document.querySelector('[name="move_times_affected"]')?.value || "0",
+    attackerHpPercent: fieldInput('[name="attacker_hp_percent"]')?.value || "100",
     hpPercent: fieldInput('[name="hp_percent"]')?.value || "100",
     maxKo: fieldInput('[name="max_ko_chance"]')?.value || "2",
     minKo: fieldInput('[name="min_ko_chance"]')?.value || "16",
@@ -1573,6 +1608,7 @@ function restoreState() {
     setValue('[data-set-card="defender"] .raw-editor', state.defender);
     setValue('[name="move_name"]', state.move);
     setValue('[name="move_times_affected"]', state.moveTimesAffected);
+    setValue('[name="attacker_hp_percent"]', state.attackerHpPercent);
     setValue('[name="hp_percent"]', state.hpPercent);
     setValue('[name="max_ko_chance"]', normalizeKoRollValue(state.maxKo, 2));
     setValue('[name="min_ko_chance"]', normalizeKoRollValue(state.minKo, 16));
@@ -1683,14 +1719,20 @@ function invalidateWorkflow() {
   invalidateApplyActions();
 }
 
+function rankingsPanel() {
+  return document.querySelector("[data-rankings-panel]");
+}
+
 // Once inputs change the displayed rows no longer describe the current set, so
 // their apply actions must be inert until fresh results arrive.
 function invalidateApplyActions() {
   currentResultContext = null;
-  resultsPanel()?.querySelectorAll("[data-apply-index]").forEach((button) => {
-    button.disabled = true;
-    button.setAttribute("aria-disabled", "true");
-  });
+  for (const container of [resultsPanel(), rankingsPanel()]) {
+    container?.querySelectorAll("[data-apply-index]").forEach((button) => {
+      button.disabled = true;
+      button.setAttribute("aria-disabled", "true");
+    });
+  }
 }
 
 function isLoadingCalculation() {
@@ -1703,19 +1745,19 @@ function resultSkeletonMarkup() {
   const bar = (classes = "") => `<span class="skeleton-bar ${classes}" aria-hidden="true"></span>`;
   const stats = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"]
     .map((label) => `<div class="skeleton-stat"><span>${label}</span>${bar("skeleton-value")}</div>`).join("");
-  const rows = Array.from({ length: 6 }, () => `<div class="skeleton-row" aria-hidden="true">${bar("skeleton-rank")}${bar("skeleton-nature")}${bar("skeleton-spread")}${bar("skeleton-score")}${bar("skeleton-score")}</div>`).join("");
   return `<div class="results-skeleton" data-results-skeleton aria-hidden="true">
-  <div class="skeleton-head"><b>Results</b><span class="skeleton-status"><i></i>Calculating…</span></div>
-  <div class="skeleton-card skeleton-damage">
-    <div class="skeleton-summary"><div>${bar("skeleton-caption")}${bar("skeleton-figure")}${bar("skeleton-percent")}</div><div>${bar("skeleton-caption")}${bar("skeleton-secondary")}</div><div>${bar("skeleton-caption")}${bar("skeleton-secondary")}</div></div>
-    <div class="skeleton-meter-slot">${bar("skeleton-meter")}</div>
-    <div class="skeleton-rolls-slot">${bar("skeleton-rolls")}</div>
-  </div>
-  <div class="skeleton-table"><h2>All results</h2><div class="skeleton-table-body"><div class="skeleton-row skeleton-table-head" aria-hidden="true">${bar("skeleton-caption")}${bar("skeleton-caption")}${bar("skeleton-caption")}${bar("skeleton-caption")}${bar("skeleton-caption")}</div>${rows}</div></div>
-  <div class="skeleton-card skeleton-best">
-    <div class="skeleton-spread-summary">${bar("skeleton-nature")}${bar("skeleton-spread")}</div>
-    ${location.pathname.includes("ko") ? "" : `<div class="skeleton-target-slot">${bar("skeleton-target")}</div>`}
-    <div class="skeleton-stats">${stats}</div>
+  <div class="skeleton-head"><b>Live Verdict</b><span class="skeleton-status"><i></i>Calculating…</span></div>
+  <div class="skeleton-hero-grid">
+    <div class="skeleton-card skeleton-damage">
+      <div class="skeleton-summary"><div>${bar("skeleton-caption")}${bar("skeleton-figure")}${bar("skeleton-percent")}</div><div>${bar("skeleton-caption")}${bar("skeleton-secondary")}</div><div>${bar("skeleton-caption")}${bar("skeleton-secondary")}</div></div>
+      <div class="skeleton-meter-slot">${bar("skeleton-meter")}</div>
+      <div class="skeleton-rolls-slot">${bar("skeleton-rolls")}</div>
+    </div>
+    <div class="skeleton-card skeleton-best">
+      <div class="skeleton-spread-summary">${bar("skeleton-nature")}${bar("skeleton-spread")}</div>
+      ${location.pathname.includes("ko") ? "" : `<div class="skeleton-target-slot">${bar("skeleton-target")}</div>`}
+      <div class="skeleton-stats">${stats}</div>
+    </div>
   </div>
 </div>`;
 }
@@ -1724,10 +1766,10 @@ function resultSkeletonMarkup() {
 // clean shapes while section starts, columns, and row spacing match the result.
 function alignResultSkeleton(panel) {
   const skeleton = panel.querySelector("[data-results-skeleton]");
-  if (!skeleton || !panel.querySelector(":scope > .damage-card")) return;
+  if (!skeleton || !panel.querySelector(".damage-card")) return;
   skeleton.classList.add("skeleton-matched");
   const place = (source, target, parent = skeleton) => {
-    const content = panel.querySelector(`:scope > ${source}`);
+    const content = panel.querySelector(source);
     const slot = skeleton.querySelector(target);
     if (!slot) return;
     slot.hidden = !content || content.getBoundingClientRect().height === 0;
@@ -1743,7 +1785,6 @@ function alignResultSkeleton(panel) {
     [".results-head", ".skeleton-head"],
     [".damage-card", ".skeleton-damage"],
     [".best-card:not(.empty-state):not(.error-card)", ".skeleton-best"],
-    [".table-card", ".skeleton-table"],
   ]) place(source, target);
   const damage = skeleton.querySelector(".skeleton-damage");
   for (const [source, target] of [
@@ -1755,20 +1796,6 @@ function alignResultSkeleton(panel) {
     [".spread-summary", ".skeleton-spread-summary"], [".target-hp", ".skeleton-target-slot"],
     [".final-stats", ".skeleton-stats"],
   ]) place(`.best-card ${source}`, target, best);
-  const table = skeleton.querySelector(".skeleton-table");
-  place(".table-card h2", ".skeleton-table h2", table);
-  place(".table-card .table-scroll", ".skeleton-table-body", table);
-  const columns = [...panel.querySelectorAll(":scope > .table-card th")];
-  if (columns.length) {
-    table.style.setProperty("--skeleton-columns", columns.map(column => `${column.getBoundingClientRect().width}px`).join(" "));
-    const header = panel.querySelector(":scope > .table-card thead");
-    skeleton.querySelector(".skeleton-table-head").style.height = `${header.getBoundingClientRect().height}px`;
-    const rows = [...panel.querySelectorAll(":scope > .table-card tbody tr")];
-    skeleton.querySelectorAll(".skeleton-table-body > .skeleton-row:not(.skeleton-table-head)").forEach((row, index) => {
-      row.hidden = index >= rows.length;
-      if (!row.hidden) row.style.height = `${rows[index].getBoundingClientRect().height}px`;
-    });
-  }
 }
 
 let resultSkeletonObserver;
@@ -1859,10 +1886,16 @@ function showWaitingResults() {
   const mobileResult = document.querySelector("[data-mobile-result]");
   if (mobileResult) mobileResult.textContent = "Waiting";
   panel.innerHTML = `<div class="results-head"><b>Results</b></div><article class="best-card empty-state"><h2>Add a move</h2><p>Choose a move from the selector to calculate.</p></article>`;
+  const rankings = rankingsPanel();
+  if (rankings) {
+    rankings.innerHTML = "";
+    rankings.hidden = true;
+  }
 }
 
 function startWorkflow() {
   const panel = resultsPanel();
+  const rankings = rankingsPanel();
   const mobileResult = document.querySelector("[data-mobile-result]");
   const generation = workflowGeneration;
   const controller = new AbortController();
@@ -1882,11 +1915,17 @@ function startWorkflow() {
       if (workflow.generation !== workflowGeneration) return;
       const rollsOpen = panel.querySelector(".damage-rolls")?.open || false;
       panel.innerHTML = renderResults(data);
+      if (rankings) {
+        const tableHtml = renderRankings(data);
+        rankings.innerHTML = tableHtml;
+        rankings.hidden = !tableHtml;
+      }
       const rolls = panel.querySelector(".damage-rolls");
       if (rolls) rolls.open = rollsOpen;
       currentResultContext = rankedResultContext(path, data);
       updateResultPresentation(data);
       panel.classList.remove("is-stale");
+      rankings?.classList.remove("is-stale");
       bindShareButton();
     } catch (error) {
       if (error.name === "AbortError") return;
@@ -1896,6 +1935,10 @@ function startWorkflow() {
       invalidateApplyActions();
       panel.classList.remove("is-stale");
       panel.innerHTML = `<div class="results-head"><b>Results</b></div><article class="best-card error-card"><h2>Run failed</h2><p>${escapeHtml(error.message)}</p></article>`;
+      if (rankings) {
+        rankings.innerHTML = "";
+        rankings.hidden = true;
+      }
     } finally {
       if (activeWorkflow === workflow) {
         activeWorkflow = null;
@@ -2031,14 +2074,25 @@ function canRunCalculation() {
   );
 }
 
+let lastResultData = null;
+
 function renderResults(data) {
+  lastResultData = data;
   if (data.summary) {
-    return resultShell(`${warningsCard(data.warnings)}${damageCard(data.summary, data.rolls)}`);
+    return resultShell(`${warningsCard(data.warnings)}<div class="hero-grid">${damageCard(data.summary, data.rolls)}</div>`, true, false);
   }
   const matches = Array.isArray(data) ? data : (data.matches || []);
   const best = data.best || matches[0] || null;
-  const body = best ? `${warningsCard(data.warnings)}${damageCard(best.result || best.combined || {}, best.rolls)}${matchesTable(matches)}${bestCard(best)}` : `${warningsCard(data.warnings)}<article class="best-card empty-state"><h2>No matching spread</h2><p>No spread meets this target. Adjust the KO chance, nature, or battle conditions.</p></article>`;
-  return resultShell(body);
+  const body = best
+    ? `${warningsCard(data.warnings)}<div class="hero-grid">${damageCard(best.result || best.combined || {}, best.rolls)}${bestCard(best)}</div>`
+    : `${warningsCard(data.warnings)}<article class="best-card empty-state"><h2>No matching spread</h2><p>No spread meets this target. Adjust the KO chance, nature, or battle conditions.</p></article>`;
+  return resultShell(body, Boolean(best), Boolean(best && matches.length));
+}
+
+function renderRankings(data) {
+  if (data.summary) return "";
+  const matches = Array.isArray(data) ? data : (data.matches || []);
+  return matches.length ? matchesTable(matches) : "";
 }
 
 function warningsCard(warnings) {
@@ -2046,9 +2100,13 @@ function warningsCard(warnings) {
   return `<article class="warning-card">${warnings.map((warning) => `<p>${escapeHtml(warning)}</p>`).join("")}</article>`;
 }
 
-function resultShell(body) {
-  return `<div class="results-head"><b>Results</b></div>
-${body}<div class="result-actions"><button type="button" disabled aria-disabled="true">▣ Copy Set</button><button type="button" disabled aria-disabled="true">⇩ Download JSON</button><button class="share-action" type="button" disabled aria-disabled="true">↗ Share Link</button></div>`;
+function resultShell(body, hasResult = false, hasBestApply = false) {
+  const disabled = hasResult ? "" : ' disabled aria-disabled="true"';
+  const applyBest = hasBestApply
+    ? `<button class="apply-best-action" type="button" data-apply-index="0">Apply #1</button>`
+    : "";
+  return `<div class="results-head"><b>Live Verdict</b><div class="result-actions">${applyBest}<button class="copy-set-action" type="button"${disabled}>Copy Set</button><button class="download-json-action" type="button"${disabled}>JSON</button><button class="share-action" type="button"${disabled}>Share</button></div></div>
+${body}`;
 }
 
 function spreadSummary(line) {
@@ -2063,10 +2121,12 @@ function bestCard(best) {
 function damageCard(summary, rolls = summary.rolls || []) {
   const pmax = Math.max(0, Math.min(100, Number(summary.percent_max || 0)));
   const pmin = Math.max(0, Math.min(100, Number(summary.percent_min || 0)));
+  const ko = Number(summary.ko_chance || 0);
+  const tone = pmax >= 85 || ko >= 0.5 ? "is-lethal" : (pmax >= 50 || ko > 0 ? "is-warn" : "is-safe");
   const damageRolls = Array.isArray(rolls) && rolls.length
     ? `<details class="damage-rolls"><summary>${rolls.length} damage rolls</summary><code>${rolls.map((roll) => escapeHtml(roll)).join(", ")}</code></details>`
     : "";
-  return `<article class="damage-card" data-tab-panel="damage"><div class="damage-grid"><div><small>Damage</small><b>${summary.min_damage ?? "–"}–${summary.max_damage ?? "–"} <span class="unit">HP</span></b><span>${fmt(summary.percent_min)}–${fmt(summary.percent_max)}%</span></div><div><small>KO chance</small><b>${percent(summary.ko_chance)}</b></div><div><small>Max damage</small><b>${summary.max_damage ?? "–"} HP</b></div></div><div class="meter" aria-hidden="true"><span style="width: ${pmax}%"></span><span class="damage-range" style="left: ${pmin}%; width: ${Math.max(0, pmax - pmin)}%"></span></div>${damageRolls}</article>`;
+  return `<article class="damage-card" data-tab-panel="damage"><div class="damage-grid"><div><small>Damage</small><b>${summary.min_damage ?? "–"}–${summary.max_damage ?? "–"} <span class="unit">HP</span></b><span>${fmt(summary.percent_min)}–${fmt(summary.percent_max)}%</span></div><div><small>KO chance</small><b class="ko-metric ${tone}">${percent(summary.ko_chance)}</b></div><div><small>Max damage</small><b>${summary.max_damage ?? "–"} HP</b></div></div><div class="meter ${tone}" aria-hidden="true"><span style="width: ${pmax}%"></span><span class="damage-range" style="left: ${pmin}%; width: ${Math.max(0, pmax - pmin)}%"></span></div>${damageRolls}</article>`;
 }
 
 function rankedEntries(data) {
@@ -2084,10 +2144,12 @@ function matchesTable(matches) {
   const rows = matches.map((entry, index) => {
     const rank = entry.rank ?? index + 1;
     const nature = entry.nature || "–";
+    const total = entry.total_points ?? "–";
+    const result = entry.result || entry.combined || {};
     const label = `Apply spread rank ${rank}: ${nature}, ${spreadSummary(entry.sp_line)}`;
-    return `<tr class="${index === 0 ? "best-row" : ""}"><td><button type="button" class="apply-spread" data-apply-index="${index}" aria-label="${escapeAttr(label)}" title="Apply spread">${rank}</button>${index === 0 ? '<span class="sr-only"> (best)</span>' : ''}</td><td>${escapeHtml(nature)}</td><td>${escapeHtml(spreadSummary(entry.sp_line))}</td><td>${percent(entry.result?.ko_chance ?? entry.combined?.ko_chance)}</td><td>${entry.result?.min_damage ?? entry.combined?.min_damage ?? "–"}–${entry.result?.max_damage ?? entry.combined?.max_damage ?? "–"}</td></tr>`;
+    return `<tr class="${index === 0 ? "best-row" : ""}"><td>#${rank}${index === 0 ? '<span class="sr-only"> (best)</span>' : ''}</td><td>${escapeHtml(nature)}</td><td>${escapeHtml(spreadSummary(entry.sp_line))}</td><td>${total} SP</td><td>${percent(result.ko_chance)}</td><td>${result.min_damage ?? "–"}–${result.max_damage ?? "–"}</td><td class="apply-col"><button type="button" class="apply-spread" data-apply-index="${index}" aria-label="${escapeAttr(label)}" title="Apply spread">Apply</button></td></tr>`;
   }).join("");
-  return `<article class="table-card" data-tab-panel="all"><h2>All results</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Ranked optimizer results"><table><thead><tr><th scope="col">Rank</th><th scope="col">Nature</th><th scope="col">SPs</th><th scope="col">KO chance</th><th scope="col">Damage</th></tr></thead><tbody>${rows}</tbody></table></div></article>`;
+  return `<article class="table-card" data-tab-panel="all"><div class="table-head"><h2>Ranked Spreads</h2><span>${matches.length} results</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Ranked optimizer results"><table><thead><tr><th scope="col">Rank</th><th scope="col">Nature</th><th scope="col">SPs</th><th scope="col">Used</th><th scope="col">KO chance</th><th scope="col">Damage</th><th scope="col" class="apply-col">Action</th></tr></thead><tbody>${rows}</tbody></table></div></article>`;
 }
 
 function updateResultPresentation(data) {
@@ -2129,7 +2191,7 @@ function applySpreadRow(path, entry) {
 }
 
 function initApplyActions() {
-  resultsPanel()?.addEventListener("click", (event) => {
+  const handle = (event) => {
     const button = event.target.closest("[data-apply-index]");
     if (!button || button.disabled) return;
     const context = currentResultContext;
@@ -2138,7 +2200,9 @@ function initApplyActions() {
     const entry = context.entries[index];
     if (!entry) return;
     applySpreadRow(context.path, entry);
-  });
+  };
+  resultsPanel()?.addEventListener("click", handle);
+  rankingsPanel()?.addEventListener("click", handle);
 }
 
 function activeAbilityTerrain(parsed, enabled = parsed.abilityEnabled ?? true) {
@@ -2190,7 +2254,30 @@ function initAppShell() {
       autoRun();
     });
   });
-  try { document.documentElement.dataset.theme = localStorage.getItem("spreadlab.theme") || "midnight"; } catch (_) {}
+  const applyTheme = (theme) => {
+    const valid = ["midnight", "slate", "light"].includes(theme) ? theme : "midnight";
+    document.documentElement.dataset.theme = valid;
+    if (valid !== "light") {
+      try { localStorage.setItem("spreadlab.darkTheme", valid); } catch (_) {}
+    }
+    try { localStorage.setItem("spreadlab.theme", valid); } catch (_) {}
+    const toggle = document.querySelector("[data-toggle-theme]");
+    if (toggle) {
+      const isLight = valid === "light";
+      toggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+      toggle.setAttribute("title", isLight ? "Switch to dark theme" : "Switch to light theme");
+      toggle.innerHTML = isLight
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    }
+  };
+  try { applyTheme(localStorage.getItem("spreadlab.theme") || "midnight"); } catch (_) { applyTheme("midnight"); }
+  document.querySelector("[data-toggle-theme]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme || "midnight";
+    let dark = "midnight";
+    try { dark = localStorage.getItem("spreadlab.darkTheme") || "midnight"; } catch (_) {}
+    applyTheme(current === "light" ? dark : "light");
+  });
   const dialog = document.querySelector("#shell-dialog");
   document.querySelectorAll("[data-open-dialog]").forEach(button => button.addEventListener("click", () => {
     const kind = button.dataset.openDialog;
@@ -2198,13 +2285,10 @@ function initAppShell() {
     const content = dialog.querySelector("[data-dialog-content]");
     if (kind === "settings") {
       title.textContent = "Display settings";
-      content.innerHTML = `<label>Dark palette<select data-theme-picker><option value="midnight">Midnight</option><option value="slate">Slate</option></select></label><p class="dialog-hint">Saved on this device.</p>`;
+      content.innerHTML = `<label>Color theme<select data-theme-picker><option value="midnight">Midnight (Dark)</option><option value="slate">Slate (Dark)</option><option value="light">Daylight (Light)</option></select></label><p class="dialog-hint">Saved on this device.</p>`;
       const picker = content.querySelector("select");
       picker.value = document.documentElement.dataset.theme || "midnight";
-      picker.addEventListener("change", () => {
-        document.documentElement.dataset.theme = picker.value;
-        try { localStorage.setItem("spreadlab.theme", picker.value); } catch (_) {}
-      });
+      picker.addEventListener("change", () => applyTheme(picker.value));
     } else if (kind === "guides") {
       title.textContent = "Calculator guide";
       content.innerHTML = `<div class="guide-copy"><h3>Build a matchup</h3><p>Choose Pokémon or a preset from each selector. Paste / edit set accepts Showdown text. Pick an attacking move and set its critical-hit toggle when needed.</p><h3>Find a spread</h3><p>Defensive mode minimizes investment while staying below your KO chance limit. Offensive mode finds the investment needed to reach your minimum KO chance. Nature “Any” lets the optimizer choose. Ranked rows stay advisory until you hover, focus, or tap a row and choose Apply spread, which copies that row's SPs and nature onto the matching set.</p><h3>Read the result</h3><p>Damage shows the HP range for the selected matchup. For 2HKO or 3HKO targets, the summary evaluates the combined sequence. Expand damage rolls to inspect individual rolls. The SPs under each set show its current investment, so results never overwrite the set on their own.</p><h3>Battle state</h3><p>Active abilities can set terrain, weather, and boosts. Review conditions after changing Pokémon. All changes recalculate automatically.</p></div>`;
@@ -2214,15 +2298,15 @@ function initAppShell() {
       const hasCommon = allSets.some(set => set.id.startsWith("common:"));
       let sets = allSets;
       const snapshot = typeof COMMON_SETS === "object" ? COMMON_SETS : null;
-      content.innerHTML = `<p class="dialog-hint" data-library-hint></p><div class="library-filters">${hasCommon ? '<label>Show<select data-library-source><option value="current">Regulation MC presets</option><option value="common">Historical MB usage · Aug 2026</option><option value="all">All presets</option></select></label>' : ''}<label>Search<input data-library-search type="search" placeholder="Pokémon or set name"/></label><label>Load into<select data-library-side><option value="attacker">Attacker</option><option value="defender">Defender</option></select></label></div><div class="library-list" data-library-list></div>`;
+      content.innerHTML = `<p class="dialog-hint" data-library-hint></p><div class="library-filters">${hasCommon ? '<label>Show<select data-library-source><option value="current">Regulation M-D presets</option><option value="common">Historical MB usage · Aug 2026</option><option value="all">All presets</option></select></label>' : ''}<label>Search<input data-library-search type="search" placeholder="Pokémon or set name"/></label><label>Load into<select data-library-side><option value="attacker">Attacker</option><option value="defender">Defender</option></select></label></div><div class="library-list" data-library-list></div>`;
       const render = () => {
         const source = content.querySelector("[data-library-source]")?.value;
         sets = source === "common" ? allSets.filter(set => set.id.startsWith("common:"))
           : source === "current" ? allSets.filter(set => set.id.startsWith("gen10:")) : allSets;
         content.querySelector("[data-library-hint]").textContent = kind === "saved" ? "Your sets saved on this device."
-          : source === "common" ? `Historical Smogon ${snapshot.month} · Regulation ${snapshot.regulation} · ${snapshot.rating} rating · BO3. These rankings predate MC additions.`
-          : source === "current" ? "Regulation MC competitive presets · September 12, 2026 update. Includes Rillaboom, Indeedee, and new Mega forms. Curated builds, not usage rankings."
-          : "Current MC presets and historical MB usage samples. Each usage sample identifies its original regulation and month.";
+          : source === "common" ? `Historical Smogon ${snapshot.month} · Regulation ${snapshot.regulation} · ${snapshot.rating} rating · BO3. These rankings predate M-C/M-D additions.`
+          : source === "current" ? "Regulation M-D competitive presets (includes Reg M-C and Reg M-D additions and Mega forms). Curated builds, not usage rankings."
+          : "Current M-D presets and historical MB usage samples. Each usage sample identifies its original regulation and month.";
         const query = normalizeName(content.querySelector("[data-library-search]").value);
         const matches = sets.filter(set => normalizeName(`${set.pokemon} ${set.name}`).includes(query));
         content.querySelector("[data-library-list]").innerHTML = matches.length ? matches.map(set => `<button type="button" data-library-set="${escapeAttr(set.id)}"><b>${escapeHtml(set.pokemon)}</b><span>${escapeHtml(set.name)}</span></button>`).join("") : `<p class="dialog-hint">${kind === "saved" && !sets.length ? "No saved sets yet. Use Save set below either Pokémon." : "No matching sets."}</p>`;
@@ -2246,8 +2330,41 @@ function initAppShell() {
 }
 
 function syncStatPresentation() {
-  document.querySelectorAll("[data-sp-key], [data-boost-key]").forEach((input) => {
-    input.classList.toggle("is-modified", Number(input.value) !== 0);
+  document.querySelectorAll("[data-sp-key]").forEach((input) => {
+    const value = Math.max(0, Math.min(32, Number(input.value) || 0));
+    input.classList.toggle("is-modified", value !== 0);
+    const row = input.closest("[data-stat-row]");
+    const slider = row?.querySelector("[data-sp-slider]");
+    if (slider) {
+      slider.value = String(value);
+      slider.style.setProperty("--pct", `${(value / 32) * 100}%`);
+    }
+    const maxBtn = row?.querySelector("[data-sp-max]");
+    if (maxBtn) maxBtn.classList.toggle("is-max", value >= 32);
+  });
+  document.querySelectorAll("[data-preview-sp]").forEach((cell) => {
+    const value = Math.max(0, Math.min(32, Number(cell.textContent) || 0));
+    const bar = cell.closest("[data-stat-row]")?.querySelector("[data-preview-bar]");
+    if (bar) bar.style.width = `${(value / 32) * 100}%`;
+  });
+  document.querySelectorAll("[data-boost-key]").forEach((input) => {
+    const val = Number(input.value) || 0;
+    input.classList.toggle("is-modified", val !== 0);
+    input.classList.toggle("is-boost-up", val > 0);
+    input.classList.toggle("is-boost-down", val < 0);
+  });
+  document.querySelectorAll("[data-set-card]").forEach((card) => {
+    const badge = card.querySelector("[data-sp-budget]");
+    if (!badge) return;
+    const inputs = [...card.querySelectorAll("[data-sp-key]")];
+    const previews = [...card.querySelectorAll("[data-preview-sp]")];
+    const total = inputs.length
+      ? inputs.reduce((sum, node) => sum + (Number(node.value) || 0), 0)
+      : previews.reduce((sum, node) => sum + (Number(node.textContent) || 0), 0);
+    badge.hidden = false;
+    badge.textContent = `${total}/66`;
+    badge.classList.toggle("is-full", total === 66);
+    badge.classList.toggle("is-over", total > 66);
   });
 }
 
@@ -2265,21 +2382,59 @@ function percent(value) {
 }
 
 function bindShareButton() {
+  const flash = (node, label) => {
+    const original = node.textContent;
+    node.textContent = label;
+    setTimeout(() => { if (node.isConnected) node.textContent = original; }, 1400);
+  };
   const button = document.querySelector(".share-action");
-  if (!button || button.dataset.shareBound) return;
-  button.dataset.shareBound = "true";
-  button.addEventListener("click", async () => {
-    const payload = {
-      a: stripAbilityEnabled(document.querySelector('[name="attacker_set"]')?.value || ""),
-      d: stripAbilityEnabled(document.querySelector('[name="defender_set"]')?.value || ""),
-      attackerAbilityEnabled: abilityEnabled("attacker"),
-      defenderAbilityEnabled: abilityEnabled("defender"),
-      m: document.querySelector('[name="move_name"]')?.value || "",
-    };
-    const url = `${location.origin}${location.pathname}#${btoa(unescape(encodeURIComponent(JSON.stringify(payload))))}`;
-    history.replaceState(null, "", url);
-    await navigator.clipboard?.writeText(url).catch(() => {});
-  });
+  if (button && !button.dataset.shareBound) {
+    button.dataset.shareBound = "true";
+    button.addEventListener("click", async () => {
+      const payload = {
+        a: stripAbilityEnabled(document.querySelector('[name="attacker_set"]')?.value || ""),
+        d: stripAbilityEnabled(document.querySelector('[name="defender_set"]')?.value || ""),
+        attackerAbilityEnabled: abilityEnabled("attacker"),
+        defenderAbilityEnabled: abilityEnabled("defender"),
+        m: document.querySelector('[name="move_name"]')?.value || "",
+      };
+      const url = `${location.origin}${location.pathname}#${btoa(unescape(encodeURIComponent(JSON.stringify(payload))))}`;
+      history.replaceState(null, "", url);
+      await navigator.clipboard?.writeText(url).catch(() => {});
+      flash(button, "✓ Link Copied");
+    });
+  }
+  const copyButton = document.querySelector(".copy-set-action");
+  if (copyButton && !copyButton.dataset.actionBound) {
+    copyButton.dataset.actionBound = "true";
+    copyButton.addEventListener("click", async () => {
+      const targetSide = currentResultContext ? applyTargetCardKey(currentResultContext.path) : "defender";
+      let text = stripAbilityEnabled(document.querySelector(`[data-set-card="${targetSide}"] .raw-editor`)?.value || "");
+      const best = currentResultContext?.entries?.[0];
+      if (best?.sp_line) {
+        const sps = parseSet(`Applied\n${best.sp_line}`).sps;
+        text = replaceOrInsertLine(text, /^(SPs|EVs):/i, fullSpsLine(sps));
+        if (best.nature && best.nature !== "Any") {
+          text = replaceOrInsertLine(text, / Nature$/i, `${best.nature} Nature`);
+        }
+      }
+      await navigator.clipboard?.writeText(text).catch(() => {});
+      flash(copyButton, "✓ Set Copied");
+    });
+  }
+  const downloadButton = document.querySelector(".download-json-action");
+  if (downloadButton && !downloadButton.dataset.actionBound) {
+    downloadButton.dataset.actionBound = "true";
+    downloadButton.addEventListener("click", () => {
+      if (!lastResultData) return;
+      const blob = new Blob([JSON.stringify(lastResultData, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "spreadlab-result.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+  }
 }
 
 function initShare() {
@@ -2355,27 +2510,8 @@ function megaAlias(value) {
 }
 
 function initResultsSizing() {
-  const cards = [...document.querySelectorAll(".poke-card")];
-  const results = resultsPanel();
-  if (!cards.length || !results || !window.ResizeObserver) return;
-  const update = () => {
-    if (!window.matchMedia("(min-width: 1000px)").matches) {
-      results.style.removeProperty("--results-height");
-      cards.forEach(card => card.style.removeProperty("min-height"));
-      return;
-    }
-    // Measure natural heights first so closing an editor can shrink both cards.
-    cards.forEach(card => { card.style.minHeight = "0px"; });
-    // Leave room for another couple of result rows without spreading controls apart.
-    const height = Math.max(...cards.map(card => card.getBoundingClientRect().height)) + 64;
-    cards.forEach(card => { card.style.minHeight = `${height}px`; });
-    const available = cards[0].getBoundingClientRect().bottom - results.getBoundingClientRect().top;
-    results.style.setProperty("--results-height", `${Math.max(0, available)}px`);
-  };
-  const observer = new ResizeObserver(update);
-  document.querySelectorAll(".poke-card, .poke-card > *, .calc-panel, .field").forEach(panel => observer.observe(panel));
-  window.addEventListener("resize", update);
-  update();
+  resultsPanel()?.style.removeProperty("--results-height");
+  document.querySelectorAll(".poke-card").forEach((card) => card.style.removeProperty("min-height"));
 }
 
 // Start metadata during deferred-script execution, before DOMContentLoaded.

@@ -193,6 +193,8 @@ pub struct FieldRequest {
     #[serde(default)]
     pub defender_spikes: u8,
     #[serde(default)]
+    pub attacker_hp_percent: Option<f32>,
+    #[serde(default)]
     pub attacker_boosts: BoostsRequest,
     #[serde(default)]
     pub defender_boosts: BoostsRequest,
@@ -504,6 +506,7 @@ pub fn find_min_combined_hp_def_survival_with_data(
             benchmark.critical = hit.critical;
             if let Some(field) = hit.field {
                 benchmark.fairy_aura = field.fairy_aura;
+                benchmark.attacker_hp_percent = field.attacker_hp_percent;
                 benchmark.attacker_boosts = Some(field.attacker_boosts.into_boosts());
                 benchmark.defender_boosts = Some(field.defender_boosts.into_boosts());
                 benchmark.field = field.into_field();
@@ -598,6 +601,7 @@ fn benchmark_from_sets(
     benchmark.critical = critical;
     if let Some(field) = field {
         benchmark.fairy_aura = field.fairy_aura;
+        benchmark.attacker_hp_percent = field.attacker_hp_percent;
         benchmark.attacker_boosts = Some(field.attacker_boosts.into_boosts());
         benchmark.defender_boosts = Some(field.defender_boosts.into_boosts());
         benchmark.field = field.into_field();

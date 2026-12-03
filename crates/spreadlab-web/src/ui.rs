@@ -17,27 +17,32 @@ pub enum ResultBlock {
 
 pub fn render(mode: Mode, result: Option<ResultBlock>) -> String {
     let middle = format!(
-        r#"<div class="middle-workspace">{field}<section id="results" class="results-panel" aria-label="Calculation results" aria-live="polite" aria-busy="false" tabindex="-1">{results}</section></div>"#,
+        r#"<div class="middle-workspace">{field}<section class="calc-panel" aria-label="Spread optimization">{calc}</section></div>"#,
         field = field_panel(),
-        results = results_panel(mode, result.as_ref()),
+        calc = calculation_panel(mode),
     );
+    let (hero, rankings) = split_results(mode, result.as_ref());
     let body = format!(
         r##"{top}
-{sidebar}
+{dialog}
 <form method="post" action="{action}" class="workspace">
   {hidden_sets}
-  <section class="calc-panel" aria-label="Spread optimization">{calc}</section>
-  <div class="section-title sets-title"><b>Matchup</b><button class="swap-action" type="button" aria-label="Swap attacker and defender"><span>⇄</span> Swap sides</button></div>
+  <section id="results" class="results-panel results-hero" aria-label="Calculation results" aria-live="polite" aria-busy="false" tabindex="-1">{hero}</section>
   {sets}
+  <section class="rankings-panel" data-rankings-panel aria-label="Ranked spreads"{rankings_hidden}>{rankings}</section>
   <a class="mobile-result-link" href="#results">View results <span data-mobile-result>Ready</span></a>
 </form>
+<footer class="app-footer"><a class="version-link" href="https://github.com/D35P4C1T0/SpreadLab-web" target="_blank" rel="noopener noreferrer">SpreadLab v{version}</a> · Pokémon Champions · Regulation M-D</footer>
 {early_restore}"##,
         top = topbar(mode),
-        sidebar = sidebar(),
+        dialog = shell_dialog(),
         action = mode.action(),
         hidden_sets = hidden_sets(mode),
-        calc = calculation_panel(mode),
+        hero = hero,
         sets = pokemon_sets(mode, &middle),
+        rankings = rankings,
+        rankings_hidden = if rankings.is_empty() { " hidden" } else { "" },
+        version = env!("CARGO_PKG_VERSION"),
         early_restore = early_restore_script(),
     );
     render_shell(mode.title(), body)
@@ -115,6 +120,7 @@ setValue('[data-set-card="attacker"] .raw-editor', cleanSet(state.attacker));
 setValue('[data-set-card="defender"] .raw-editor', cleanSet(state.defender));
 setSelectedMove(state.move);
 setValue('[name="move_times_affected"]', state.moveTimesAffected);
+setValue('[name="attacker_hp_percent"]', state.attackerHpPercent);
 setValue('[name="hp_percent"]', state.hpPercent);
     setValue('[name="max_ko_chance"]', state.maxKo);
     setValue('[name="min_ko_chance"]', state.minKo);
@@ -145,14 +151,15 @@ fn render_shell(title: &str, body: String) -> String {
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
                 <title>{format!("SpreadLab - {title}")}</title>
                 <link rel="icon" href="/api/item-sprite/Energy%20Root"/>
-        <link rel="stylesheet" href="/assets/app.css?v=20261005-11"/>
+        <script>{r#"try{const t=localStorage.getItem("spreadlab.theme");if(t)document.documentElement.dataset.theme=t;}catch(_){}"#}</script>
+        <link rel="stylesheet" href="/assets/app.css?v=20261204-3"/>
         <link rel="preload" href="/api/pokemon-list" r#as="fetch" crossorigin="anonymous"/>
         <link rel="preload" href="/api/species-abilities" r#as="fetch" crossorigin="anonymous"/>
         <link rel="preload" href="/api/species-types" r#as="fetch" crossorigin="anonymous"/>
         <link rel="preload" href="/api/move-types" r#as="fetch" crossorigin="anonymous"/>
         <script defer src="/assets/setdex_ncp-g10.js?v=3c31b622"></script>
         <script defer src="/assets/common-sets.js?v=202608-mb"></script>
-        <script defer src="/assets/app.js?v=20261203-1"></script>
+        <script defer src="/assets/app.js?v=20261204-3"></script>
             </head>
             <body inner_html=body></body>
         </html>
@@ -168,38 +175,30 @@ fn topbar(mode: Mode) -> String {
   <div class="brand">
     <div class="brand-mark"><img src="/api/item-sprite/Energy%20Root" alt="SpreadLab"/></div>
     <strong>SpreadLab</strong>
-                <span>Champions · Reg M-D</span>
+    <span>Reg M-D</span>
   </div>
   <nav class="mode-tabs" aria-label="Calculator mode">
-    <a class="{defensive}" href="/survive">Defensive Calculator</a>
-    <a class="{offensive}" href="/ko">Offensive Calculator</a>
+    <a class="{defensive}" href="/survive">Defensive</a>
+    <a class="{offensive}" href="/ko">Offensive</a>
   </nav>
-  <button type="button" class="settings-action" data-open-dialog="settings" aria-label="Display settings">⚙ <span>Settings</span></button>
+  <div class="topbar-actions">
+    <nav class="utility-nav" aria-label="Tools">
+      <button type="button" data-open-dialog="saved">Saved Sets</button>
+      <button type="button" data-open-dialog="metagame">Metagame</button>
+      <button type="button" data-open-dialog="guides">Guides</button>
+    </nav>
+    <button type="button" class="theme-toggle" data-toggle-theme aria-label="Toggle light or dark theme" title="Toggle light / dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+    <button type="button" class="settings-action" data-open-dialog="settings" aria-label="Display settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></button>
+  </div>
 </header>"#
     )
 }
 
-fn sidebar() -> String {
-    format!(
-        r##"<aside class="app-sidebar" aria-label="Application navigation">
-  <nav>
-    <a class="active" href="#" aria-current="page" title="Calculator"><span class="nav-icon" aria-hidden="true">{calculator_icon}</span><span>Calculator</span></a>
-    <button type="button" data-open-dialog="saved" title="Saved Sets"><span class="nav-icon" aria-hidden="true">{saved_icon}</span><span>Saved Sets</span></button>
-    <button type="button" data-open-dialog="metagame" title="Metagame presets"><span class="nav-icon" aria-hidden="true">{metagame_icon}</span><span>Metagame</span></button>
-    <button type="button" data-open-dialog="guides" title="Guides"><span class="nav-icon" aria-hidden="true">{guides_icon}</span><span>Guides</span></button>
-  </nav>
-  <small><a class="version-link" href="https://github.com/D35P4C1T0/SpreadLab-web" target="_blank" rel="noopener noreferrer" aria-label="SpreadLab source code on GitHub"><span class="sidebar-context">SpreadLab </span>v{version}</a><span class="sidebar-context"><br/>Champions · Reg M-D</span></small>
-</aside>
-<dialog id="shell-dialog" aria-labelledby="shell-dialog-title">
+fn shell_dialog() -> &'static str {
+    r##"<dialog id="shell-dialog" aria-labelledby="shell-dialog-title">
   <div class="dialog-heading"><h2 id="shell-dialog-title"></h2><button type="button" data-close-dialog aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div data-dialog-content></div>
-</dialog>"##,
-        version = env!("CARGO_PKG_VERSION"),
-        calculator_icon = include_str!("../assets/sidebar-icons/calculator.svg"),
-        saved_icon = include_str!("../assets/sidebar-icons/clipboard-list.svg"),
-        metagame_icon = include_str!("../assets/sidebar-icons/chart-no-axes-combined.svg"),
-        guides_icon = include_str!("../assets/sidebar-icons/book-open.svg"),
-    )
+</dialog>"##
 }
 
 fn calculation_panel(mode: Mode) -> String {
@@ -229,25 +228,28 @@ fn pokemon_sets(mode: Mode, middle: &str) -> String {
       <div class="card-head"><div><b class="side-kicker"><span class="side-icon" aria-hidden="true">⚔</span> Attacker</b></div><button class="raw-toggle" type="button" aria-expanded="false">Paste / edit set</button></div>
 
       <div class="poke-row">
-        <div class="sprite"><img data-sprite-name="Kingambit" src="/api/sprite/Kingambit?v=static-1" alt="Kingambit sprite"/></div>
+        <div class="sprite"><img data-sprite-name="Kingambit" src="/api/sprite/Kingambit?v=static-1" alt="Kingambit sprite"/><img class="held-item-sprite" data-item-sprite="Black Glasses" src="/api/item-sprite/Black%20Glasses" alt="Black Glasses"/></div>
         <div>
           <div class="slot pokemon-slot"><div class="pokemon-combobox select2-container" data-pokemon-combobox="attacker"><button class="select2-choice pokemon-choice" type="button" aria-expanded="false" aria-label="Attacker Pokemon"><span class="select2-chosen" data-pokemon-choice="attacker">Kingambit</span><span class="select2-arrow"><b></b></span></button><div class="pokemon-menu select2-drop" data-pokemon-menu="attacker"><div class="select2-search"><input class="pokemon-selector" data-pokemon-selector="attacker" value="Kingambit" autocomplete="off" role="combobox" aria-label="Search Attacker Pokemon"/></div><div class="pokemon-options" data-pokemon-options="attacker" role="listbox"></div></div></div><label class="form-selector" data-form-control hidden>Form<select data-form-selector="attacker" aria-label="Attacker form"></select></label></div>
           <h2 class="sr-only" data-field="name">Kingambit</h2>
           <div data-field="types"><span class="pokemon-type-icon" title="Dark" aria-label="Dark type"><img src="/assets/type-icons/dark.svg" alt="" aria-hidden="true"/><span class="sr-only">Dark</span></span><span class="pokemon-type-icon" title="Steel" aria-label="Steel type"><img src="/assets/type-icons/steel.svg" alt="" aria-hidden="true"/><span class="sr-only">Steel</span></span></div>
-
         </div>
       </div>
-      <div class="loadout"><div class="ability-control"><label>Ability<span data-field="ability" class="sr-only">Defiant</span><select data-ability-select="attacker" aria-label="attacker ability"><option>Defiant</option></select></label><label class="ability-toggle"><input type="checkbox" data-ability-toggle="attacker" aria-label="attacker ability active" checked/>Active</label></div><div class="item-control"><small>Item</small><p class="item-line"><span class="item-label">Item:</span><img data-item-sprite="Black Glasses" src="/api/item-sprite/Black%20Glasses" alt="Black Glasses"/><span data-field="item" class="sr-only">Black Glasses</span><span class="pokemon-combobox item-combobox select2-container" data-item-combobox="attacker"><button class="select2-choice item-choice" type="button" aria-expanded="false" aria-label="Attacker Item"><span class="select2-chosen" data-item-choice="attacker">Black Glasses</span><span class="select2-arrow"><b></b></span></button><span class="pokemon-menu select2-drop" data-item-menu="attacker"><span class="select2-search"><input class="pokemon-selector item-selector" data-item-selector="attacker" value="Black Glasses" autocomplete="off" role="combobox" aria-label="Search Attacker Item"/></span><span class="pokemon-options" data-item-options="attacker" role="listbox"></span></span></span></p></div><label class="status">Status {status_attacker}</label></div>
+
       <textarea class="raw-editor" aria-label="Attacker Showdown set" data-hidden-target="attacker_set">{attacker}</textarea>
-      {attacker_sp_row}
-      {attacker_boost_row}
-      <div class="move-picker"><label>Moves<select data-move-selector aria-label="Move selector"><option value="">Add a Move</option></select></label></div>
-      <div class="moves" data-field="moves">
-        <div class="move selected" data-move="Iron Head"><button class="move-select" type="button">Iron Head <span>Steel</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Iron Head"/>Crit</label><button class="move-delete" type="button" data-delete-move="Iron Head" aria-label="Delete Iron Head">&#128465;&#xfe0e;</button></div>
-        <div class="move" data-move="Knock Off"><button class="move-select" type="button">Knock Off <span>Dark</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Knock Off"/>Crit</label><button class="move-delete" type="button" data-delete-move="Knock Off" aria-label="Delete Knock Off">&#128465;&#xfe0e;</button></div>
-        <div class="move" data-move="Sucker Punch"><button class="move-select" type="button">Sucker Punch <span>Dark</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Sucker Punch"/>Crit</label><button class="move-delete" type="button" data-delete-move="Sucker Punch" aria-label="Delete Sucker Punch">&#128465;&#xfe0e;</button></div>
-        <div class="move" data-move="Swords Dance"><button class="move-select" type="button">Swords Dance <span>Normal</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Swords Dance"/>Crit</label><button class="move-delete" type="button" data-delete-move="Swords Dance" aria-label="Delete Swords Dance">&#128465;&#xfe0e;</button></div>
+
+      <div class="moves-section">
+        <div class="moves" data-field="moves">
+          <div class="move selected" data-move="Iron Head"><button class="move-select" type="button">Iron Head <span>Steel</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Iron Head"/>Crit</label><button class="move-delete" type="button" data-delete-move="Iron Head" aria-label="Delete Iron Head">&#128465;&#xfe0e;</button></div>
+          <div class="move" data-move="Knock Off"><button class="move-select" type="button">Knock Off <span>Dark</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Knock Off"/>Crit</label><button class="move-delete" type="button" data-delete-move="Knock Off" aria-label="Delete Knock Off">&#128465;&#xfe0e;</button></div>
+          <div class="move" data-move="Sucker Punch"><button class="move-select" type="button">Sucker Punch <span>Dark</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Sucker Punch"/>Crit</label><button class="move-delete" type="button" data-delete-move="Sucker Punch" aria-label="Delete Sucker Punch">&#128465;&#xfe0e;</button></div>
+          <div class="move" data-move="Swords Dance"><button class="move-select" type="button">Swords Dance <span>Normal</span></button><label class="crit-toggle"><input type="checkbox" data-crit-move="Swords Dance"/>Crit</label><button class="move-delete" type="button" data-delete-move="Swords Dance" aria-label="Delete Swords Dance">&#128465;&#xfe0e;</button></div>
+        </div>
+        <div class="move-picker"><select data-move-selector aria-label="Add a move"><option value="">+ Add move…</option></select></div>
       </div>
+      {attacker_hp_row}
+      <div class="loadout"><div class="ability-control"><label>Ability<span data-field="ability" class="sr-only">Defiant</span><select data-ability-select="attacker" aria-label="attacker ability"><option>Defiant</option></select></label><label class="ability-toggle"><input type="checkbox" data-ability-toggle="attacker" aria-label="attacker ability active" checked/>Active</label></div><div class="item-control"><small>Item</small><p class="item-line"><span class="item-label">Item:</span><span data-field="item" class="sr-only">Black Glasses</span><span class="pokemon-combobox item-combobox select2-container" data-item-combobox="attacker"><button class="select2-choice item-choice" type="button" aria-expanded="false" aria-label="Attacker Item"><span class="select2-chosen" data-item-choice="attacker">Black Glasses</span><span class="select2-arrow"><b></b></span></button><span class="pokemon-menu select2-drop" data-item-menu="attacker"><span class="select2-search"><input class="pokemon-selector item-selector" data-item-selector="attacker" value="Black Glasses" autocomplete="off" role="combobox" aria-label="Search Attacker Item"/></span><span class="pokemon-options" data-item-options="attacker" role="listbox"></span></span></span></p></div><label class="status">Status {status_attacker}</label></div>
+      {attacker_stats}
       <footer class="card-footer">{set_library}</footer>
     </article>
     {middle}
@@ -255,20 +257,20 @@ fn pokemon_sets(mode: Mode, middle: &str) -> String {
       <div class="card-head"><div><b class="side-kicker"><svg class="side-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/></svg> {defender_label}</b></div><button class="raw-toggle" type="button" aria-expanded="false">Paste / edit set</button></div>
 
       <div class="poke-row">
-        <div class="sprite"><img data-sprite-name="Floette-Mega" src="/api/sprite/Floette-Mega?v=static-1" alt="Floette-Mega sprite"/></div>
+        <div class="sprite"><img data-sprite-name="Floette-Mega" src="/api/sprite/Floette-Mega?v=static-1" alt="Floette-Mega sprite"/><img class="held-item-sprite" data-item-sprite="Floettite" src="/api/item-sprite/Floettite" alt="Floettite"/></div>
         <div>
           <div class="slot defender-slot"><div class="pokemon-combobox select2-container" data-pokemon-combobox="defender"><button class="select2-choice pokemon-choice" type="button" aria-expanded="false" aria-label="Defender Pokemon"><span class="select2-chosen" data-pokemon-choice="defender">Floette</span><span class="select2-arrow"><b></b></span></button><div class="pokemon-menu select2-drop" data-pokemon-menu="defender"><div class="select2-search"><input class="pokemon-selector" data-pokemon-selector="defender" value="Floette" autocomplete="off" role="combobox" aria-label="Search Defender Pokemon"/></div><div class="pokemon-options" data-pokemon-options="defender" role="listbox"></div></div></div><label class="form-selector" data-form-control hidden>Form<select data-form-selector="defender" aria-label="Defender form"></select></label></div>
           <h2 class="sr-only" data-field="name">Floette-Mega</h2>
           <div data-field="types"><span class="pokemon-type-icon" title="Fairy" aria-label="Fairy type"><img src="/assets/type-icons/fairy.svg" alt="" aria-hidden="true"/><span class="sr-only">Fairy</span></span></div>
-
         </div>
       </div>
-      <div class="loadout"><div class="ability-control"><label>Ability<span data-field="ability" class="sr-only">Fairy Aura</span><select data-ability-select="defender" aria-label="defender ability"><option>Fairy Aura</option></select></label><label class="ability-toggle"><input type="checkbox" data-ability-toggle="defender" aria-label="defender ability active" checked/>Active</label></div><div class="item-control"><small>Item</small><p class="item-line"><span class="item-label">Item:</span><img data-item-sprite="Floettite" src="/api/item-sprite/Floettite" alt="Floettite"/><span data-field="item" class="sr-only">Floettite</span><span class="pokemon-combobox item-combobox select2-container" data-item-combobox="defender"><button class="select2-choice item-choice" type="button" aria-expanded="false" aria-label="Defender Item"><span class="select2-chosen" data-item-choice="defender">Floettite</span><span class="select2-arrow"><b></b></span></button><span class="pokemon-menu select2-drop" data-item-menu="defender"><span class="select2-search"><input class="pokemon-selector item-selector" data-item-selector="defender" value="Floettite" autocomplete="off" role="combobox" aria-label="Search Defender Item"/></span><span class="pokemon-options" data-item-options="defender" role="listbox"></span></span></span></p></div><label class="status">Status {status_defender}</label></div>
-      <textarea class="raw-editor" aria-label="Defender Showdown set" data-hidden-target="defender_set">{defender}</textarea>
-      {defender_sp_row}
-      {defender_boost_row}
 
-      <div class="defender-note"><span aria-hidden="true">♢</span><span>No moves needed for defender</span><label>Current HP %<input name="hp_percent" type="number" value="100"/></label></div>
+      <textarea class="raw-editor" aria-label="Defender Showdown set" data-hidden-target="defender_set">{defender}</textarea>
+
+      <div class="defender-hp-row"><label>Current HP %<input name="hp_percent" type="number" min="1" max="100" value="100"/></label><span class="defender-hp-hint">Starting HP before damage</span></div>
+
+      <div class="loadout"><div class="ability-control"><label>Ability<span data-field="ability" class="sr-only">Fairy Aura</span><select data-ability-select="defender" aria-label="defender ability"><option>Fairy Aura</option></select></label><label class="ability-toggle"><input type="checkbox" data-ability-toggle="defender" aria-label="defender ability active" checked/>Active</label></div><div class="item-control"><small>Item</small><p class="item-line"><span class="item-label">Item:</span><span data-field="item" class="sr-only">Floettite</span><span class="pokemon-combobox item-combobox select2-container" data-item-combobox="defender"><button class="select2-choice item-choice" type="button" aria-expanded="false" aria-label="Defender Item"><span class="select2-chosen" data-item-choice="defender">Floettite</span><span class="select2-arrow"><b></b></span></button><span class="pokemon-menu select2-drop" data-item-menu="defender"><span class="select2-search"><input class="pokemon-selector item-selector" data-item-selector="defender" value="Floettite" autocomplete="off" role="combobox" aria-label="Search Defender Item"/></span><span class="pokemon-options" data-item-options="defender" role="listbox"></span></span></span></p></div><label class="status">Status {status_defender}</label></div>
+      {defender_stats}
       <footer class="card-footer">{set_library}</footer>
     </article>
   </div>"#,
@@ -286,24 +288,27 @@ fn pokemon_sets(mode: Mode, middle: &str) -> String {
         } else {
             "optimized-card"
         },
-        attacker_sp_row = if mode == Mode::Ko {
-            optimized_sp_row(&nature_select("card-nature", Some("Adamant")), false)
+        attacker_hp_row = if mode == Mode::Ko {
+            ""
         } else {
-            attacker_sp_row(&nature_select("card-nature", Some("Adamant")))
+            r#"<div class="defender-hp-row"><label>Current HP %<input name="attacker_hp_percent" type="number" min="1" max="100" value="100"/></label><span class="defender-hp-hint">For Eruption, Dragon Energy, Blaze…</span></div>"#
         },
-        attacker_boost_row = boost_stage_row("attacker"),
-        defender_sp_row = if mode == Mode::Ko {
-            defender_sp_row(&nature_select(
-                "card-nature defender-card-nature",
-                Some("Timid"),
-            ))
-        } else {
-            optimized_sp_row(
-                &nature_select("card-nature defender-card-nature", Some("Timid")),
-                true,
-            )
-        },
-        defender_boost_row = boost_stage_row("defender"),
+        attacker_stats = stat_table(
+            "attacker",
+            &nature_select("card-nature", Some("Adamant")),
+            mode == Mode::Ko,
+            false,
+            [0, 32, 0, 0, 0, 0],
+            false,
+        ),
+        defender_stats = stat_table(
+            "defender",
+            &nature_select("card-nature defender-card-nature", Some("Timid")),
+            mode != Mode::Ko,
+            true,
+            [4, 0, 0, 0, 28, 0],
+            true,
+        ),
         set_library = set_library_controls(),
     )
 }
@@ -322,7 +327,7 @@ fn set_library_controls() -> &'static str {
 
 fn field_panel() -> &'static str {
     r#"<section class="panel field" aria-label="Battle conditions">
-  <div class="section-title"><b><span aria-hidden="true">☷</span> Field &amp; Battle Conditions</b></div>
+  <div class="section-title field-head"><b>Field</b><button class="swap-action" type="button" aria-label="Swap attacker and defender" title="Swap attacker and defender"><span>⇄</span> Swap</button></div>
   <div class="field-group"><span class="field-label" id="format-label">Format</span><div class="choice-row format" role="group" aria-labelledby="format-label" data-toggle-group>
     <label><input type="radio" name="format" value="Singles"/>Singles</label>
     <label><input type="radio" name="format" value="Doubles" checked/>Doubles</label>
@@ -336,10 +341,10 @@ fn field_panel() -> &'static str {
   </div></div>
   <div class="field-group"><span class="field-label" id="terrain-label">Terrain</span><div class="choice-row five" role="group" aria-labelledby="terrain-label" data-toggle-group>
     <label><input type="radio" name="terrain" value="None" checked/>None</label>
-    <label><input type="radio" name="terrain" value="Electric"/>Electric</label>
-    <label><input type="radio" name="terrain" value="Grassy"/>Grassy</label>
+    <label><input type="radio" name="terrain" value="Electric"/>Elec</label>
+    <label><input type="radio" name="terrain" value="Grassy"/>Grass</label>
     <label><input type="radio" name="terrain" value="Misty"/>Misty</label>
-    <label><input type="radio" name="terrain" value="Psychic"/>Psychic</label>
+    <label><input type="radio" name="terrain" value="Psychic"/>Psych</label>
   </div></div>
   <div class="field-group effects-group"><span class="field-label" id="effects-label">Effects</span><div class="conditions" role="group" aria-labelledby="effects-label" data-toggle-group>
     <label><input name="fairy_aura" type="checkbox" value="true"/>Fairy Aura</label>
@@ -354,35 +359,47 @@ fn field_panel() -> &'static str {
 </section>"#
 }
 
-fn results_panel(mode: Mode, result: Option<&ResultBlock>) -> String {
+fn split_results(mode: Mode, result: Option<&ResultBlock>) -> (String, String) {
     match result {
-        Some(ResultBlock::Error(error)) => result_shell(
-            &format!(
-                r#"<article class="best-card error-card"><h2>Run failed</h2><p>{}</p></article>"#,
-                escape(error)
+        Some(ResultBlock::Error(error)) => (
+            result_shell(
+                &format!(
+                    r#"<article class="best-card error-card"><h2>Run failed</h2><p>{}</p></article>"#,
+                    escape(error)
+                ),
+                "",
             ),
-            "",
+            String::new(),
         ),
-        Some(ResultBlock::Json(json)) => render_json_result(mode, json),
-        None => result_shell(
-            r#"<article class="best-card empty-state"><h2>Live results</h2><p>Select a move to start. Every change updates this panel automatically.</p></article>"#,
-            "",
+        Some(ResultBlock::Json(json)) => split_json_result(mode, json),
+        None => (
+            result_shell(
+                r#"<article class="best-card empty-state"><h2>Live results</h2><p>Select a move to calculate.</p></article>"#,
+                "",
+            ),
+            String::new(),
         ),
     }
 }
 
-fn render_json_result(mode: Mode, json: &str) -> String {
+fn split_json_result(mode: Mode, json: &str) -> (String, String) {
     let value = match serde_json::from_str::<Value>(json) {
         Ok(value) => value,
         Err(_) => {
-            return result_shell(
-                &format!(r#"<pre class="json-result visible">{}</pre>"#, escape(json)),
-                "",
+            return (
+                result_shell(
+                    &format!(r#"<pre class="json-result visible">{}</pre>"#, escape(json)),
+                    "",
+                ),
+                String::new(),
             )
         }
     };
     if let Some(summary) = value.get("summary") {
-        return result_shell(&damage_card(summary, value.get("rolls")), "");
+        return (
+            result_shell(&damage_card(summary, value.get("rolls")), ""),
+            String::new(),
+        );
     }
 
     let matches = if value.is_array() {
@@ -400,21 +417,34 @@ fn render_json_result(mode: Mode, json: &str) -> String {
         .or_else(|| matches.first().cloned())
         .unwrap_or(Value::Null);
     if best.is_null() {
-        return result_shell(
-            r#"<article class="best-card empty-state"><h2>No matching spread</h2><p>No spread meets this target. Adjust the KO chance, nature, or battle conditions.</p></article>"#,
-            "",
+        return (
+            result_shell(
+                r#"<article class="best-card empty-state"><h2>No matching spread</h2><p>No spread meets this target. Adjust the KO chance, nature, or battle conditions.</p></article>"#,
+                "",
+            ),
+            String::new(),
         );
     }
-    let mut html = String::new();
+    let mut hero = String::new();
     if let Some(result) = best.get("result").or_else(|| best.get("combined")) {
-        html.push_str(&damage_card(
+        hero.push_str(&damage_card(
             result,
             best.get("rolls").or_else(|| result.get("rolls")),
         ));
     }
-    html.push_str(&matches_table(&matches));
-    html.push_str(&best_spread_card(&best, mode));
-    result_shell(&html, "")
+    hero.push_str(&best_spread_card(&best, mode));
+    let rankings = if matches.is_empty() {
+        String::new()
+    } else {
+        matches_table(&matches)
+    };
+    (result_shell(&hero, ""), rankings)
+}
+
+#[cfg(test)]
+fn render_json_result(mode: Mode, json: &str) -> String {
+    let (hero, rankings) = split_json_result(mode, json);
+    format!("{hero}{rankings}")
 }
 
 fn result_shell(body: &str, extra: &str) -> String {
@@ -466,22 +496,28 @@ fn damage_card(summary: &Value, rolls: Option<&Value>) -> String {
         .get("percent_max")
         .and_then(Value::as_f64)
         .unwrap_or(0.0);
-    let ko = summary
-        .get("ko_chance")
-        .and_then(Value::as_f64)
-        .map(percent)
-        .unwrap_or_else(|| "-".to_owned());
+    let ko_raw = summary.get("ko_chance").and_then(Value::as_f64);
+    let ko = ko_raw.map(percent).unwrap_or_else(|| "-".to_owned());
+    let tone = if pmax >= 85.0 || ko_raw.is_some_and(|value| value >= 0.5) {
+        "is-lethal"
+    } else if pmax >= 50.0 || ko_raw.is_some_and(|value| value > 0.0) {
+        "is-warn"
+    } else {
+        "is-safe"
+    };
+    let pmin_clamped = pmin.clamp(0.0, 100.0);
+    let pmax_clamped = pmax.clamp(0.0, 100.0);
     format!(
         r#"<article class="damage-card" data-tab-panel="damage">
   <div class="damage-grid">
     <div><small>Damage</small><b>{min}–{max} <span class="unit">HP</span></b><span>{pmin:.1}–{pmax:.1}%</span></div>
-    <div><small>KO Chance</small><b>{ko}</b></div>
+    <div><small>KO Chance</small><b class="ko-metric {tone}">{ko}</b></div>
     <div><small>Max damage</small><b>{max} HP</b></div>
   </div>
-  <div class="meter"><span style="width: {meter}%"></span></div>
+  <div class="meter {tone}"><span style="width: {pmax_clamped}%"></span><span class="damage-range" style="left: {pmin_clamped}%; width: {range}%"></span></div>
   {rolls}
 </article>"#,
-        meter = pmax.clamp(0.0, 100.0),
+        range = (pmax_clamped - pmin_clamped).max(0.0),
         rolls = damage_rolls(rolls),
     )
 }
@@ -640,47 +676,25 @@ fn ko_chance_select(name: &str, selected_rolls: u8) -> String {
     format!(r#"<select name="{name}" data-ko-rolls>{options}</select>"#)
 }
 
-fn boost_stage_row(prefix: &str) -> String {
-    let input = |stat: &str, label: &str| {
-        format!(
-            r#"<input aria-label="{prefix} {label} boost" name="{prefix}_{stat}" type="number" min="-6" max="6" step="1" value="0" data-boost-key="{stat}"/>"#
-        )
-    };
-    let row = [
-        r#"<input aria-label="HP boost unavailable" type="number" value="0" disabled/>"#.to_owned(),
-        input("attack", "Atk"),
-        input("defense", "Def"),
-        input("special_attack", "SpA"),
-        input("special_defense", "SpD"),
-        input("speed", "Spe"),
-    ]
-    .join("");
-    format!(
-        r#"<div class="boost-stage" data-boost-row="{prefix}">
-  <div class="boost-hint">Boosts</div>
-  <div class="statline boost-statline"><span>HP</span><span>Atk</span><span>Def</span><span>SpA</span><span>SpD</span><span>Spe</span></div>
-  <div class="sp-row boost-row">{row}</div>
-</div>"#
-    )
-}
-
-fn _boost_inputs(prefix: &str) -> String {
-    ["attack", "defense", "special_attack", "special_defense", "speed"]
-        .into_iter()
-        .map(|stat| {
-            let label = match stat {
-                "attack" => "Atk",
-                "defense" => "Def",
-                "special_attack" => "SpA",
-                "special_defense" => "SpD",
-                _ => "Spe",
+fn boost_select(prefix: &str, stat: &str, label: &str) -> String {
+    let options = (-6..=6)
+        .rev()
+        .map(|stage| {
+            let selected = if stage == 0 { " selected" } else { "" };
+            let text = if stage > 0 {
+                format!("+{stage}")
+            } else if stage == 0 {
+                "—".to_owned()
+            } else {
+                stage.to_string()
             };
-            format!(
-                r#"<label>{label}<input name="{prefix}_{stat}" type="number" min="-6" max="6" value="0"/></label>"#
-            )
+            format!(r#"<option value="{stage}"{selected}>{text}</option>"#)
         })
         .collect::<Vec<_>>()
-        .join("")
+        .join("");
+    format!(
+        r#"<select class="boost-select" aria-label="{prefix} {label} boost" name="{prefix}_{stat}" data-boost-key="{stat}">{options}</select>"#
+    )
 }
 
 fn sp_heading(label: &str, nature: &str, clear_defender: bool) -> String {
@@ -690,46 +704,75 @@ fn sp_heading(label: &str, nature: &str, clear_defender: bool) -> String {
         ""
     };
     format!(
-        r#"<div class="sp-heading"><div class="boost-hint sp-hint">{label}{clear}</div><label class="nature"><span>Nature</span>{nature}</label></div>"#
+        r#"<div class="sp-heading"><div class="boost-hint sp-hint">{label}<span class="sp-budget" data-sp-budget hidden></span>{clear}</div><label class="nature"><span>Nature</span>{nature}</label></div>"#
     )
 }
 
-fn optimized_sp_row(nature: &str, clear_defender: bool) -> String {
-    let cells = [
-        ("hp", "HP"),
-        ("atk", "Atk"),
-        ("def", "Def"),
-        ("spa", "SpA"),
-        ("spd", "SpD"),
-        ("spe", "Spe"),
-    ]
-    .into_iter()
-    .map(|(key, label)| {
-        format!(r#"<span><small>{label}</small><b data-preview-sp="{key}">–</b></span>"#)
-    })
-    .collect::<Vec<_>>()
-    .join("");
-    format!(
-        r#"<div class="optimized-sp-preview">{heading}<div class="preview-stats">{cells}</div></div>"#,
-        heading = sp_heading("Current SPs <span>Input</span>", nature, clear_defender),
-    )
-}
+fn stat_table(
+    side: &str,
+    nature: &str,
+    is_optimized: bool,
+    clear_defender: bool,
+    defaults: [u8; 6],
+    named_locks: bool,
+) -> String {
+    let specs = [
+        ("hp", "HP", None, "lock_hp"),
+        ("atk", "Atk", Some("attack"), "lock_attack"),
+        ("def", "Def", Some("defense"), "lock_defense"),
+        ("spa", "SpA", Some("special_attack"), "lock_special_attack"),
+        (
+            "spd",
+            "SpD",
+            Some("special_defense"),
+            "lock_special_defense",
+        ),
+        ("spe", "Spe", Some("speed"), "lock_speed"),
+    ];
+    let rows = specs
+        .into_iter()
+        .enumerate()
+        .map(|(index, (key, label, boost_stat, lock_name))| {
+            let sp_cell = if is_optimized {
+                format!(
+                    r#"<span class="sp-preview-cell"><span class="sp-preview-bar" data-preview-bar="{key}"></span><b data-preview-sp="{key}">–</b></span>"#
+                )
+            } else {
+                let name_attr = if named_locks {
+                    format!(r#" name="{lock_name}""#)
+                } else {
+                    String::new()
+                };
+                let value = defaults[index];
+                let pct = (f32::from(value) / 32.0) * 100.0;
+                format!(
+                    r#"<span class="sp-edit-cell"><input class="sp-slider" type="range" min="0" max="32" step="1" aria-label="{label} stat points slider" data-sp-slider="{key}" value="{value}" style="--pct: {pct:.1}%"/><input{name_attr} class="sp-number" type="number" min="0" max="32" step="1" aria-label="{label} stat points" data-sp-key="{key}" value="{value}"/><button type="button" class="sp-max-btn" data-sp-max="{key}" title="Toggle 0 / 32 {label} SP">32</button></span>"#
+                )
+            };
+            let boost_cell = match boost_stat {
+                Some(stat) => boost_select(side, stat, label),
+                None => r#"<span class="boost-na" aria-hidden="true">—</span>"#.to_owned(),
+            };
+            format!(
+                r#"<div class="stat-row" data-stat-row="{key}"><span class="stat-label" data-stat-label="{key}">{label}</span>{sp_cell}{boost_cell}</div>"#
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("");
 
-fn attacker_sp_row(nature: &str) -> String {
+    let label = if is_optimized {
+        "Current SPs <span>Input</span>"
+    } else {
+        "SPs"
+    };
+    let row_attr = if is_optimized {
+        r#" class="stat-table preview-stats""#.to_owned()
+    } else {
+        format!(r#" class="stat-table display-sps" data-sp-row="{side}""#)
+    };
     format!(
-        r#"{heading}
-<div class="statline sp-statline"><span>HP</span><span>Atk</span><span>Def</span><span>SpA</span><span>SpD</span><span>Spe</span></div>
-<div class="sp-row display-sps" data-sp-row="attacker"><input type="number" min="0" max="32" step="1" aria-label="HP stat points" data-sp-key="hp" value="0"/><input type="number" min="0" max="32" step="1" aria-label="Atk stat points" data-sp-key="atk" value="32"/><input type="number" min="0" max="32" step="1" aria-label="Def stat points" data-sp-key="def" value="0"/><input type="number" min="0" max="32" step="1" aria-label="SpA stat points" data-sp-key="spa" value="0"/><input type="number" min="0" max="32" step="1" aria-label="SpD stat points" data-sp-key="spd" value="0"/><input type="number" min="0" max="32" step="1" aria-label="Spe stat points" data-sp-key="spe" value="0"/></div>"#,
-        heading = sp_heading("SPs", nature, false)
-    )
-}
-
-fn defender_sp_row(nature: &str) -> String {
-    format!(
-        r#"{heading}
-<div class="statline sp-statline spread"><span>HP</span><span>Atk</span><span>Def</span><span>SpA</span><span>SpD</span><span>Spe</span></div>
-<div class="sp-row display-sps" data-sp-row="defender"><input name="lock_hp" type="number" min="0" max="32" step="1" aria-label="HP stat points" data-sp-key="hp" value="4"/><input name="lock_attack" type="number" min="0" max="32" step="1" aria-label="Atk stat points" data-sp-key="atk" value="0"/><input name="lock_defense" type="number" min="0" max="32" step="1" aria-label="Def stat points" data-sp-key="def" value="0"/><input name="lock_special_attack" type="number" min="0" max="32" step="1" aria-label="SpA stat points" data-sp-key="spa" value="0"/><input name="lock_special_defense" type="number" min="0" max="32" step="1" aria-label="SpD stat points" data-sp-key="spd" value="28"/><input name="lock_speed" type="number" min="0" max="32" step="1" aria-label="Spe stat points" data-sp-key="spe" value="0"/></div>"#,
-        heading = sp_heading("SPs", nature, true)
+        r#"<div class="stats-block">{heading}<div class="stat-table-head"><span>Stat</span><span>SP</span><span>Boost</span></div><div{row_attr}>{rows}</div></div>"#,
+        heading = sp_heading(label, nature, clear_defender),
     )
 }
 
