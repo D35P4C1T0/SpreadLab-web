@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "ruleset": "Pokemon Champions Regulation M-C normal dex",
+  "ruleset": "Pokemon Champions Regulation M-D normal dex",
   "generation": 10,
   "entrypoints": ["CALCULATE_ALL_MOVES_SV", "GET_DAMAGE_SV", "getKOChanceText"],
   "includedFiles": [
@@ -19,8 +19,8 @@
     "browserPresentation": "HTML, CSS, JQuery events, DOM descriptions, local storage, audio, and images do not affect semantic library results",
     "legacyGenerations": "Generation 1-9 entrypoints are unreachable when gen is 10",
     "legendsZA": "gen == 9.5 branches are unreachable when gen is 10",
-    "dynamaxAndMax": "not available in Champions Regulation M-C normal dex",
-    "zMoves": "not available in Champions Regulation M-C normal dex",
+    "dynamaxAndMax": "not available in Champions Regulation M-D normal dex",
+    "zMoves": "not available in Champions Regulation M-D normal dex",
     "championsNatDex": "separate future milestone",
     "optimizer": "Rust-only feature, absent from reference damage engine"
   },

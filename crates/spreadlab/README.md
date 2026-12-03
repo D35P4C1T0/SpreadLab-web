@@ -3,7 +3,7 @@
 SpreadLab is an alpha Pokemon Champions Stat Point optimizer for:
 
 ```text
-[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)
+[Gen 9 Champions] VGC 2026 Reg M-D (Bo3)
 ```
 
 > Alpha status: interfaces, CLI output, public API structs, and optimizer reports may
@@ -71,11 +71,12 @@ The wasm module exports JSON-string functions for browser callers:
 
 Use `wasm-bindgen` or `wasm-pack` to generate JavaScript glue for the browser.
 
-## Damage library update (Reg M-C)
+## Damage library update (Reg M-D)
 
-The pinned revision is `96f55ef04e66d882457af4f009f228de0e73afdc`.
-Metadata and `list regulation` now use Regulation M-C. The Rust
-`regulation_m_b_names()` method remains available for older consumers.
+Metadata and `list regulation` now use Regulation M-D. The Rust
+`regulation_m_b_names()` and `regulation_m_c_names()` methods remain available
+for older consumers. `FieldRequest` also accepts `flash_fire_boost` for
+Champions' persistent Flash Fire boost across Mega Evolution.
 Move flags, fixed hit counts, and automatic critical hits come from upstream's
 typed move metadata. Item and ability names resolve through upstream tables;
 explicit `Ability On:` lines override the upstream default toggle state.

@@ -3,7 +3,7 @@ use crate::stats::BaseStats;
 use damage_calc::data::champions::{
     champions_reference_move, CHAMPIONS_ABILITIES, CHAMPIONS_ITEM_VALUES,
     CHAMPIONS_REFERENCE_ABILITY_VALUES, CHAMPIONS_SPECIES, REGULATION_M_B_POKEMON,
-    REGULATION_M_C_POKEMON,
+    REGULATION_M_C_POKEMON, REGULATION_M_D_POKEMON,
 };
 use damage_calc::{Ability, Category, Item, Move, PokemonType};
 use serde::Deserialize;
@@ -138,7 +138,9 @@ impl ChampionsData {
         for (alias, canonical) in [
             ("Floette", "Floette (Eternal Flower)"),
             ("Gourgeist", "Gourgeist (Medium Variety)"),
+            ("Greninja-Bond", "Greninja (Battle Bond)"),
             ("Lycanroc", "Lycanroc (Midday Form)"),
+            ("Tatsugiri", "Tatsugiri (Curly Form)"),
         ] {
             if let Some(species) = species_by_key.get(&normalize_name(canonical)).cloned() {
                 species_by_key.insert(normalize_name(alias), species);
@@ -191,6 +193,10 @@ impl ChampionsData {
 
     pub fn regulation_m_c_names(&self) -> impl Iterator<Item = &'static str> {
         REGULATION_M_C_POKEMON.iter().copied()
+    }
+
+    pub fn regulation_m_d_names(&self) -> impl Iterator<Item = &'static str> {
+        REGULATION_M_D_POKEMON.iter().copied()
     }
 
     pub fn item_names(&self) -> impl Iterator<Item = &'static str> {
@@ -331,9 +337,12 @@ pub fn parse_ability(raw: &str) -> Result<Ability, DataError> {
         "bulletproof" => Ability::Bulletproof,
         "clearbody" => Ability::ClearBody,
         "cloudnine" => Ability::CloudNine,
+        "colorchange" => Ability::ColorChange,
         "comatose" => Ability::Comatose,
+        "commander" => Ability::Commander,
         "competitive" => Ability::Competitive,
         "contrary" => Ability::Contrary,
+        "costar" => Ability::Costar,
         "dazzling" => Ability::Dazzling,
         "dauntlessshield" => Ability::DauntlessShield,
         "damp" => Ability::Damp,
@@ -341,7 +350,7 @@ pub fn parse_ability(raw: &str) -> Result<Ability, DataError> {
         "defiant" => Ability::Defiant,
         "disguise" => Ability::Disguise,
         "download" => Ability::Download,
-        "dragonmaw" => Ability::DragonMaw,
+        "dragonmaw" | "dragonsmaw" => Ability::DragonMaw,
         "dragonize" => Ability::Dragonize,
         "dryskin" => Ability::DrySkin,
         "eartheater" => Ability::EarthEater,
@@ -435,10 +444,12 @@ pub fn parse_ability(raw: &str) -> Result<Ability, DataError> {
         "skilllink" => Ability::SkillLink,
         "sheerforce" => Ability::SheerForce,
         "simple" => Ability::Simple,
+        "slowstart" => Ability::SlowStart,
         "sniper" => Ability::Sniper,
         "solidrock" => Ability::SolidRock,
         "solarpower" => Ability::SolarPower,
         "soundproof" => Ability::Soundproof,
+        "specialorder" => Ability::SpecialOrder,
         "spicyspray" => Ability::SpicySpray,
         "stamina" => Ability::Stamina,
         "stakeout" => Ability::Stakeout,
@@ -460,6 +471,7 @@ pub fn parse_ability(raw: &str) -> Result<Ability, DataError> {
         "tanglinghair" => Ability::TanglingHair,
         "torrent" => Ability::Torrent,
         "toughclaws" => Ability::ToughClaws,
+        "toxicboost" => Ability::ToxicBoost,
         "cottondown" => Ability::CottonDown,
         "terashell" => Ability::TeraShell,
         "trace" => Ability::Trace,
@@ -472,6 +484,7 @@ pub fn parse_ability(raw: &str) -> Result<Ability, DataError> {
         "weakarmor" => Ability::WeakArmor,
         "waterbubble" => Ability::WaterBubble,
         "waterabsorb" => Ability::WaterAbsorb,
+        "watercompaction" => Ability::WaterCompaction,
         "waterveil" => Ability::WaterVeil,
         "minus" => Ability::Minus,
         "windpower" => Ability::WindPower,
@@ -503,15 +516,20 @@ pub fn parse_item(raw: &str) -> Result<Item, DataError> {
         "expertbelt" => Item::ExpertBelt,
         "electricseed" => Item::ElectricSeed,
         "eviolite" => Item::Eviolite,
+        "flameorb" => Item::FlameOrb,
         "floatstone" => Item::FloatStone,
         "focussash" => Item::FocusSash,
         "grassyseed" => Item::GrassySeed,
         "hearthflamemask" => Item::HearthflameMask,
+        "heatranite" => Item::Heatranite,
         "ironball" => Item::IronBall,
+        "latiasite" => Item::Latiasite,
+        "latiosite" => Item::Latiosite,
         "lightball" => Item::LightBall,
         "leftovers" => Item::Leftovers,
         "lifeorb" => Item::LifeOrb,
         "mentalherb" => Item::MentalHerb,
+        "mirrorherb" => Item::MirrorHerb,
         "mistyseed" => Item::MistySeed,
         "muscleband" => Item::MuscleBand,
         "wiseglasses" => Item::WiseGlasses,
@@ -521,7 +539,10 @@ pub fn parse_item(raw: &str) -> Result<Item, DataError> {
         "ringtarget" => Item::RingTarget,
         "scopelens" => Item::ScopeLens,
         "shellbell" => Item::ShellBell,
+        "tatsugirinite" => Item::Tatsugirinite,
+        "toxicorb" => Item::ToxicOrb,
         "utilityumbrella" => Item::UtilityUmbrella,
+        "weaknesspolicy" => Item::WeaknessPolicy,
         "wellspringmask" => Item::WellspringMask,
         "flameplate" => Item::FlamePlate,
         "splashplate" => Item::SplashPlate,
@@ -795,9 +816,25 @@ mod tests {
     fn current_metadata_and_typed_resolvers_follow_upstream() {
         let data = ChampionsData::load().unwrap();
         assert!(data.regulation_m_c_names().count() > data.regulation_m_b_names().count());
-        for name in data.regulation_m_c_names() {
+        assert!(data.regulation_m_d_names().count() > data.regulation_m_c_names().count());
+        for name in data.regulation_m_d_names() {
             data.species(name).unwrap();
         }
+        assert_eq!(
+            data.species("Tatsugiri").unwrap().display_name,
+            "Tatsugiri (Curly Form)"
+        );
+        assert_eq!(
+            data.species("Greninja-Bond").unwrap().display_name,
+            "Greninja (Battle Bond)"
+        );
+        assert!(
+            data.move_data("Dragon Energy")
+                .unwrap()
+                .to_damage_move()
+                .unwrap()
+                .is_spread
+        );
         for &(name, expected) in CHAMPIONS_ITEM_VALUES {
             assert_eq!(parse_item(name).unwrap(), expected, "{name}");
         }

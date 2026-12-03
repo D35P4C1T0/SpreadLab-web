@@ -6,7 +6,7 @@ const { test } = require('node:test');
 
 // Exercise the browser's pure catalog functions without a DOM dependency.
 const source = fs.readFileSync(path.join(__dirname, '../assets/app.js'), 'utf8');
-const names = ['setPokemonList', 'baseSpeciesName', 'defaultSpeciesForBase', 'canonicalSpeciesName', 'sortedUniqueNames', 'normalizeName', 'megaStoneForPokemon', 'megaPokemonNameVariants', 'normalizeMegaPokemonKey', 'abilityEnabled', 'stripAbilityEnabled', 'normalizedSetText', 'replaceOrInsertAfter'];
+const names = ['setPokemonList', 'baseSpeciesName', 'defaultSpeciesForBase', 'canonicalSpeciesName', 'sortedUniqueNames', 'normalizeName', 'megaStoneForPokemon', 'megaPokemonNameVariants', 'normalizeMegaPokemonKey', 'abilityEnabled', 'stripAbilityEnabled', 'normalizedSetText', 'replaceOrInsertAfter', 'bindShareButton'];
 const functions = names.map(name => {
   const start = source.indexOf(`function ${name}(`);
   assert.ok(start >= 0, name);
@@ -32,6 +32,33 @@ test('ability toggle stays separate from Showdown text and legacy annotations ar
   assert.equal(evaluate(`normalizedSetText(${JSON.stringify(disabled)})`), disabled);
   const imported = 'Floette-Mega @ Floettite\nAbility: Fairy Aura\nEVs: 252 SpA';
   assert.equal(evaluate(`stripAbilityEnabled(${JSON.stringify(imported + '\nAbility Enabled: false')})`).trim(), imported);
+  assert.equal(
+    evaluate(`normalizedSetText(${JSON.stringify(imported)})`),
+    'Mega Floette @ Floettite\nAbility: Fairy Aura\nEVs: 252 SpA',
+  );
+});
+
+test('bindShareButton wires share click without re-reading location.hash', () => {
+  let clicks = 0;
+  const attackerEditor = { value: 'Edited Attacker' };
+  const button = {
+    dataset: {},
+    addEventListener(event) {
+      if (event === 'click') clicks += 1;
+    },
+  };
+  context.location = { hash: '#eyJhIjoiT2xkIEF0dGFja2VyIn0=' };
+  context.document = {
+    querySelector(selector) {
+      if (selector === '.share-action') return button;
+      if (selector === '[data-set-card="attacker"] .raw-editor') return attackerEditor;
+      return null;
+    },
+  };
+  evaluate('bindShareButton()');
+  evaluate('bindShareButton()');
+  assert.equal(clicks, 1);
+  assert.equal(attackerEditor.value, 'Edited Attacker');
 });
 
 test('ordinary and Z Mega forms keep distinct stones and Showdown aliases', () => {
@@ -67,6 +94,32 @@ test('all six M-C Mega Stones select their correct Mega', () => {
     'Absolite Z': 'Mega Absol Z', 'Salamencite': 'Mega Salamence',
     'Garchompite Z': 'Mega Garchomp Z', 'Lucarionite Z': 'Mega Lucario Z',
     'Golisopite': 'Mega Golisopod', 'Baxcalibrite': 'Mega Baxcalibur',
+  })) {
+    assert.equal(evaluate(`megaStonePokemon[${JSON.stringify(stone)}]`), species);
+  }
+});
+
+test('M-D form imports select canonical forms and stable defaults', () => {
+  const aliases = {
+    'Tatsugiri': 'Tatsugiri (Curly Form)',
+    'Tatsugiri-Curly': 'Tatsugiri (Curly Form)',
+    'Tatsugiri-Droopy': 'Tatsugiri (Droopy Form)',
+    'Tatsugiri-Stretchy': 'Tatsugiri (Stretchy Form)',
+    'Greninja-Bond': 'Greninja (Battle Bond)',
+    'Greninja (Battle Bond)': 'Greninja (Battle Bond)',
+  };
+  evaluate(`setPokemonList(${JSON.stringify([...new Set(Object.values(aliases))])})`);
+  for (const [alias, canonical] of Object.entries(aliases)) {
+    assert.equal(evaluate(`canonicalSpeciesName(${JSON.stringify(alias)})`), canonical);
+  }
+});
+
+test('all four M-D Mega Stones select their correct Mega', () => {
+  for (const [stone, species] of Object.entries({
+    Latiasite: 'Mega Latias',
+    Latiosite: 'Mega Latios',
+    Heatranite: 'Mega Heatran',
+    Tatsugirinite: 'Mega Tatsugiri',
   })) {
     assert.equal(evaluate(`megaStonePokemon[${JSON.stringify(stone)}]`), species);
   }

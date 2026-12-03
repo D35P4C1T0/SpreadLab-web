@@ -491,6 +491,13 @@ pub enum Ability {
     BadDreams,
     GrassySurge,
     PsychicSurge,
+    ColorChange,
+    SlowStart,
+    ToxicBoost,
+    WaterCompaction,
+    Commander,
+    Costar,
+    SpecialOrder,
 }
 
 impl Ability {
@@ -533,6 +540,14 @@ pub enum Item {
     LucarioniteZ,
     Golisopite,
     Baxcalibrite,
+    ToxicOrb,
+    FlameOrb,
+    WeaknessPolicy,
+    MirrorHerb,
+    Latiasite,
+    Latiosite,
+    Heatranite,
+    Tatsugirinite,
     BigRoot,
     StickyBarb,
     BrightPowder,
@@ -1189,6 +1204,9 @@ pub struct Field {
     pub defender_binding: bool,
     #[cfg_attr(feature = "serde", serde(default))]
     pub defender_sea_of_fire: bool,
+    /// Champions Flash Fire status boost, which persists after Mega Evolution.
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub flash_fire_boost: bool,
 }
 
 impl Default for Field {
@@ -1231,6 +1249,7 @@ impl Default for Field {
             defender_curse: false,
             defender_binding: false,
             defender_sea_of_fire: false,
+            flash_fire_boost: false,
         }
     }
 }

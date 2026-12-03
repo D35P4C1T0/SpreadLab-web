@@ -277,6 +277,7 @@ function oracleSide(common, side = {}) {
     isRedItem: false,
     isBlueItem: false,
     isCharge: side.charge ?? false,
+    isflashFireChamps: side.flashFireBoost ?? false,
   };
 }
 
@@ -333,7 +334,7 @@ function oracleKoChances(damageIn, move, defender, field, attacker) {
     } else eot += effect.val;
   }
   return [1, 2, 3, 4].map((uses) => getKOChance(
-    damage, multihit, defender.curHP - hazards, eot, uses, defender.maxHP,
+    damage, multihit, defender.curHP - hazards, uses === 1 && eot > 0 ? 0 : eot, uses, defender.maxHP,
     toxicCounter, restoreHP, restoreThreshold, 1, eotDict
   ));
 }

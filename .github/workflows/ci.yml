@@ -61,7 +61,7 @@ jobs:
       - name: Check out pinned JavaScript reference
         run: |
           git clone https://github.com/nerd-of-now/NCP-VGC-Damage-Calculator.git "$NCP_REFERENCE"
-          git -C "$NCP_REFERENCE" checkout 1369b359b85f0a6343df006acde92cc4a7d07805
+          git -C "$NCP_REFERENCE" checkout 3c31b622c229ff1db7dabe328bf51ef955f9ddcd
 
       - name: Engine tests against the pinned JavaScript oracle
         run: cargo test --locked -p pkmn-dmg-lib

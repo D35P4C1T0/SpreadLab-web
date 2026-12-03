@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/nerd-of-now/NCP-VGC-Damage-Calculator.git",
-  "commit": "1369b359b85f0a6343df006acde92cc4a7d07805",
-  "auditedAt": "2026-09-14",
+  "commit": "3c31b622c229ff1db7dabe328bf51ef955f9ddcd",
+  "auditedAt": "2026-12-03",
   "files": {
     "script_res/damage_SV.js": "91a03edd19805b3d101e0a37231e87573b03a0f08a28966fdec97c73ba9c9f2c",
-    "script_res/damage_MASTER.js": "7af419c58751b06d6e2e21f7f2f12fb797289f565558a86e614ab0a9c1ae8e68",
+    "script_res/damage_MASTER.js": "6d8e2c39ccfe14ee4fa7626889f42eee58d412e319a0bacd526894157e9181b4",
     "script_res/ko_chance.js": "42487c88108fde388e6a97d844ad95fd80e1823e316a1e2d55c300f6456a9a32",
     "script_res/stat_data.js": "4e0cfd94e6796c137a9ba6cce28724927c2db37c746136574a86ac24c208a15b",
     "script_res/type_data.js": "f1fe4ab101d4a7ae13aa2d21658490df0924d1e3bf8ee19c2ea1870bcb36927a",
-    "script_res/ability_data.js": "7f5e71f5204f92f441d13324367426cd38745a98658e50c60d1e8bb2cadebddd",
-    "script_res/item_data.js": "7fef551dc97f3c12b7c557820d852c2c55039960a0b35baa4d11083aeee67d78",
-    "script_res/move_data.js": "a37c7f624011c07a7d6620b74bca46a3da8faa684c2e7bea6d50235a033209ec",
-    "script_res/pokedex.js": "2e2a49a76bbc104486f8ea65623b1e21b727d8cb73a2a1123c3ac17b52915985",
-    "script_res/setdex_ncp-g10.js": "da68ddc22af57e156727980e05a46dcf2e31f1bfd80ea6a47b88fb2df173f443",
-    "script_res/ap_calc.js": "a4f9c1fe16af18a9d9545b1788d50b2d97f56a7bc84c5363e1ba18d940fa09ba",
+    "script_res/ability_data.js": "11148f5a28ff5a9a5b6239acf1be048baae1f389ce3d7abe07f7fc5a1c250f47",
+    "script_res/item_data.js": "d80598cf4ce34cece366ceb2c40da3e47ace0dddbc3ace751e6fc6412e2d9db6",
+    "script_res/move_data.js": "b2db0adc7486a3cdd33e41c486bf0abdcdbb4e5aa933c1ae052428c7f0bf2dbe",
+    "script_res/pokedex.js": "7006b5f0e7a075ebb2980c3674b1393ca26ee893525018dce8878c64deb92e94",
+    "script_res/setdex_ncp-g10.js": "e647ce613679b64c51a023a2f9156c67150217737040741643830f07d810d8cb",
+    "script_res/ap_calc.js": "59d78aa6a859930c766eebb8296f94d6c318f0c4fe48b38c3c46a705f1dcdf87",
     "script_res/nature_data.js": "7adc03e1df3acc26a1cb790155c2b1983eb2e954b12ad6f793a17cd5ac56f8d3"
   }
 }

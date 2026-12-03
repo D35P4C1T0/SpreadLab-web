@@ -1,7 +1,7 @@
 use crate::data::items::{gem_type, is_gem, item_boost_type};
 use crate::mechanics::modifiers::{
-    apply_mod, chain_mods, MOD_1_1, MOD_1_1_ALT, MOD_1_2, MOD_1_3, MOD_1_33, MOD_1_5, MOD_DOUBLE,
-    MOD_HALF,
+    apply_mod, chain_mods, MOD_1_1, MOD_1_1_ALT, MOD_1_2, MOD_1_25, MOD_1_3, MOD_1_33, MOD_1_5,
+    MOD_DOUBLE, MOD_HALF,
 };
 use crate::types::{
     Ability, Category, Field, Item, Move, Pokemon, PokemonType, RivalryTarget, StatusCondition,
@@ -15,6 +15,7 @@ pub(super) fn calc_bp_mods(
     move_: &Move,
     attacker: &Pokemon,
     defender: &Pokemon,
+    def_ability: Ability,
     field: &Field,
     base_power: u16,
     ate_ize_boosted: bool,
@@ -81,6 +82,18 @@ pub(super) fn calc_bp_mods(
         || (attacker.ability == Ability::SteelySpirit && move_.type_ == PokemonType::Steel)
     {
         push_mod(&mut mods, modifiers, "base power ability 1.5", MOD_1_5);
+    }
+    if attacker.ability == Ability::ToxicBoost
+        && matches!(
+            attacker.status,
+            StatusCondition::Poisoned | StatusCondition::BadlyPoisoned
+        )
+        && move_.category == Category::Physical
+    {
+        push_mod(&mut mods, modifiers, "Toxic Boost", MOD_DOUBLE);
+    }
+    if def_ability == Ability::DrySkin && move_.type_ == PokemonType::Fire {
+        push_mod(&mut mods, modifiers, "Dry Skin", MOD_1_25);
     }
 
     if (attacker.item == Item::MuscleBand && move_.category == Category::Physical)

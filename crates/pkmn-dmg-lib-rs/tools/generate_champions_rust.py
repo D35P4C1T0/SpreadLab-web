@@ -15,6 +15,7 @@ ITEMS = ROOT / "data" / "champions" / "items.json"
 ROSTER_M_A = ROOT / "data" / "champions" / "regulation_m_a_pokemon.json"
 ROSTER_M_B_ADDITIONS = ROOT / "data" / "champions" / "regulation_m_b_additions.json"
 ROSTER_M_C_ADDITIONS = ROOT / "data" / "champions" / "regulation_m_c_additions.json"
+ROSTER_M_D_ADDITIONS = ROOT / "data" / "champions" / "regulation_m_d_additions.json"
 OUT = ROOT / "src" / "data" / "champions.rs"
 REFERENCE = ROOT / "data" / "champions" / "generated" / "reference-inventory.json"
 
@@ -26,8 +27,10 @@ def rust_str(value: str) -> str:
 def enum_variant(value: str) -> str:
     variant = re.sub(r"[^A-Za-z0-9]", "", value)
     return {
+        "DragonsMaw": "DragonMaw",
         "MindsEye": "MindEye",
         "GoodasGold": "GoodAsGold",
+        "TickFat": "ThickFat",
         "ZerotoHero": "ZeroToHero",
     }.get(variant, variant)
 
@@ -54,6 +57,8 @@ def main() -> None:
     roster_m_b = regulation_m_b_roster(roster_m_a)
     additions_c = json.loads(ROSTER_M_C_ADDITIONS.read_text())
     roster_m_c = roster_m_b + additions_c["regular"] + additions_c["mega"]
+    additions_d = json.loads(ROSTER_M_D_ADDITIONS.read_text())
+    roster_m_d = roster_m_c + additions_d["regular"] + additions_d["mega"]
     reference = json.loads(REFERENCE.read_text())
     reference_species_by_name = {entry["name"]: entry for entry in reference["pokemon"]}
 
@@ -79,6 +84,8 @@ def main() -> None:
         "    pub is_regulation_m_b: bool,",
         "    /// Whether this species/form is usable under Regulation M-C.",
         "    pub is_regulation_m_c: bool,",
+        "    /// Whether this species/form is usable under Regulation M-D.",
+        "    pub is_regulation_m_d: bool,",
         "}",
         "",
         "/// Lightweight ability entry from normalized Champions data.",
@@ -245,6 +252,15 @@ def main() -> None:
         "pub const REGULATION_M_C_POKEMON: &[&str] = &[",
     ])
     push_string_list(lines, roster_m_c)
+    lines.extend([
+        "];",
+        "",
+        "/// Regulation M-D additions over M-C.",
+        'pub const REGULATION_M_D_ADDITIONS_JSON: &str = include_str!("../../data/champions/regulation_m_d_additions.json");',
+        "/// Regulation M-D legal Pokemon roster names.",
+        "pub const REGULATION_M_D_POKEMON: &[&str] = &[",
+    ])
+    push_string_list(lines, roster_m_d)
     lines.extend(
         [
             "];",
@@ -262,6 +278,7 @@ def main() -> None:
                 f"        is_regulation_m_a: {str(entry['isRegulationMA']).lower()},",
                 f"        is_regulation_m_b: {str(entry['isRegulationMB']).lower()},",
                 f"        is_regulation_m_c: {str(entry['isRegulationMC']).lower()},",
+                f"        is_regulation_m_d: {str(entry['isRegulationMD']).lower()},",
                 "    },",
             ]
         )
@@ -475,7 +492,12 @@ def main() -> None:
         "    REGULATION_M_C_POKEMON.iter().copied().find(|entry| *entry == name)",
         "}",
         "",
-        "/// Typed items available in Champions, including Regulation M-C additions.",
+        "/// Look up a Regulation M-D roster name.",
+        "pub fn regulation_m_d_pokemon(name: &str) -> Option<&'static str> {",
+        "    REGULATION_M_D_POKEMON.iter().copied().find(|entry| *entry == name)",
+        "}",
+        "",
+        "/// Typed items available in Champions, including Regulation M-D additions.",
         "pub const CHAMPIONS_ITEM_VALUES: &[(&str, Item)] = &[",
     ])
     for item in items:

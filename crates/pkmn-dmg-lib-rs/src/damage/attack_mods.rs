@@ -5,16 +5,21 @@ use crate::types::{
     Ability, Category, Field, Item, Move, Pokemon, PokemonType, Stat, StatusCondition, Weather,
 };
 
-use super::{is_half_hp, is_third_hp, push_mod, ModifierBreakdown};
+use super::{push_mod, ModifierBreakdown};
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn calc_attack_mods(
     move_: &Move,
     attacker: &Pokemon,
+    attacker_current_hp: u16,
+    attacker_max_hp: u16,
     attacker_highest_stat: Stat,
     def_ability: Ability,
     field: &Field,
     modifiers: &mut Vec<ModifierBreakdown>,
 ) -> Vec<i32> {
+    let is_half_hp = attacker_current_hp <= attacker_max_hp / 2;
+    let is_third_hp = attacker_current_hp <= attacker_max_hp / 3;
     let mut mods = Vec::new();
     if field.tablets_of_ruin
         && move_.category == Category::Physical
@@ -27,7 +32,12 @@ pub(super) fn calc_attack_mods(
     {
         push_mod(&mut mods, modifiers, "Vessel of Ruin", MOD_THREE_QUARTERS);
     }
-    if attacker.ability == Ability::Defeatist && is_half_hp(attacker) {
+    if (attacker.ability == Ability::SlowStart
+        && attacker.ability_on
+        && (move_.category == Category::Physical
+            || (move_.category == Category::Special && move_.is_z)))
+        || (attacker.ability == Ability::Defeatist && is_half_hp)
+    {
         push_mod(&mut mods, modifiers, "attack ability 0.5", MOD_HALF);
     }
     if ((attacker.ability == Ability::FlowerGift && field.weather.is_sun())
@@ -37,6 +47,12 @@ pub(super) fn calc_attack_mods(
     {
         push_mod(&mut mods, modifiers, "Flower Gift attack", MOD_1_5);
     }
+    if field.flash_fire_boost
+        && !(attacker.ability == Ability::FlashFire && attacker.ability_on)
+        && move_.type_ == PokemonType::Fire
+    {
+        push_mod(&mut mods, modifiers, "Flash Fire boost", MOD_1_5);
+    }
 
     if (attacker.ability == Ability::Guts
         && attacker.status != StatusCondition::Healthy
@@ -45,17 +61,13 @@ pub(super) fn calc_attack_mods(
             && attacker.status == StatusCondition::Burned
             && move_.category == Category::Special)
         || (attacker.ability == Ability::Overgrow
-            && is_third_hp(attacker)
+            && is_third_hp
             && move_.type_ == PokemonType::Grass)
-        || (attacker.ability == Ability::Blaze
-            && is_third_hp(attacker)
-            && move_.type_ == PokemonType::Fire)
+        || (attacker.ability == Ability::Blaze && is_third_hp && move_.type_ == PokemonType::Fire)
         || (attacker.ability == Ability::Torrent
-            && is_third_hp(attacker)
+            && is_third_hp
             && move_.type_ == PokemonType::Water)
-        || (attacker.ability == Ability::Swarm
-            && is_third_hp(attacker)
-            && move_.type_ == PokemonType::Bug)
+        || (attacker.ability == Ability::Swarm && is_third_hp && move_.type_ == PokemonType::Bug)
         || (attacker.ability == Ability::DragonMaw && move_.type_ == PokemonType::Dragon)
         || (attacker.ability == Ability::FlashFire
             && attacker.ability_on
@@ -90,8 +102,7 @@ pub(super) fn calc_attack_mods(
         push_mod(&mut mods, modifiers, "box legend attack", MOD_1_33);
     }
 
-    if (attacker.item == Item::LightBall
-        && matches!(attacker.name.as_str(), "Pikachu" | "Pikachu-Gmax"))
+    if (attacker.item == Item::LightBall && attacker.name.contains("Pikachu"))
         || (attacker.ability == Ability::WaterBubble && move_.type_ == PokemonType::Water)
         || (matches!(attacker.ability, Ability::HugePower | Ability::PurePower)
             && move_.category == Category::Physical)

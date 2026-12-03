@@ -1,7 +1,7 @@
 use crate::damage_bridge::{build_pokemon, evaluate_input, prepare_benchmark, DamageBenchmark};
 use crate::data::{parse_item, ChampionsData};
 use crate::showdown::build_champions_sp_line;
-use crate::spreads::{generate_spreads, SpreadSearch};
+use crate::spreads::{count_spreads, generate_spreads, SpreadSearch};
 use crate::stats::{champions_final_stats, FinalStats, StatPoints};
 use damage_calc::{
     Ability, DamageResult, Item, Nature, PokemonType, StatusCondition, Terrain, Weather,
@@ -491,6 +491,17 @@ pub fn optimized_combined_defensive_natures(
     Ok(canonical_natures())
 }
 
+const MAX_OPTIMIZE_CANDIDATES: u64 = 50_000;
+const MAX_OPTIMIZE_EVALUATIONS: u64 = 100_000;
+
+fn compare_ranked_spreads(left: &RankedSpread, right: &RankedSpread) -> std::cmp::Ordering {
+    right
+        .score
+        .partial_cmp(&left.score)
+        .unwrap_or(std::cmp::Ordering::Equal)
+        .then_with(|| left.sps.total().cmp(&right.sps.total()))
+}
+
 fn optimize(
     data: &ChampionsData,
     benchmarks: &[DamageBenchmark],
@@ -498,6 +509,9 @@ fn optimize(
     limit: usize,
     mode: OptimizationMode,
 ) -> Result<Vec<RankedSpread>, OptimizeError> {
+    if benchmarks.is_empty() || limit == 0 {
+        return Ok(Vec::new());
+    }
     // A defensive stat the pinned engine cannot read never changes the score, so it is
     // locked to its requested value (zero by default) instead of being varied. Defensive
     // ranking varies the defender's spread, offensive ranking the attacker's. A
@@ -519,7 +533,21 @@ fn optimize(
             search.locked.special_defense = Some(search.locked.special_defense.unwrap_or(0));
         }
     }
-    let mut ranked = Vec::new();
+    let candidates = count_spreads(search);
+    if candidates > MAX_OPTIMIZE_CANDIDATES {
+        return Err(OptimizeError::InvalidInput(format!(
+            "search space has {candidates} candidate spreads (limit {MAX_OPTIMIZE_CANDIDATES}); lock more stats or enable full_spend"
+        )));
+    }
+    let evaluations = candidates.saturating_mul(benchmarks.len() as u64);
+    if evaluations > MAX_OPTIMIZE_EVALUATIONS {
+        return Err(OptimizeError::InvalidInput(format!(
+            "search requires {evaluations} damage evaluations (limit {MAX_OPTIMIZE_EVALUATIONS}); lock more stats or reduce benchmarks"
+        )));
+    }
+
+    let prune_at = limit.saturating_mul(2).max(64);
+    let mut ranked = Vec::with_capacity(prune_at.min(candidates as usize));
     let prepared = benchmarks
         .iter()
         .map(|benchmark| prepare_benchmark(data, benchmark))
@@ -530,16 +558,12 @@ fn optimize(
         let mut score = 0.0;
         let final_stats = match mode {
             OptimizationMode::Defensive => {
-                let Some(first) = benchmarks.first() else {
-                    continue;
-                };
+                let first = &benchmarks[0];
                 let species = data.species(&first.defender.species)?;
                 champions_final_stats(species.base_stats(), first.defender.nature, sps)?
             }
             OptimizationMode::Offensive => {
-                let Some(first) = benchmarks.first() else {
-                    continue;
-                };
+                let first = &benchmarks[0];
                 let species = data.species(&first.attacker.species)?;
                 champions_final_stats(species.base_stats(), first.attacker.nature, sps)?
             }
@@ -570,15 +594,13 @@ fn optimize(
             score,
             results: summaries,
         });
+        if ranked.len() >= prune_at {
+            ranked.sort_by(compare_ranked_spreads);
+            ranked.truncate(limit);
+        }
     }
 
-    ranked.sort_by(|left, right| {
-        right
-            .score
-            .partial_cmp(&left.score)
-            .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| left.sps.total().cmp(&right.sps.total()))
-    });
+    ranked.sort_by(compare_ranked_spreads);
     ranked.truncate(limit);
     for (index, spread) in ranked.iter_mut().enumerate() {
         spread.rank = index + 1;
@@ -891,8 +913,58 @@ fn apply_end_turn_effects(
 
 fn is_grounded(pokemon: &damage_calc::Pokemon, field: &damage_calc::Field) -> bool {
     field.gravity
+        || field.ingrain
         || pokemon.item == Item::IronBall
-        || (pokemon.ability != Ability::Levitate
+        || (!matches!(pokemon.ability, Ability::Levitate | Ability::Eelevate)
             && pokemon.item != Item::AirBalloon
             && !pokemon.has_type(PokemonType::Flying))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::showdown::parse_set;
+
+    #[test]
+    fn optimize_rejects_unbounded_search_space_fast() {
+        let data = ChampionsData::load().unwrap();
+        let benchmark = DamageBenchmark::new(
+            parse_set("Kingambit\nAdamant Nature\nSPs: 32 Atk").unwrap(),
+            parse_set("Mega Floette\nTimid Nature").unwrap(),
+            "Iron Head",
+        );
+        let err = optimize_defensive(
+            &data,
+            std::slice::from_ref(&benchmark),
+            SpreadSearch::all_legal(),
+            5,
+        )
+        .expect_err("unbounded all_legal search must be rejected");
+        assert!(matches!(err, OptimizeError::InvalidInput(_)));
+        let err = optimize_defensive(&data, &[benchmark], SpreadSearch::full_spend(), 5)
+            .expect_err("unbounded full_spend search must be rejected");
+        assert!(matches!(err, OptimizeError::InvalidInput(_)));
+    }
+
+    #[test]
+    fn sequence_grounding_respects_eelevate_and_ingrain() {
+        let data = ChampionsData::load().unwrap();
+        let mut field = damage_calc::Field::default();
+        let eelektross = build_pokemon(
+            &data,
+            &parse_set("Mega Eelektross\nAbility: Eelevate\nModest Nature").unwrap(),
+        )
+        .unwrap();
+        assert!(!is_grounded(&eelektross, &field));
+
+        field.ingrain = true;
+        assert!(is_grounded(&eelektross, &field));
+
+        let flying = build_pokemon(
+            &data,
+            &parse_set("Mega Salamence\nAbility: Aerilate\nJolly Nature").unwrap(),
+        )
+        .unwrap();
+        assert!(is_grounded(&flying, &field));
+    }
 }

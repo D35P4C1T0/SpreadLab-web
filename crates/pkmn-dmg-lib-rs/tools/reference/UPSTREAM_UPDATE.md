@@ -1,3 +1,31 @@
+# December 2026 upstream update (Regulation M-D)
+
+Audited 2026-12-03. Reference advanced from
+`1369b359b85f0a6343df006acde92cc4a7d07805` to
+`3c31b622c229ff1db7dabe328bf51ef955f9ddcd` (“Regulation M-D update” + team fixes).
+
+## Data and mechanics
+
+- Regenerated the exact reference inventory and typed Rust data: 379 Pokemon/forms,
+  520 moves, 178 items, 229 unique abilities, 352 sets for 265 Pokemon.
+- Added Regulation M-D roster (`REGULATION_M_D_POKEMON`, `regulation_m_d_pokemon`,
+  `ChampionSpeciesSummary.is_regulation_m_d`): 26 regular entries for 24 species
+  (including Battle Bond Greninja and all three Tatsugiri forms) plus 4 Megas
+  (Mega Latias, Mega Latios, Mega Heatran, Mega Tatsugiri).
+- Added 12 Regulation M-D items (Choice Band, Choice Specs, Assault Vest,
+  Weakness Policy, Toxic Orb, Flame Orb, Adrenaline Orb, Mirror Herb, Latiasite,
+  Latiosite, Heatranite, Tatsugirinite), 13 abilities (including Special Order),
+  and 9 moves (Conversion, Conversion 2, Luster Purge, Mist Ball, Crush Grip,
+  Magma Storm, Thunder Cage, Dragon Energy, Doodle).
+- Implemented Regulation M-D mechanics: Toxic Boost 2.0x physical BP in Champions,
+  Special Order +1 SpA on entry, Slow Start 0.5x Attack/Speed, Champions Flash
+  Fire boost (`Field.flash_fire_boost`), Knock Off Mega Stone protection via
+  `can_mega`, Light Ball matching any Pikachu form, and Champions min/overflow
+  roll handling. Also fixed Dry Skin's 1.25x Fire weakness, Water Bubble not
+  granting Water immunity, and Skill Link default hit counts for 2-5 hit moves.
+
+---
+
 # September 2026 upstream update
 
 Audited 2026-09-14. Reference advanced from

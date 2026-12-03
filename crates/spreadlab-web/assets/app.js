@@ -84,9 +84,12 @@ const megaStonePokemon = Object.freeze({
   Greninjite: "Mega Greninja",
   Gyaradosite: "Mega Gyarados",
   Hawluchanite: "Mega Hawlucha",
+  Heatranite: "Mega Heatran",
   Heracronite: "Mega Heracross",
   Houndoominite: "Mega Houndoom",
   Kangaskhanite: "Mega Kangaskhan",
+  Latiasite: "Mega Latias",
+  Latiosite: "Mega Latios",
   Lopunnite: "Mega Lopunny",
   Lucarionite: "Mega Lucario",
   Malamarite: "Mega Malamar",
@@ -114,6 +117,7 @@ const megaStonePokemon = Object.freeze({
   Starminite: "Mega Starmie",
   Steelixite: "Mega Steelix",
   Swampertite: "Mega Swampert",
+  Tatsugirinite: "Mega Tatsugiri",
   Tyranitarite: "Mega Tyranitar",
   Venusaurite: "Mega Venusaur",
   Victreebelite: "Mega Victreebel",
@@ -217,9 +221,7 @@ function stripAbilityEnabled(text) {
 
 function normalizedSetText(text) {
   return stripAbilityEnabled(text)
-    .replace(/^EVs:/gim, "SPs:")
-    .replace(/^Floette-Mega\s*(?:@\s*Floettite)?\s*$/gim, "Mega Floette")
-    .replace(/^(.+?)\s+@\s+Floettite\s*$/gim, "$1");
+    .replace(/^Floette-Mega(?=\s|$)/gim, "Mega Floette");
 }
 
 function abilityEnabled(cardKey) {
@@ -469,6 +471,7 @@ function defaultSpeciesForBase(base) {
     Palafin: "Palafin (Zero Form)", Polteageist: "Polteageist (Phony Form)", Sinistcha: "Sinistcha (Unremarkable Form)",
     Vivillon: "Vivillon (Icy Snow Pattern)",
     Indeedee: "Indeedee (Male)", Toxtricity: "Toxtricity (Amped Form)", Squawkabilly: "Squawkabilly (Green Plumage)",
+    Tatsugiri: "Tatsugiri (Curly Form)",
   };
   if (forms.includes(defaults[base])) return defaults[base];
   const preferred = ["normal", "shieldforme", "middayform", "disguisedform", "naturalform", "male", "zeroform", "fullbellymode", "phonyform", "unremarkableform", "mediumvariety", "vanillacream", "redflower"];
@@ -494,6 +497,8 @@ function canonicalSpeciesName(name) {
     indeedeem: "Indeedee (Male)", indeedeef: "Indeedee (Female)",
     squawkabillygreen: "Squawkabilly (Green Plumage)", squawkabillyblue: "Squawkabilly (Blue Plumage)",
     squawkabillyyellow: "Squawkabilly (Yellow Plumage)", squawkabillywhite: "Squawkabilly (White Plumage)",
+    tatsugiricurly: "Tatsugiri (Curly Form)", tatsugiridroopy: "Tatsugiri (Droopy Form)", tatsugiristretchy: "Tatsugiri (Stretchy Form)",
+    greninjabond: "Greninja (Battle Bond)", greninjabattlebond: "Greninja (Battle Bond)",
     morpekohangry: "Morpeko (Hangry Mode)",
   };
   const alias = aliases[normalizeName(name)];
@@ -1882,7 +1887,7 @@ function startWorkflow() {
       currentResultContext = rankedResultContext(path, data);
       updateResultPresentation(data);
       panel.classList.remove("is-stale");
-      initShare();
+      bindShareButton();
     } catch (error) {
       if (error.name === "AbortError") return;
       // A superseded run must never overwrite newer results or preview.
@@ -2259,8 +2264,11 @@ function percent(value) {
   return typeof value === "number" ? `${(value * 100).toFixed(1)}%` : "-";
 }
 
-function initShare() {
-  document.querySelector(".share-action")?.addEventListener("click", async () => {
+function bindShareButton() {
+  const button = document.querySelector(".share-action");
+  if (!button || button.dataset.shareBound) return;
+  button.dataset.shareBound = "true";
+  button.addEventListener("click", async () => {
     const payload = {
       a: stripAbilityEnabled(document.querySelector('[name="attacker_set"]')?.value || ""),
       d: stripAbilityEnabled(document.querySelector('[name="defender_set"]')?.value || ""),
@@ -2272,6 +2280,10 @@ function initShare() {
     history.replaceState(null, "", url);
     await navigator.clipboard?.writeText(url).catch(() => {});
   });
+}
+
+function initShare() {
+  bindShareButton();
   try {
     if (location.hash.length > 1) {
       const payload = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));

@@ -4,7 +4,7 @@ Unified Rust workspace for the SpreadLab damage engine, optimizer, CLI, and
 Axum/Leptos web application. Supports:
 
 ```text
-[Gen 9 Champions] VGC 2026 Reg M-C
+[Gen 9 Champions] VGC 2026 Reg M-D
 ```
 
 The app is an Axum server with server-rendered Rust UI and a small client-side script for calculator interactions. It consumes the local `spreadlab-rs` public API and does not copy damage formulas, stat conversion logic, or optimizer internals.
@@ -202,23 +202,23 @@ node --check crates/spreadlab-web/assets/app.js
 
 Cached remote sprites are written under `crates/spreadlab-web/assets/sprites-static` and `crates/spreadlab-web/assets/item-sprites`; those directories are intentionally ignored by git.
 
-## Regulation M-C data
+## Regulation M-D data
 
-The M-C damage engine (`crates/pkmn-dmg-lib-rs`) and SpreadLab adapter
-(`crates/spreadlab`) now live in this workspace. They were imported from
-[`pkmn-dmg-lib-rs` commit `96f55ef`](https://github.com/D35P4C1T0/pkmn-dmg-lib-rs/commit/96f55ef04e66d882457af4f009f228de0e73afdc)
-and [`SpreadLab` commit `db5d932`](https://github.com/D35P4C1T0/SpreadLab/commit/db5d93254aac506d7aa8a70b088a7625b8154f77),
-the revisions the web application consumed in production before the migration.
-The engine also includes the test-only `b055a90736a6a6e7568fd4de87ebfd6b5efba661`
-commit; no newer formulas or data were imported. See [migration verification](MIGRATION.md).
-Species, moves, abilities, and items come from these dependencies, including all
-23 newly usable species, their forms, six Megas, and the 12 new held items.
-The engine refreshed its source data from [Project Pokémon champout](https://github.com/projectpokemon/champout)
-and checked the [official M-C announcement](https://news.pokemon-home.com/en/page/816.html).
+The damage engine (`crates/pkmn-dmg-lib-rs`) and SpreadLab adapter
+(`crates/spreadlab`) live in this workspace alongside `crates/spreadlab-web`.
+Species, moves, abilities, and items are updated for Regulation M-D: all 24
+newly usable species (including Battle Bond Greninja and all three Tatsugiri
+forms), four new Megas (Mega Latias, Mega Latios, Mega Heatran, Mega Tatsugiri),
+12 new held items (Choice Band, Choice Specs, Assault Vest, Weakness Policy,
+Toxic Orb, Flame Orb, Adrenaline Orb, Mirror Herb, and the four Mega Stones),
+13 new abilities (including Special Order and Champions' 2.0x Toxic Boost), and
+9 new moves. Source data was refreshed from
+[Project Pokémon champout](https://github.com/projectpokemon/champout) and
+checked against [Serebii's Regulation M-D page](https://www.serebii.net/pokemonchampions/rankedbattle/regulationm-d.shtml).
 
 NCP presets were refreshed from [upstream commit
-`1369b359b85f0a6343df006acde92cc4a7d07805`](https://github.com/nerd-of-now/NCP-VGC-Damage-Calculator/commit/1369b359b85f0a6343df006acde92cc4a7d07805)
-on 2026-09-14, including the latest M-B and M-C updates (151 sets across 90 Pokémon entries).
+`3c31b622c229ff1db7dabe328bf51ef955f9ddcd`](https://github.com/nerd-of-now/NCP-VGC-Damage-Calculator/commit/3c31b622c229ff1db7dabe328bf51ef955f9ddcd)
+on 2026-12-03 (352 sets across 265 Pokémon entries).
 Only the preset data is vendored. The pinned Rust engine also syncs with this
 NCP revision, including damage, residual, and KO updates. The adapter's KO
 projection follows upstream berry behavior and does not apply Focus Sash

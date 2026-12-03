@@ -6,12 +6,11 @@ See [../../README.md](../../README.md) for setup, routes, and development comman
 
 ## Common sets
 
-The default Metagame view uses current Regulation MC competitive presets from
-the September 12, 2026 NCP update (151 sets across 90 entries), including Rillaboom,
-Indeedee, and new Mega forms. This is still the latest upstream preset revision
-checked on September 26. Missing preset abilities use the reference species
-default, so Rillaboom imports with Grassy Surge. Current presets also take
-precedence when selecting a Pokémon without explicitly choosing a set.
+The default Metagame view uses current Regulation MD competitive presets from
+the December 2026 NCP update (`3c31b622`, 352 sets across 265 entries), including
+Heatran, Latias, Latios, Dondozo, Tatsugiri, and their Mega forms. Missing preset
+abilities use the reference species default. Current presets also take precedence
+when selecting a Pokémon without explicitly choosing a set.
 
 Smogon's September report is not yet published as of September 26. Do not label
 older usage percentages as MC rankings. `assets/common-sets.js` remains an

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "1369b359b85f0a6343df006acde92cc4a7d07805",
+  "sourceCommit": "3c31b622c229ff1db7dabe328bf51ef955f9ddcd",
   "pokemon": [
     {
       "name": "Venusaur",
@@ -5491,6 +5491,21 @@
       "isAlternateForme": true
     },
     {
+      "name": "Toxtricity-Low-Key",
+      "t1": "Electric",
+      "t2": "Poison",
+      "bs": {
+        "hp": 75,
+        "at": 98,
+        "df": 70,
+        "sa": 114,
+        "sd": 70,
+        "sp": 75
+      },
+      "w": 40,
+      "ab": "Punk Rock"
+    },
+    {
       "name": "Indeedee-F",
       "t1": "Psychic",
       "t2": "Normal",
@@ -5506,6 +5521,51 @@
       "ab": "Psychic Surge"
     },
     {
+      "name": "Squawkabilly-Blue",
+      "t1": "Normal",
+      "t2": "Flying",
+      "bs": {
+        "hp": 82,
+        "at": 96,
+        "df": 51,
+        "sa": 45,
+        "sd": 51,
+        "sp": 92
+      },
+      "w": 2.4,
+      "ab": "Intimidate"
+    },
+    {
+      "name": "Squawkabilly-Yellow",
+      "t1": "Normal",
+      "t2": "Flying",
+      "bs": {
+        "hp": 82,
+        "at": 96,
+        "df": 51,
+        "sa": 45,
+        "sd": 51,
+        "sp": 92
+      },
+      "w": 2.4,
+      "ab": "Intimidate"
+    },
+    {
+      "name": "Squawkabilly-White",
+      "t1": "Normal",
+      "t2": "Flying",
+      "bs": {
+        "hp": 82,
+        "at": 96,
+        "df": 51,
+        "sa": 45,
+        "sd": 51,
+        "sp": 92
+      },
+      "w": 2.4,
+      "ab": "Intimidate"
+    },
+    {
       "name": "Mega Baxcalibur",
       "t1": "Dragon",
       "t2": "Ice",
@@ -5519,6 +5579,456 @@
       },
       "w": 315,
       "ab": "Thermal Exchange",
+      "isAlternateForme": true
+    },
+    {
+      "name": "Grumpig",
+      "t1": "Psychic",
+      "bs": {
+        "hp": 80,
+        "at": 45,
+        "df": 65,
+        "sa": 90,
+        "sd": 110,
+        "sp": 80
+      },
+      "w": 71.5,
+      "ab": "Tick Fat"
+    },
+    {
+      "name": "Flygon",
+      "t1": "Ground",
+      "t2": "Dragon",
+      "bs": {
+        "hp": 80,
+        "at": 100,
+        "df": 80,
+        "sa": 80,
+        "sd": 80,
+        "sp": 100
+      },
+      "w": 82,
+      "ab": "Levitate"
+    },
+    {
+      "name": "Zangoose",
+      "t1": "Normal",
+      "bs": {
+        "hp": 73,
+        "at": 115,
+        "df": 60,
+        "sa": 60,
+        "sd": 60,
+        "sp": 90
+      },
+      "w": 40.3,
+      "ab": "Toxic Boost"
+    },
+    {
+      "name": "Seviper",
+      "t1": "Poison",
+      "bs": {
+        "hp": 73,
+        "at": 100,
+        "df": 60,
+        "sa": 100,
+        "sd": 60,
+        "sp": 65
+      },
+      "w": 52.5,
+      "ab": "Shed Skin"
+    },
+    {
+      "name": "Kecleon",
+      "t1": "Normal",
+      "bs": {
+        "hp": 60,
+        "at": 90,
+        "df": 70,
+        "sa": 60,
+        "sd": 120,
+        "sp": 40
+      },
+      "w": 22,
+      "ab": "Protean"
+    },
+    {
+      "name": "Regirock",
+      "t1": "Rock",
+      "bs": {
+        "hp": 80,
+        "at": 100,
+        "df": 200,
+        "sa": 50,
+        "sd": 100,
+        "sp": 50
+      },
+      "w": 230,
+      "ab": "Clear Body"
+    },
+    {
+      "name": "Regice",
+      "t1": "Ice",
+      "bs": {
+        "hp": 80,
+        "at": 50,
+        "df": 100,
+        "sa": 100,
+        "sd": 200,
+        "sp": 50
+      },
+      "w": 175,
+      "ab": "Clear Body"
+    },
+    {
+      "name": "Registeel",
+      "t1": "Steel",
+      "bs": {
+        "hp": 80,
+        "at": 75,
+        "df": 150,
+        "sa": 75,
+        "sd": 150,
+        "sp": 50
+      },
+      "w": 205,
+      "ab": "Clear Body"
+    },
+    {
+      "name": "Latias",
+      "t1": "Dragon",
+      "t2": "Psychic",
+      "bs": {
+        "hp": 80,
+        "at": 80,
+        "df": 90,
+        "sa": 110,
+        "sd": 130,
+        "sp": 110
+      },
+      "w": 40,
+      "ab": "Levitate",
+      "formes": [
+        "Latias",
+        "Mega Latias"
+      ]
+    },
+    {
+      "name": "Latios",
+      "t1": "Dragon",
+      "t2": "Psychic",
+      "bs": {
+        "hp": 80,
+        "at": 90,
+        "df": 80,
+        "sa": 130,
+        "sd": 110,
+        "sp": 110
+      },
+      "w": 60,
+      "ab": "Levitate",
+      "formes": [
+        "Latios",
+        "Mega Latios"
+      ]
+    },
+    {
+      "name": "Porygon-Z",
+      "t1": "Normal",
+      "bs": {
+        "hp": 85,
+        "at": 80,
+        "df": 70,
+        "sa": 135,
+        "sd": 75,
+        "sp": 90
+      },
+      "w": 34,
+      "ab": "Adaptability"
+    },
+    {
+      "name": "Heatran",
+      "t1": "Fire",
+      "t2": "Steel",
+      "bs": {
+        "hp": 91,
+        "at": 90,
+        "df": 106,
+        "sa": 130,
+        "sd": 106,
+        "sp": 77
+      },
+      "w": 430,
+      "ab": "Flash Fire",
+      "formes": [
+        "Heatran",
+        "Mega Heatran"
+      ]
+    },
+    {
+      "name": "Regigigas",
+      "t1": "Normal",
+      "bs": {
+        "hp": 110,
+        "at": 160,
+        "df": 110,
+        "sa": 80,
+        "sd": 110,
+        "sp": 100
+      },
+      "w": 420,
+      "ab": "Slow Start"
+    },
+    {
+      "name": "Cryogonal",
+      "t1": "Ice",
+      "bs": {
+        "hp": 80,
+        "at": 50,
+        "df": 50,
+        "sa": 95,
+        "sd": 135,
+        "sp": 105
+      },
+      "w": 148,
+      "ab": "Levitate"
+    },
+    {
+      "name": "Cobalion",
+      "t1": "Steel",
+      "t2": "Fighting",
+      "bs": {
+        "hp": 91,
+        "at": 90,
+        "df": 129,
+        "sa": 90,
+        "sd": 72,
+        "sp": 108
+      },
+      "w": 250,
+      "ab": "Justified"
+    },
+    {
+      "name": "Terrakion",
+      "t1": "Rock",
+      "t2": "Fighting",
+      "bs": {
+        "hp": 91,
+        "at": 129,
+        "df": 90,
+        "sa": 72,
+        "sd": 90,
+        "sp": 108
+      },
+      "w": 260,
+      "ab": "Justified"
+    },
+    {
+      "name": "Virizion",
+      "t1": "Grass",
+      "t2": "Fighting",
+      "bs": {
+        "hp": 91,
+        "at": 90,
+        "df": 72,
+        "sa": 90,
+        "sd": 129,
+        "sp": 108
+      },
+      "w": 200,
+      "ab": "Justified"
+    },
+    {
+      "name": "Regieleki",
+      "t1": "Electric",
+      "bs": {
+        "hp": 80,
+        "at": 100,
+        "df": 50,
+        "sa": 100,
+        "sd": 50,
+        "sp": 200
+      },
+      "w": 145,
+      "ab": "Transistor"
+    },
+    {
+      "name": "Regidrago",
+      "t1": "Dragon",
+      "bs": {
+        "hp": 200,
+        "at": 100,
+        "df": 50,
+        "sa": 100,
+        "sd": 50,
+        "sp": 80
+      },
+      "w": 200,
+      "ab": "Dragon's Maw"
+    },
+    {
+      "name": "Grafaiai",
+      "t1": "Poison",
+      "t2": "Normal",
+      "bs": {
+        "hp": 63,
+        "at": 95,
+        "df": 65,
+        "sa": 80,
+        "sd": 72,
+        "sp": 110
+      },
+      "w": 27.2,
+      "ab": "Prankster"
+    },
+    {
+      "name": "Flamigo",
+      "t1": "Flying",
+      "t2": "Fighting",
+      "bs": {
+        "hp": 82,
+        "at": 115,
+        "df": 74,
+        "sa": 75,
+        "sd": 64,
+        "sp": 90
+      },
+      "w": 37,
+      "ab": "Scrappy"
+    },
+    {
+      "name": "Dondozo",
+      "t1": "Water",
+      "bs": {
+        "hp": 150,
+        "at": 100,
+        "df": 115,
+        "sa": 65,
+        "sd": 65,
+        "sp": 35
+      },
+      "w": 220,
+      "ab": "Unaware"
+    },
+    {
+      "name": "Tatsugiri-Curly",
+      "t1": "Dragon",
+      "t2": "Water",
+      "bs": {
+        "hp": 68,
+        "at": 50,
+        "df": 60,
+        "sa": 120,
+        "sd": 95,
+        "sp": 82
+      },
+      "w": 8,
+      "ab": "Commander",
+      "formes": [
+        "Tatsugiri-Curly",
+        "Mega Tatsugiri"
+      ]
+    },
+    {
+      "name": "Mega Latias",
+      "t1": "Dragon",
+      "t2": "Psychic",
+      "bs": {
+        "hp": 80,
+        "at": 100,
+        "df": 120,
+        "sa": 140,
+        "sd": 150,
+        "sp": 110
+      },
+      "w": 52,
+      "ab": "Levitate",
+      "isAlternateForme": true
+    },
+    {
+      "name": "Mega Latios",
+      "t1": "Dragon",
+      "t2": "Psychic",
+      "bs": {
+        "hp": 80,
+        "at": 130,
+        "df": 100,
+        "sa": 160,
+        "sd": 120,
+        "sp": 110
+      },
+      "w": 70,
+      "ab": "Levitate",
+      "isAlternateForme": true
+    },
+    {
+      "name": "Mega Heatran",
+      "t1": "Fire",
+      "t2": "Steel",
+      "bs": {
+        "hp": 91,
+        "at": 120,
+        "df": 106,
+        "sa": 175,
+        "sd": 141,
+        "sp": 67
+      },
+      "w": 570,
+      "ab": "Water Compaction",
+      "isAlternateForme": true
+    },
+    {
+      "name": "Tatsugiri-Droopy",
+      "t1": "Dragon",
+      "t2": "Water",
+      "bs": {
+        "hp": 68,
+        "at": 50,
+        "df": 60,
+        "sa": 120,
+        "sd": 95,
+        "sp": 82
+      },
+      "w": 8,
+      "ab": "Commander",
+      "formes": [
+        "Tatsugiri-Droopy",
+        "Mega Tatsugiri"
+      ]
+    },
+    {
+      "name": "Tatsugiri-Stretchy",
+      "t1": "Dragon",
+      "t2": "Water",
+      "bs": {
+        "hp": 68,
+        "at": 50,
+        "df": 60,
+        "sa": 120,
+        "sd": 95,
+        "sp": 82
+      },
+      "w": 8,
+      "ab": "Commander",
+      "formes": [
+        "Tatsugiri-Stretchy",
+        "Mega Tatsugiri"
+      ]
+    },
+    {
+      "name": "Mega Tatsugiri",
+      "t1": "Water",
+      "t2": "Dragon",
+      "bs": {
+        "hp": 68,
+        "at": 65,
+        "df": 90,
+        "sa": 135,
+        "sd": 125,
+        "sp": 92
+      },
+      "w": 24,
+      "ab": "Special Order",
       "isAlternateForme": true
     }
   ],
@@ -9142,6 +9652,63 @@
       "category": "Physical",
       "makesContact": true,
       "isPunch": true
+    },
+    {
+      "name": "Conversion",
+      "type": "Normal",
+      "category": "Status"
+    },
+    {
+      "name": "Conversion 2",
+      "type": "Normal",
+      "category": "Status"
+    },
+    {
+      "name": "Luster Purge",
+      "bp": 95,
+      "type": "Psychic",
+      "category": "Special",
+      "hasSecondaryEffect": true
+    },
+    {
+      "name": "Mist Ball",
+      "bp": 95,
+      "type": "Psychic",
+      "category": "Special",
+      "hasSecondaryEffect": true,
+      "isBullet": true
+    },
+    {
+      "name": "Crush Grip",
+      "bp": 1,
+      "type": "Normal",
+      "category": "Physical",
+      "makesContact": true,
+      "zp": 190
+    },
+    {
+      "name": "Magma Storm",
+      "bp": 100,
+      "type": "Fire",
+      "category": "Special"
+    },
+    {
+      "name": "Thunder Cage",
+      "bp": 80,
+      "type": "Electric",
+      "category": "Special"
+    },
+    {
+      "name": "Dragon Energy",
+      "bp": 150,
+      "type": "Dragon",
+      "category": "Special",
+      "isSpread": true
+    },
+    {
+      "name": "Doodle",
+      "type": "Normal",
+      "category": "Status"
     }
   ],
   "items": [
@@ -9310,7 +9877,19 @@
     "Garchompite Z",
     "Lucarionite Z",
     "Golisopite",
-    "Baxcalibrite"
+    "Baxcalibrite",
+    "Choice Band",
+    "Toxic Orb",
+    "Flame Orb",
+    "Choice Specs",
+    "Weakness Policy",
+    "Assault Vest",
+    "Latiasite",
+    "Latiosite",
+    "Adrenaline Orb",
+    "Mirror Herb",
+    "Heatranite",
+    "Tatsugirinite"
   ],
   "abilities": [
     "Adaptability",
@@ -9528,7 +10107,20 @@
     "Seed Sower",
     "Thermal Exchange",
     "Guard Dog",
-    "Aura Guard"
+    "Aura Guard",
+    "Color Change",
+    "Water Veil",
+    "Download",
+    "Slow Start",
+    "Storm Drain",
+    "Toxic Boost",
+    "Water Compaction",
+    "Battle Bond",
+    "Transistor",
+    "Dragon's Maw",
+    "Commander",
+    "Costar",
+    "Special Order"
   ],
   "duplicateAbilities": [],
   "sets": [
@@ -9586,7 +10178,7 @@
         "sp": 32
       },
       "nature": "Modest",
-      "ability": "Solar Power",
+      "ability": "Blaze",
       "item": "Charizardite Y",
       "moves": [
         "Heat Wave",
@@ -9653,8 +10245,8 @@
       "moves": [
         "Water Spout",
         "Dark Pulse",
-        "Aura Sphere",
-        "Ice Beam"
+        "Terrain Pulse",
+        "Aura Sphere"
       ]
     },
     {
@@ -9719,6 +10311,46 @@
       ]
     },
     {
+      "pokemon": "Arbok",
+      "name": "Payapa Glare + Offense",
+      "sps": {
+        "hp": 32,
+        "at": 15,
+        "df": 0,
+        "sa": 0,
+        "sd": 19,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Payapa Berry",
+      "moves": [
+        "Gunk Shot",
+        "Sucker Punch",
+        "Glare",
+        "Coil"
+      ]
+    },
+    {
+      "pokemon": "Pikachu",
+      "name": "Mixed Offense",
+      "sps": {
+        "hp": 0,
+        "at": 2,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Naive",
+      "item": "Light Ball",
+      "moves": [
+        "Fake Out",
+        "Rising Voltage",
+        "Volt Tackle",
+        "Grass Knot"
+      ]
+    },
+    {
       "pokemon": "Raichu",
       "name": "HP/Def Invested Mega Y",
       "sps": {
@@ -9740,6 +10372,26 @@
     },
     {
       "pokemon": "Raichu",
+      "name": "slycedbread's Top 4 Lousiville Physical Mega X",
+      "sps": {
+        "hp": 30,
+        "at": 0,
+        "df": 4,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Raichunite X",
+      "moves": [
+        "Volt Tackle",
+        "Volt Switch",
+        "Fake Out",
+        "Feint"
+      ]
+    },
+    {
+      "pokemon": "Raichu",
       "name": "Rising Voltage Mega X",
       "sps": {
         "hp": 30,
@@ -9756,6 +10408,26 @@
         "Volt Tackle",
         "Fake Out",
         "Volt Switch"
+      ]
+    },
+    {
+      "pokemon": "Raichu-Alola",
+      "name": "Life Orb Dual Terrain Offense",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Life Orb",
+      "moves": [
+        "Rising Voltage",
+        "Expanding Force",
+        "Thunderbolt",
+        "Fake Out"
       ]
     },
     {
@@ -9780,6 +10452,26 @@
       ]
     },
     {
+      "pokemon": "Clefable",
+      "name": "Togekiss but Mega",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 23,
+        "sa": 11,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Modest",
+      "item": "Clefablite",
+      "moves": [
+        "Moonblast",
+        "Air Slash",
+        "Flamethrower",
+        "Follow Me"
+      ]
+    },
+    {
       "pokemon": "Ninetales",
       "name": "Fake Tears Scarf Offense",
       "sps": {
@@ -9797,6 +10489,209 @@
         "Solar Beam",
         "Overheat",
         "Fake Tears"
+      ]
+    },
+    {
+      "pokemon": "Ninetales-Alola",
+      "name": "Ice Offense",
+      "sps": {
+        "hp": 1,
+        "at": 0,
+        "df": 1,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Never-Melt Ice",
+      "moves": [
+        "Blizzard",
+        "Freeze-Dry",
+        "Icy Wind",
+        "Moonblast"
+      ]
+    },
+    {
+      "pokemon": "Ninetales-Alola",
+      "name": "Sash Veil Encore",
+      "sps": {
+        "hp": 1,
+        "at": 0,
+        "df": 1,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Blizzard",
+        "Icy Wind",
+        "Aurora Veil",
+        "Encore"
+      ]
+    },
+    {
+      "pokemon": "Arcanine",
+      "name": "Sitrus Howl Bot",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Flare Blitz",
+        "Extreme Speed",
+        "Close Combat",
+        "Howl"
+      ]
+    },
+    {
+      "pokemon": "Arcanine-Hisui",
+      "name": "Scarf Full Offense",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Choice Scarf",
+      "moves": [
+        "Flare Blitz",
+        "Rock Slide",
+        "Extreme Speed",
+        "Head Smash"
+      ]
+    },
+    {
+      "pokemon": "Arcanine-Hisui",
+      "name": "Jolly Sash Rock Head",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Rock Head",
+      "item": "Focus Sash",
+      "moves": [
+        "Flare Blitz",
+        "Rock Slide",
+        "Extreme Speed",
+        "Head Smash"
+      ]
+    },
+    {
+      "pokemon": "Alakazam",
+      "name": "Mega Psyspam",
+      "sps": {
+        "hp": 1,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "ability": "Inner Focus",
+      "item": "Alakazite",
+      "moves": [
+        "Expanding Force",
+        "Focus Blast",
+        "Dazzling Gleam",
+        "Nasty Plot"
+      ]
+    },
+    {
+      "pokemon": "Machamp",
+      "name": "Sitrus SpDef Invested",
+      "sps": {
+        "hp": 31,
+        "at": 0,
+        "df": 0,
+        "sa": 0,
+        "sd": 32,
+        "sp": 3
+      },
+      "nature": "Adamant",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Dynamic Punch",
+        "Stone Edge",
+        "Bullet Punch",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Victreebel",
+      "name": "The \"Hit me! Hit me!\" Mega",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 15,
+        "sd": 0,
+        "sp": 19
+      },
+      "nature": "Modest",
+      "item": "Victreebelite",
+      "moves": [
+        "Strength Sap",
+        "Sludge Bomb",
+        "Giga Drain",
+        "Sucker Punch"
+      ]
+    },
+    {
+      "pokemon": "Slowbro",
+      "name": "Mega TR Offense",
+      "sps": {
+        "hp": 29,
+        "at": 0,
+        "df": 18,
+        "sa": 0,
+        "sd": 19,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "ability": "Oblivious",
+      "item": "Slowbronite",
+      "moves": [
+        "Expanding Force",
+        "Ice Beam",
+        "Body Press",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Slowbro-Galar",
+      "name": "Quick Claw + Draw Shenanigans",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Quick Claw",
+      "moves": [
+        "Shell Side Arm",
+        "Expanding Force",
+        "Ice Beam",
+        "Flamethrower"
       ]
     },
     {
@@ -9861,20 +10756,22 @@
     },
     {
       "pokemon": "Kangaskhan",
-      "name": "Silk Scarf Last Resort",
+      "name": "Nikolaj Høj's T32 Worlds TR Life Orb",
       "sps": {
-        "hp": 32,
+        "hp": 29,
         "at": 32,
-        "df": 2,
+        "df": 0,
         "sa": 0,
-        "sd": 0,
+        "sd": 5,
         "sp": 0
       },
-      "nature": "Adamant",
-      "item": "Silk Scarf",
+      "nature": "Brave",
+      "item": "Life Orb",
       "moves": [
         "Fake Out",
-        "Last Resort"
+        "Double-Edge",
+        "Hammer Arm",
+        "Ice Punch"
       ]
     },
     {
@@ -9918,6 +10815,24 @@
       ]
     },
     {
+      "pokemon": "Kangaskhan",
+      "name": "Silk Scarf Last Resort",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 2,
+        "sa": 0,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Silk Scarf",
+      "moves": [
+        "Fake Out",
+        "Last Resort"
+      ]
+    },
+    {
       "pokemon": "Starmie",
       "name": "Rain Offense Mega",
       "sps": {
@@ -9933,9 +10848,151 @@
       "item": "Starminite",
       "moves": [
         "Liquidation",
-        "Zen Headbutt",
+        "Psycho Cut",
         "Ice Spinner",
         "Aqua Jet"
+      ]
+    },
+    {
+      "pokemon": "Starmie",
+      "name": "Mixed Psyspam Mega",
+      "sps": {
+        "hp": 12,
+        "at": 30,
+        "df": 0,
+        "sa": 1,
+        "sd": 0,
+        "sp": 23
+      },
+      "nature": "Hasty",
+      "item": "Starminite",
+      "moves": [
+        "Liquidation",
+        "Expanding Force",
+        "Ice Beam",
+        "Flip Turn"
+      ]
+    },
+    {
+      "pokemon": "Pinsir",
+      "name": "Jolly Mega Attacker",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 1,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Pinsirite",
+      "moves": [
+        "Close Combat",
+        "Body Slam",
+        "Feint",
+        "Lunge"
+      ]
+    },
+    {
+      "pokemon": "Tauros",
+      "name": "Sheer Force LO",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Sheer Force",
+      "item": "Life Orb",
+      "moves": [
+        "Double-Edge",
+        "Rock Slide",
+        "Iron Head",
+        "Close Combat"
+      ]
+    },
+    {
+      "pokemon": "Tauros-Paldea-Combat",
+      "name": "Every Other Tauros Does it Better",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Raging Bull",
+        "Rock Slide",
+        "High Horsepower",
+        "Throat Chop"
+      ]
+    },
+    {
+      "pokemon": "Tauros-Paldea-Aqua",
+      "name": "Max Speed Life Orb",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Life Orb",
+      "moves": [
+        "Wave Crash",
+        "Aqua Jet",
+        "Close Combat",
+        "Rock Slide"
+      ]
+    },
+    {
+      "pokemon": "Tauros-Paldea-Blaze",
+      "name": "Sitrus Offense",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Raging Bull",
+        "Close Combat",
+        "Rock Slide",
+        "Flare Blitz"
+      ]
+    },
+    {
+      "pokemon": "Tauros-Paldea-Blaze",
+      "name": "Scarf Anger Point",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 26,
+        "sp": 7
+      },
+      "nature": "Adamant",
+      "ability": "Anger Point",
+      "item": "Choice Scarf",
+      "moves": [
+        "Raging Bull",
+        "Close Combat",
+        "Rock Slide",
+        "High Horsepower"
       ]
     },
     {
@@ -9976,6 +11033,104 @@
         "Ice Fang",
         "Taunt",
         "Thunder Wave"
+      ]
+    },
+    {
+      "pokemon": "Ditto",
+      "name": "Quick Claw",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 32,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Quick Claw",
+      "moves": [
+        "Transform"
+      ]
+    },
+    {
+      "pokemon": "Vaporeon",
+      "name": "Full Bulk Lefties CM",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 31,
+        "sa": 0,
+        "sd": 3,
+        "sp": 0
+      },
+      "nature": "Bold",
+      "item": "Leftovers",
+      "moves": [
+        "Scald",
+        "Ice Beam",
+        "Muddy Water",
+        "Calm Mind"
+      ]
+    },
+    {
+      "pokemon": "Jolteon",
+      "name": "LO Rising Voltage",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Life Orb",
+      "moves": [
+        "Rising Voltage",
+        "Volt Switch",
+        "Shadow Ball",
+        "Alluring Voice"
+      ]
+    },
+    {
+      "pokemon": "Flareon",
+      "name": "LO because I don't know how to make it good",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 2,
+        "sa": 0,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Life Orb",
+      "moves": [
+        "Flare Blitz",
+        "Superpower",
+        "Play Rough",
+        "Yawn"
+      ]
+    },
+    {
+      "pokemon": "Snorlax",
+      "name": "Full Bulk Lefties Fissure Yawn",
+      "sps": {
+        "hp": 22,
+        "at": 0,
+        "df": 31,
+        "sa": 0,
+        "sd": 13,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "ability": "Thick Fat",
+      "item": "Leftovers",
+      "moves": [
+        "Fissure",
+        "Body Slam",
+        "Self-Destruct",
+        "Yawn"
       ]
     },
     {
@@ -10060,7 +11215,7 @@
     },
     {
       "pokemon": "Dragonite",
-      "name": "Dragon Fang Physical Offense",
+      "name": "Life Orb Physical Offense",
       "sps": {
         "hp": 2,
         "at": 32,
@@ -10070,7 +11225,7 @@
         "sp": 32
       },
       "nature": "Adamant",
-      "item": "Dragon Fang",
+      "item": "Life Orb",
       "moves": [
         "Dragon Claw",
         "Low Kick",
@@ -10099,6 +11254,67 @@
       ]
     },
     {
+      "pokemon": "Typhlosion",
+      "name": "Scarf Sun Offense",
+      "sps": {
+        "hp": 0,
+        "at": 0,
+        "df": 2,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Choice Scarf",
+      "moves": [
+        "Eruption",
+        "Solar Beam",
+        "Overheat",
+        "Scorching Sands"
+      ]
+    },
+    {
+      "pokemon": "Typhlosion-Hisui",
+      "name": "Scarf Eruption",
+      "sps": {
+        "hp": 1,
+        "at": 0,
+        "df": 1,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Choice Scarf",
+      "moves": [
+        "Eruption",
+        "Shadow Ball",
+        "Heat Wave",
+        "Overheat"
+      ]
+    },
+    {
+      "pokemon": "Feraligatr",
+      "name": "Bulky Offense Mega",
+      "sps": {
+        "hp": 32,
+        "at": 30,
+        "df": 0,
+        "sa": 0,
+        "sd": 4,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "ability": "Torrent",
+      "item": "Feraligite",
+      "moves": [
+        "Double-Edge",
+        "Liquidation",
+        "Low Kick",
+        "Aqua Jet"
+      ]
+    },
+    {
       "pokemon": "Ariados",
       "name": "FedeCampo's GC 1st Sitrus Support",
       "sps": {
@@ -10117,6 +11333,66 @@
         "Rage Powder",
         "String Shot",
         "Protect"
+      ]
+    },
+    {
+      "pokemon": "Ampharos",
+      "name": "Mega TR Attacker",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 5,
+        "sd": 29,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Ampharosite",
+      "moves": [
+        "Thunderbolt",
+        "Dragon Pulse",
+        "Power Gem",
+        "Cotton Guard"
+      ]
+    },
+    {
+      "pokemon": "Azumarill",
+      "name": "Standard Sitrus Belly Drum",
+      "sps": {
+        "hp": 29,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 5,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Play Rough",
+        "Aqua Jet",
+        "Liquidation",
+        "Belly Drum"
+      ]
+    },
+    {
+      "pokemon": "Politoed",
+      "name": "Mystic Water Offense",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 2
+      },
+      "nature": "Modest",
+      "item": "Mystic Water",
+      "moves": [
+        "Weather Ball",
+        "Muddy Water",
+        "Ice Beam",
+        "Hydro Pump"
       ]
     },
     {
@@ -10160,6 +11436,108 @@
       ]
     },
     {
+      "pokemon": "Espeon",
+      "name": "Sash Psyspam",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Expanding Force",
+        "Power Gem",
+        "Dazzling Gleam",
+        "Shadow Ball"
+      ]
+    },
+    {
+      "pokemon": "Umbreon",
+      "name": "Leftovers Disruption",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 20,
+        "sa": 0,
+        "sd": 14,
+        "sp": 0
+      },
+      "nature": "Calm",
+      "item": "Leftovers",
+      "moves": [
+        "Foul Play",
+        "Snarl",
+        "Yawn",
+        "Moonlight"
+      ]
+    },
+    {
+      "pokemon": "Slowking",
+      "name": "Leftovers TR Pivot",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 32,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "ability": "Oblivious",
+      "item": "Leftovers",
+      "moves": [
+        "Scald",
+        "Psychic",
+        "Trick Room",
+        "Chilly Reception"
+      ]
+    },
+    {
+      "pokemon": "Slowking-Galar",
+      "name": "Offensive TR Pivot",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "ability": "Regenerator",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Sludge Bomb",
+        "Psychic",
+        "Chilly Reception",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Forretress",
+      "name": "Leftovers Curse I guess?",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 31,
+        "sa": 0,
+        "sd": 3,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Leftovers",
+      "moves": [
+        "Body Press",
+        "Steel Roller",
+        "Lunge",
+        "Curse"
+      ]
+    },
+    {
       "pokemon": "Steelix",
       "name": "Specially Defensive Mega",
       "sps": {
@@ -10197,6 +11575,67 @@
         "Bug Bite",
         "Close Combat",
         "Swords Dance"
+      ]
+    },
+    {
+      "pokemon": "Heracross",
+      "name": "Mega SpDef Invested",
+      "sps": {
+        "hp": 32,
+        "at": 5,
+        "df": 0,
+        "sa": 0,
+        "sd": 29,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "ability": "Skill Link",
+      "item": "Heracronite",
+      "moves": [
+        "Pin Missile",
+        "Close Combat",
+        "Rock Blast",
+        "High Horsepower"
+      ]
+    },
+    {
+      "pokemon": "Skarmory",
+      "name": "Mega Offense + Speed Control",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Skarmorite",
+      "moves": [
+        "Iron Head",
+        "Brave Bird",
+        "Rock Tomb",
+        "Tailwind"
+      ]
+    },
+    {
+      "pokemon": "Houndoom",
+      "name": "Mega Sun Offense",
+      "sps": {
+        "hp": 1,
+        "at": 0,
+        "df": 1,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Houndoominite",
+      "moves": [
+        "Heat Wave",
+        "Dark Pulse",
+        "Overheat",
+        "Solar Beam"
       ]
     },
     {
@@ -10381,6 +11820,86 @@
       ]
     },
     {
+      "pokemon": "Aggron",
+      "name": "The Wall (loses to Zard Y)",
+      "sps": {
+        "hp": 32,
+        "at": 2,
+        "df": 0,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Careful",
+      "item": "Aggronite",
+      "moves": [
+        "Body Press",
+        "Heavy Slam",
+        "Rock Slide",
+        "Curse"
+      ]
+    },
+    {
+      "pokemon": "Medicham",
+      "name": "Max Speed Max Attack Mega",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Medichamite",
+      "moves": [
+        "Close Combat",
+        "Psycho Cut",
+        "Poison Jab",
+        "Rock Slide"
+      ]
+    },
+    {
+      "pokemon": "Manectric",
+      "name": "Mega Pivot Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 2,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Manectite",
+      "moves": [
+        "Snarl",
+        "Volt Switch",
+        "Thunderbolt",
+        "Overheat"
+      ]
+    },
+    {
+      "pokemon": "Sharpedo",
+      "name": "Mega Speed Boost Offense",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Sharpedonite",
+      "moves": [
+        "Liquidation",
+        "Crunch",
+        "Ice Fang",
+        "Psychic Fangs"
+      ]
+    },
+    {
       "pokemon": "Camerupt",
       "name": "TR Offense Mega",
       "sps": {
@@ -10421,8 +11940,111 @@
       ]
     },
     {
+      "pokemon": "Altaria",
+      "name": "dylanis_chillin's T16 Baltimore TW Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 5,
+        "sa": 0,
+        "sd": 0,
+        "sp": 29
+      },
+      "nature": "Timid",
+      "ability": "Cloud Nine",
+      "item": "Haban Berry",
+      "moves": [
+        "Ice Beam",
+        "Will-O-Wisp",
+        "Tailwind",
+        "Protect"
+      ]
+    },
+    {
+      "pokemon": "Altaria",
+      "name": "Perish Trap Support",
+      "sps": {
+        "hp": 31,
+        "at": 0,
+        "df": 0,
+        "sa": 0,
+        "sd": 14,
+        "sp": 21
+      },
+      "nature": "Jolly",
+      "ability": "Cloud Nine",
+      "item": "Haban Berry",
+      "moves": [
+        "Brave Bird",
+        "Will-O-Wisp",
+        "Perish Song",
+        "Protect"
+      ]
+    },
+    {
+      "pokemon": "Altaria",
+      "name": "Mega Offense w/ Support Mode",
+      "sps": {
+        "hp": 31,
+        "at": 0,
+        "df": 16,
+        "sa": 1,
+        "sd": 11,
+        "sp": 7
+      },
+      "nature": "Modest",
+      "ability": "Cloud Nine",
+      "item": "Altarianite",
+      "moves": [
+        "Hyper Voice",
+        "Draco Meteor",
+        "Perish Song",
+        "Tailwind"
+      ]
+    },
+    {
       "pokemon": "Milotic",
-      "name": "Lefties Bulk",
+      "name": "Sanvy's Nice Top 4 Sitrus Double Ice",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 17,
+        "sa": 8,
+        "sd": 5,
+        "sp": 4
+      },
+      "nature": "Calm",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Scald",
+        "Icy Wind",
+        "Ice Beam",
+        "Protect"
+      ]
+    },
+    {
+      "pokemon": "Milotic",
+      "name": "Eze's Buenos Aires 1st Coil Hypnosis",
+      "sps": {
+        "hp": 30,
+        "at": 0,
+        "df": 11,
+        "sa": 0,
+        "sd": 25,
+        "sp": 0
+      },
+      "nature": "Calm",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Scald",
+        "Coil",
+        "Hypnosis",
+        "Recover"
+      ]
+    },
+    {
+      "pokemon": "Milotic",
+      "name": "Lefties Max Defense",
       "sps": {
         "hp": 32,
         "at": 0,
@@ -10438,6 +12060,66 @@
         "Icy Wind",
         "Ice Beam",
         "Recover"
+      ]
+    },
+    {
+      "pokemon": "Castform",
+      "name": "Someone on the dev team is having a good laugh",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Life Orb",
+      "moves": [
+        "Hydro Pump",
+        "Thunder",
+        "Hurricane",
+        "Icy Wind"
+      ]
+    },
+    {
+      "pokemon": "Banette",
+      "name": "Prankster Destiny Bond Mega",
+      "sps": {
+        "hp": 32,
+        "at": 16,
+        "df": 0,
+        "sa": 0,
+        "sd": 18,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Banettite",
+      "moves": [
+        "Poltergeist",
+        "Shadow Sneak",
+        "Destiny Bond",
+        "Encore"
+      ]
+    },
+    {
+      "pokemon": "Chimecho",
+      "name": "Trick Room Offense Mega",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 29,
+        "sa": 5,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Chimechite",
+      "moves": [
+        "Psychic",
+        "Flash Cannon",
+        "Snarl",
+        "Trick Room"
       ]
     },
     {
@@ -10459,6 +12141,212 @@
         "Shadow Claw",
         "Close Combat",
         "Psycho Cut"
+      ]
+    },
+    {
+      "pokemon": "Glalie",
+      "name": "Moody Burst Damage Mega",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Moody",
+      "item": "Glalitite",
+      "moves": [
+        "Explosion",
+        "Giga Impact",
+        "Body Slam",
+        "Ice Shard"
+      ]
+    },
+    {
+      "pokemon": "Torterra",
+      "name": "Life Orb Wide Guard Offense",
+      "sps": {
+        "hp": 32,
+        "at": 11,
+        "df": 16,
+        "sa": 0,
+        "sd": 7,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "ability": "Shell Armor",
+      "item": "Life Orb",
+      "moves": [
+        "Wood Hammer",
+        "Headlong Rush",
+        "Rock Slide",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Infernape",
+      "name": "Special Sash Disruption",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Aura Sphere",
+        "Heat Wave",
+        "Overheat",
+        "Fake Out"
+      ]
+    },
+    {
+      "pokemon": "Empoleon",
+      "name": "Leftovers Yawn Offense",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 15,
+        "sa": 19,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Modest",
+      "ability": "Competitive",
+      "item": "Leftovers",
+      "moves": [
+        "Hydro Pump",
+        "Ice Beam",
+        "Flash Cannon",
+        "Yawn"
+      ]
+    },
+    {
+      "pokemon": "Luxray",
+      "name": "Physical Life Orb?",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 2
+      },
+      "nature": "Adamant",
+      "item": "Life Orb",
+      "moves": [
+        "Ice Fang",
+        "Superpower",
+        "Supercell Slam",
+        "Psychic Fangs"
+      ]
+    },
+    {
+      "pokemon": "Roserade",
+      "name": "Budget Venusaur w/ Speed Control",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "ability": "Poison Point",
+      "item": "Life Orb",
+      "moves": [
+        "Leaf Storm",
+        "Sludge Bomb",
+        "Extrasensory",
+        "Cotton Spore"
+      ]
+    },
+    {
+      "pokemon": "Rampardos",
+      "name": "TR Offense",
+      "sps": {
+        "hp": 27,
+        "at": 32,
+        "df": 0,
+        "sa": 7,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Life Orb",
+      "moves": [
+        "Rock Slide",
+        "Head Smash",
+        "Hammer Arm",
+        "Ice Beam"
+      ]
+    },
+    {
+      "pokemon": "Bastiodon",
+      "name": "Leftovers Body Press",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "item": "Leftovers",
+      "moves": [
+        "Body Press",
+        "Foul Play",
+        "Iron Defense",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Lopunny",
+      "name": "Max Speed Full Offense Mega",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Limber",
+      "item": "Lopunnite",
+      "moves": [
+        "Close Combat",
+        "Fake Out",
+        "Triple Axel",
+        "Giga Impact"
+      ]
+    },
+    {
+      "pokemon": "Spiritomb",
+      "name": "Trick Room Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "ability": "Infiltrator",
+      "item": "Roseli Berry",
+      "moves": [
+        "Foul Play",
+        "Snarl",
+        "Will-O-Wisp",
+        "Trick Room"
       ]
     },
     {
@@ -10543,7 +12431,7 @@
     },
     {
       "pokemon": "Garchomp",
-      "name": "Mega Z Draco + Pulse + Coverage",
+      "name": "Mega Z Draco/Pulse + Coverage",
       "sps": {
         "hp": 2,
         "at": 0,
@@ -10557,7 +12445,7 @@
       "moves": [
         "Draco Meteor",
         "Dragon Pulse",
-        "Flamethrower",
+        "Earth Power",
         "Power Gem"
       ]
     },
@@ -10579,6 +12467,168 @@
         "Aura Sphere",
         "Flash Cannon",
         "Calm Mind"
+      ]
+    },
+    {
+      "pokemon": "Hippowdon",
+      "name": "Bulky Leftovers Yawn",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 6,
+        "sa": 0,
+        "sd": 28,
+        "sp": 0
+      },
+      "nature": "Careful",
+      "item": "Leftovers",
+      "moves": [
+        "High Horsepower",
+        "Stone Edge",
+        "Sand Tomb",
+        "Yawn"
+      ]
+    },
+    {
+      "pokemon": "Toxicroak",
+      "name": "Sash Dry Skin",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Close Combat",
+        "Gunk Shot",
+        "Sucker Punch",
+        "Fake Out"
+      ]
+    },
+    {
+      "pokemon": "Abomasnow",
+      "name": "Hard TR Mega",
+      "sps": {
+        "hp": 32,
+        "at": 2,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Abomasite",
+      "moves": [
+        "Blizzard",
+        "Energy Ball",
+        "Earth Power",
+        "Ice Shard"
+      ]
+    },
+    {
+      "pokemon": "Weavile",
+      "name": "Jolly Sash Offense",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Pickpocket",
+      "item": "Focus Sash",
+      "moves": [
+        "Knock Off",
+        "Triple Axel",
+        "Fake Out",
+        "Ice Shard"
+      ]
+    },
+    {
+      "pokemon": "Rhyperior",
+      "name": "Life Orb TR Attacker",
+      "sps": {
+        "hp": 4,
+        "at": 30,
+        "df": 0,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Life Orb",
+      "moves": [
+        "High Horsepower",
+        "Rock Slide",
+        "Ice Punch",
+        "Megahorn"
+      ]
+    },
+    {
+      "pokemon": "Leafeon",
+      "name": "Chlorophyll Physical Offense",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Solar Blade",
+        "Knock Off",
+        "Leaf Blade",
+        "Sunny Day"
+      ]
+    },
+    {
+      "pokemon": "Glaceon",
+      "name": "Bright Powder Blizzard Spam",
+      "sps": {
+        "hp": 31,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 2,
+        "sp": 1
+      },
+      "nature": "Modest",
+      "item": "Bright Powder",
+      "moves": [
+        "Blizzard",
+        "Freeze-Dry",
+        "Ice Shard",
+        "Detect"
+      ]
+    },
+    {
+      "pokemon": "Gliscor",
+      "name": "Psychic Seed Tailwind",
+      "sps": {
+        "hp": 2,
+        "at": 31,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "ability": "Hyper Cutter",
+      "item": "Psychic Seed",
+      "moves": [
+        "High Horsepower",
+        "Acrobatics",
+        "Dual Wingbeat",
+        "Tailwind"
       ]
     },
     {
@@ -10644,28 +12694,29 @@
       ]
     },
     {
-      "pokemon": "Rotom-Wash",
-      "name": "Wisp Support",
+      "pokemon": "Froslass",
+      "name": "Animus' Puebla 1st Max HP/Speed",
       "sps": {
         "hp": 32,
         "at": 0,
         "df": 0,
-        "sa": 32,
+        "sa": 2,
         "sd": 0,
-        "sp": 2
+        "sp": 32
       },
-      "nature": "Modest",
-      "item": "Sitrus Berry",
+      "nature": "Timid",
+      "ability": "Cursed Body",
+      "item": "Froslassite",
       "moves": [
-        "Hydro Pump",
-        "Thunderbolt",
-        "Volt Switch",
-        "Will-O-Wisp"
+        "Blizzard",
+        "Shadow Ball",
+        "Aurora Veil",
+        "Protect"
       ]
     },
     {
-      "pokemon": "Rotom-Wash",
-      "name": "Scarf Electroweb",
+      "pokemon": "Rotom",
+      "name": "Scarf Discharge Partner",
       "sps": {
         "hp": 2,
         "at": 0,
@@ -10677,8 +12728,8 @@
       "nature": "Timid",
       "item": "Choice Scarf",
       "moves": [
-        "Hydro Pump",
-        "Electroweb",
+        "Discharge",
+        "Shadow Ball",
         "Volt Switch",
         "Trick"
       ]
@@ -10721,6 +12772,86 @@
         "Thunderbolt",
         "Volt Switch",
         "Will-O-Wisp"
+      ]
+    },
+    {
+      "pokemon": "Rotom-Wash",
+      "name": "Wisp Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 2
+      },
+      "nature": "Modest",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Hydro Pump",
+        "Thunderbolt",
+        "Volt Switch",
+        "Will-O-Wisp"
+      ]
+    },
+    {
+      "pokemon": "Rotom-Wash",
+      "name": "Scarf Electroweb",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Choice Scarf",
+      "moves": [
+        "Hydro Pump",
+        "Electroweb",
+        "Volt Switch",
+        "Trick"
+      ]
+    },
+    {
+      "pokemon": "Rotom-Frost",
+      "name": "Scarf Electroweb Blizzard Spam",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Choice Scarf",
+      "moves": [
+        "Blizzard",
+        "Volt Switch",
+        "Electroweb",
+        "Thunderbolt"
+      ]
+    },
+    {
+      "pokemon": "Rotom-Fan",
+      "name": "Scarf Electroweb",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Choice Scarf",
+      "moves": [
+        "Air Slash",
+        "Volt Switch",
+        "Electroweb",
+        "Thunderbolt"
       ]
     },
     {
@@ -10741,6 +12872,206 @@
         "Electroweb",
         "Volt Switch",
         "Thunderbolt"
+      ]
+    },
+    {
+      "pokemon": "Serperior",
+      "name": "Leftovers Max Speed Offense",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Leftovers",
+      "moves": [
+        "Leaf Storm",
+        "Dragon Pulse",
+        "Giga Drain",
+        "Glare"
+      ]
+    },
+    {
+      "pokemon": "Emboar",
+      "name": "Mega Offense",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Emboarite",
+      "moves": [
+        "Flare Blitz",
+        "Close Combat",
+        "Sucker Punch",
+        "Rock Slide"
+      ]
+    },
+    {
+      "pokemon": "Samurott",
+      "name": "Special Life Orb?",
+      "sps": {
+        "hp": 29,
+        "at": 0,
+        "df": 3,
+        "sa": 22,
+        "sd": 11,
+        "sp": 1
+      },
+      "nature": "Modest",
+      "item": "Life Orb",
+      "moves": [
+        "Hydro Cannon",
+        "Hydro Pump",
+        "Ice Beam",
+        "Vacuum Wave"
+      ]
+    },
+    {
+      "pokemon": "Samurott-Hisui",
+      "name": "Jolly Scarf",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Sacred Sword",
+        "Aqua Cutter",
+        "Night Slash",
+        "Flip Turn"
+      ]
+    },
+    {
+      "pokemon": "Samurott-Hisui",
+      "name": "Adamant Sash",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Sacred Sword",
+        "Aqua Cutter",
+        "Night Slash",
+        "Sucker Punch"
+      ]
+    },
+    {
+      "pokemon": "Watchog",
+      "name": "All Results Come From elijahthazkid",
+      "sps": {
+        "hp": 32,
+        "at": 2,
+        "df": 32,
+        "sa": 0,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Impish",
+      "item": "Chople Berry",
+      "moves": [
+        "Low Kick",
+        "Ice Punch",
+        "Detect",
+        "Thunder Wave"
+      ]
+    },
+    {
+      "pokemon": "Liepard",
+      "name": "Backup Manual Rain Disruption",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 2,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Snarl",
+        "Fake Out",
+        "Encore",
+        "Rain Dance"
+      ]
+    },
+    {
+      "pokemon": "Simisage",
+      "name": "Budget Rillaboom",
+      "sps": {
+        "hp": 0,
+        "at": 2,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Naive",
+      "item": "Focus Sash",
+      "moves": [
+        "Leaf Storm",
+        "Focus Blast",
+        "Rock Tomb",
+        "Fake Out"
+      ]
+    },
+    {
+      "pokemon": "Simisear",
+      "name": "Budget Infernape",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Focus Sash",
+      "moves": [
+        "Heat Wave",
+        "Overheat",
+        "Fake Out",
+        "Yawn"
+      ]
+    },
+    {
+      "pokemon": "Simipour",
+      "name": "Budget Blastoise",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Mystic Water",
+      "moves": [
+        "Hydro Pump",
+        "Ice Beam",
+        "Flip Turn",
+        "Fake Out"
       ]
     },
     {
@@ -10784,6 +13115,46 @@
       ]
     },
     {
+      "pokemon": "Audino",
+      "name": "You Know How it is...",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 24,
+        "sa": 0,
+        "sd": 10,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Audinite",
+      "moves": [
+        "Dazzling Gleam",
+        "Simple Beam",
+        "Life Dew",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Conkeldurr",
+      "name": "TR Life Orb Punches",
+      "sps": {
+        "hp": 9,
+        "at": 32,
+        "df": 1,
+        "sa": 0,
+        "sd": 24,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Life Orb",
+      "moves": [
+        "Hammer Arm",
+        "Ice Punch",
+        "Mach Punch",
+        "Wide Guard"
+      ]
+    },
+    {
       "pokemon": "Whimsicott",
       "name": "Sash Tailwind Support",
       "sps": {
@@ -10801,6 +13172,127 @@
         "Tailwind",
         "Encore",
         "Protect"
+      ]
+    },
+    {
+      "pokemon": "Krookodile",
+      "name": "Adamant Sash Offense",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "High Horsepower",
+        "Knock Off",
+        "Rock Slide",
+        "Gunk Shot"
+      ]
+    },
+    {
+      "pokemon": "Cofagrigus",
+      "name": "Max SpDef Leftovers",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "item": "Leftovers",
+      "moves": [
+        "Shadow Ball",
+        "Body Press",
+        "Night Shade",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Garbodor",
+      "name": "Life Orb Weak Armor Offense?",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "ability": "Weak Armor",
+      "item": "Life Orb",
+      "moves": [
+        "Gunk Shot",
+        "Explosion",
+        "Rock Blast",
+        "Seed Bomb"
+      ]
+    },
+    {
+      "pokemon": "Zoroark",
+      "name": "Sash Special Attacker",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Focus Sash",
+      "moves": [
+        "Night Daze",
+        "Snarl",
+        "Sludge Bomb",
+        "Psychic"
+      ]
+    },
+    {
+      "pokemon": "Zoroark-Hisui",
+      "name": "Sash Support/Offense",
+      "sps": {
+        "hp": 1,
+        "at": 0,
+        "df": 1,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Hyper Voice",
+        "Bitter Malice",
+        "Icy Wind",
+        "Psychic"
+      ]
+    },
+    {
+      "pokemon": "Reuniclus",
+      "name": "TR Life Orb Attacker",
+      "sps": {
+        "hp": 21,
+        "at": 0,
+        "df": 20,
+        "sa": 25,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Life Orb",
+      "moves": [
+        "Expanding Force",
+        "Psychic",
+        "Focus Blast",
+        "Trick Room"
       ]
     },
     {
@@ -10824,6 +13316,128 @@
       ]
     },
     {
+      "pokemon": "Emolga",
+      "name": "Tailwind Encore",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Thunderbolt",
+        "Air Slash",
+        "Encore",
+        "Tailwind"
+      ]
+    },
+    {
+      "pokemon": "Chandelure",
+      "name": "Trick Room Sash",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Modest",
+      "item": "Focus Sash",
+      "moves": [
+        "Heat Wave",
+        "Shadow Ball",
+        "Energy Ball",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Chandelure",
+      "name": "Max Speed Mega Attacker",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Chandelurite",
+      "moves": [
+        "Heat Wave",
+        "Shadow Ball",
+        "Overheat",
+        "Energy Ball"
+      ]
+    },
+    {
+      "pokemon": "Beartic",
+      "name": "Life Orb Max Speed Slush Rush",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Slush Rush",
+      "item": "Life Orb",
+      "moves": [
+        "Icicle Crash",
+        "Close Combat",
+        "Rock Slide",
+        "Liquidation"
+      ]
+    },
+    {
+      "pokemon": "Stunfisk",
+      "name": "Limited Earth Power Options in M-C...",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "ability": "Sand Veil",
+      "item": "Leftovers",
+      "moves": [
+        "Earth Power",
+        "Thunderbolt",
+        "Muddy Water",
+        "Sucker Punch"
+      ]
+    },
+    {
+      "pokemon": "Stunfisk-Galar",
+      "name": "Finally, a Use For Binding Band!",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 3,
+        "sa": 0,
+        "sd": 31,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "item": "Binding Band",
+      "moves": [
+        "Snap Trap",
+        "Fissure",
+        "Yawn",
+        "Foul Play"
+      ]
+    },
+    {
       "pokemon": "Golurk",
       "name": "TR Offense Mega",
       "sps": {
@@ -10835,7 +13449,7 @@
         "sp": 0
       },
       "nature": "Brave",
-      "ability": "No Guard",
+      "ability": "Iron Fist",
       "item": "Golurkite",
       "moves": [
         "Headlong Rush",
@@ -10905,6 +13519,46 @@
       ]
     },
     {
+      "pokemon": "Chesnaught",
+      "name": "Mega Belly Drum Grassy Glide",
+      "sps": {
+        "hp": 32,
+        "at": 3,
+        "df": 0,
+        "sa": 0,
+        "sd": 31,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Chesnaughtite",
+      "moves": [
+        "Drain Punch",
+        "Grassy Glide",
+        "Belly Drum",
+        "Spiky Shield"
+      ]
+    },
+    {
+      "pokemon": "Chesnaught",
+      "name": "Body Press Wide Guard Mega",
+      "sps": {
+        "hp": 32,
+        "at": 1,
+        "df": 18,
+        "sa": 0,
+        "sd": 15,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Chesnaughtite",
+      "moves": [
+        "Body Press",
+        "Wood Hammer",
+        "Knock Off",
+        "Wide Guard"
+      ]
+    },
+    {
       "pokemon": "Delphox",
       "name": "Fast Offensive Mega",
       "sps": {
@@ -10923,6 +13577,46 @@
         "Psychic",
         "Psyshock",
         "Dazzling Gleam"
+      ]
+    },
+    {
+      "pokemon": "Greninja",
+      "name": "Mixed Offense Coverage Mega",
+      "sps": {
+        "hp": 0,
+        "at": 8,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 26
+      },
+      "nature": "Hasty",
+      "item": "Greninjite",
+      "moves": [
+        "Dark Pulse",
+        "Ice Beam",
+        "Rock Slide",
+        "Gunk Shot"
+      ]
+    },
+    {
+      "pokemon": "Diggersby",
+      "name": "Max Speed Scarf",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 1,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Rock Slide",
+        "High Horsepower",
+        "Ice Punch",
+        "U-turn"
       ]
     },
     {
@@ -11050,12 +13744,12 @@
       "pokemon": "Floette-Eternal",
       "name": "Calm Mind Mega Sweeper",
       "sps": {
-        "hp": 26,
+        "hp": 10,
         "at": 0,
-        "df": 2,
-        "sa": 25,
+        "df": 25,
+        "sa": 16,
         "sd": 0,
-        "sp": 13
+        "sp": 15
       },
       "nature": "Modest",
       "item": "Floettite",
@@ -11064,6 +13758,107 @@
         "Dazzling Gleam",
         "Draining Kiss",
         "Calm Mind"
+      ]
+    },
+    {
+      "pokemon": "Florges",
+      "name": "Max Defense CM Leftovers",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 32,
+        "sa": 2,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Bold",
+      "ability": "Flower Veil",
+      "item": "Leftovers",
+      "moves": [
+        "Moonblast",
+        "Pollen Puff",
+        "Giga Drain",
+        "Calm Mind"
+      ]
+    },
+    {
+      "pokemon": "Pangoro",
+      "name": "Life Orb TR Offense",
+      "sps": {
+        "hp": 29,
+        "at": 6,
+        "df": 4,
+        "sa": 0,
+        "sd": 27,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Life Orb",
+      "moves": [
+        "Close Combat",
+        "Knock Off",
+        "Rock Slide",
+        "Ice Punch"
+      ]
+    },
+    {
+      "pokemon": "Furfrou",
+      "name": "Is this another joke Pokemon?",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 22,
+        "sa": 0,
+        "sd": 12,
+        "sp": 0
+      },
+      "nature": "Careful",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Snarl",
+        "Psychic Fangs",
+        "Cotton Guard",
+        "Thunder Wave"
+      ]
+    },
+    {
+      "pokemon": "Meowstic",
+      "name": "Yawn Quick Guard Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 32,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Bold",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Psychic",
+        "Fake Out",
+        "Quick Guard",
+        "Yawn"
+      ]
+    },
+    {
+      "pokemon": "Meowstic-F",
+      "name": "Competitive Psyspam Mega",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Meowsticite",
+      "moves": [
+        "Expanding Force",
+        "Thunderbolt",
+        "Dark Pulse",
+        "Fake Out"
       ]
     },
     {
@@ -11107,6 +13902,148 @@
       ]
     },
     {
+      "pokemon": "Aromatisse",
+      "name": "Aroma Veil Sitrus",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 18,
+        "sa": 0,
+        "sd": 16,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "ability": "Aroma Veil",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Moonblast",
+        "Trick Room",
+        "Heal Pulse",
+        "Encore"
+      ]
+    },
+    {
+      "pokemon": "Slurpuff",
+      "name": "Unburden After You Support",
+      "sps": {
+        "hp": 30,
+        "at": 0,
+        "df": 1,
+        "sa": 0,
+        "sd": 3,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Psychic Seed",
+      "moves": [
+        "Dazzling Gleam",
+        "Flamethrower",
+        "After You",
+        "Fake Tears"
+      ]
+    },
+    {
+      "pokemon": "Clawitzer",
+      "name": "Life Orb Offense",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 31,
+        "sd": 0,
+        "sp": 3
+      },
+      "nature": "Modest",
+      "item": "Life Orb",
+      "moves": [
+        "Water Pulse",
+        "Aura Sphere",
+        "Dark Pulse",
+        "Ice Beam"
+      ]
+    },
+    {
+      "pokemon": "Heliolisk",
+      "name": "Basculegion's Hardest Counter",
+      "sps": {
+        "hp": 0,
+        "at": 0,
+        "df": 2,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Thunderbolt",
+        "Hyper Voice",
+        "Volt Switch",
+        "Parabolic Charge"
+      ]
+    },
+    {
+      "pokemon": "Heliolisk",
+      "name": "Funny Scarf Electrify",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Choice Scarf",
+      "moves": [
+        "Thunderbolt",
+        "Focus Blast",
+        "Volt Switch",
+        "Electrify"
+      ]
+    },
+    {
+      "pokemon": "Tyrantrum",
+      "name": "Scarf Strong Jaw",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Rock Slide",
+        "Psychic Fangs",
+        "Ice Fang",
+        "Head Smash"
+      ]
+    },
+    {
+      "pokemon": "Aurorus",
+      "name": "TR Snow Offense",
+      "sps": {
+        "hp": 16,
+        "at": 0,
+        "df": 18,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "ability": "Snow Warning",
+      "item": "Never-Melt Ice",
+      "moves": [
+        "Blizzard",
+        "Ancient Power",
+        "Freeze-Dry",
+        "Earth Power"
+      ]
+    },
+    {
       "pokemon": "Sylveon",
       "name": "Fairy Feather Offense",
       "sps": {
@@ -11124,6 +14061,352 @@
         "Hyper Beam",
         "Quick Attack",
         "Mystical Fire"
+      ]
+    },
+    {
+      "pokemon": "Hawlucha",
+      "name": "Entrainment Offense Mega",
+      "sps": {
+        "hp": 10,
+        "at": 24,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Mold Breaker",
+      "item": "Hawluchanite",
+      "moves": [
+        "Close Combat",
+        "Brave Bird",
+        "Stone Edge",
+        "Entrainment"
+      ]
+    },
+    {
+      "pokemon": "Hawlucha",
+      "name": "Seed Unburden Support",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Electric Seed",
+      "moves": [
+        "Acrobatics",
+        "Close Combat",
+        "Coaching",
+        "Encore"
+      ]
+    },
+    {
+      "pokemon": "Dedenne",
+      "name": "Sash Plus + Entrainment",
+      "sps": {
+        "hp": 1,
+        "at": 0,
+        "df": 1,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "ability": "Plus",
+      "item": "Focus Sash",
+      "moves": [
+        "Dazzling Gleam",
+        "Electroweb",
+        "Super Fang",
+        "Entrainment"
+      ]
+    },
+    {
+      "pokemon": "Goodra",
+      "name": "Sitrus Coverage Attacker",
+      "sps": {
+        "hp": 30,
+        "at": 0,
+        "df": 4,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Calm",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Draco Meteor",
+        "Flamethrower",
+        "Thunderbolt",
+        "Scald"
+      ]
+    },
+    {
+      "pokemon": "Goodra-Hisui",
+      "name": "Special Offense",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 10,
+        "sa": 20,
+        "sd": 4,
+        "sp": 0
+      },
+      "nature": "Modest",
+      "item": "Leftovers",
+      "moves": [
+        "Flash Cannon",
+        "Dragon Pulse",
+        "Flamethrower",
+        "Draco Meteor"
+      ]
+    },
+    {
+      "pokemon": "Goodra-Hisui",
+      "name": "Full Defense Body Press Shelter",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 30,
+        "sa": 0,
+        "sd": 4,
+        "sp": 0
+      },
+      "nature": "Bold",
+      "item": "Leftovers",
+      "moves": [
+        "Body Press",
+        "Draco Meteor",
+        "Flash Cannon",
+        "Shelter"
+      ]
+    },
+    {
+      "pokemon": "Klefki",
+      "name": "Light Clay Screens Rain",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 14,
+        "sa": 0,
+        "sd": 20,
+        "sp": 0
+      },
+      "nature": "Calm",
+      "item": "Light Clay",
+      "moves": [
+        "Dazzling Gleam",
+        "Reflect",
+        "Light Screen",
+        "Rain Dance"
+      ]
+    },
+    {
+      "pokemon": "Trevenant",
+      "name": "Harvest Sitrus TR",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Horn Leech",
+        "Poltergeist",
+        "Trick Room",
+        "Forest's Curse"
+      ]
+    },
+    {
+      "pokemon": "Gourgeist-Average",
+      "name": "Scarf Small but w/ a little more HP",
+      "sps": {
+        "hp": 5,
+        "at": 28,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Poltergeist",
+        "Power Whip",
+        "Trick-or-Treat",
+        "Will-O-Wisp"
+      ]
+    },
+    {
+      "pokemon": "Gourgeist-Small",
+      "name": "Max Attack Trick Scarf",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Choice Scarf",
+      "moves": [
+        "Poltergeist",
+        "Power Whip",
+        "Trick",
+        "Trick-or-Treat"
+      ]
+    },
+    {
+      "pokemon": "Gourgeist-Large",
+      "name": "Tail Room Option?",
+      "sps": {
+        "hp": 32,
+        "at": 15,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 18
+      },
+      "nature": "Adamant",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Poltergeist",
+        "Seed Bomb",
+        "Trick-or-Treat",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Gourgeist-Super",
+      "name": "Bulky TR Leftovers",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 18,
+        "sa": 0,
+        "sd": 16,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "ability": "Frisk",
+      "item": "Leftovers",
+      "moves": [
+        "Seed Bomb",
+        "Will-O-Wisp",
+        "Trick-or-Treat",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Avalugg",
+      "name": "Sturdy Mirror Coat feels Cheesy ngl",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 6,
+        "sa": 0,
+        "sd": 28,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "ability": "Sturdy",
+      "item": "Leftovers",
+      "moves": [
+        "Ice Spinner",
+        "Body Press",
+        "Mirror Coat",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Avalugg-Hisui",
+      "name": "Max Attack/Defense Sturdy",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 32,
+        "sa": 0,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "ability": "Sturdy",
+      "item": "Expert Belt",
+      "moves": [
+        "Rock Slide",
+        "Mountain Gale",
+        "Body Press",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Noivern",
+      "name": "Sash Tailwind Infiltrator",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Draco Meteor",
+        "Heat Wave",
+        "Air Slash",
+        "Tailwind"
+      ]
+    },
+    {
+      "pokemon": "Decidueye",
+      "name": "Sash Tailwind Overgrow",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "ability": "Overgrow",
+      "item": "Focus Sash",
+      "moves": [
+        "Leaf Blade",
+        "Spirit Shackle",
+        "Sucker Punch",
+        "Tailwind"
+      ]
+    },
+    {
+      "pokemon": "Decidueye-Hisui",
+      "name": "Scope Lens Crit Fishing",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 2,
+        "sa": 0,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Scope Lens",
+      "moves": [
+        "Leaf Blade",
+        "Triple Arrows",
+        "Sucker Punch",
+        "Rock Tomb"
       ]
     },
     {
@@ -11158,7 +14441,7 @@
         "sp": 0
       },
       "nature": "Brave",
-      "item": "Life Orb",
+      "item": "White Herb",
       "moves": [
         "Flare Blitz",
         "Darkest Lariat",
@@ -11184,6 +14467,328 @@
         "Moonblast",
         "Dazzling Gleam",
         "Ice Beam"
+      ]
+    },
+    {
+      "pokemon": "Toucannon",
+      "name": "Life Orb Skill Link Coverage",
+      "sps": {
+        "hp": 14,
+        "at": 31,
+        "df": 0,
+        "sa": 0,
+        "sd": 20,
+        "sp": 1
+      },
+      "nature": "Adamant",
+      "item": "Life Orb",
+      "moves": [
+        "Beak Blast",
+        "Bullet Seed",
+        "Rock Blast",
+        "Gunk Shot"
+      ]
+    },
+    {
+      "pokemon": "Crabominable",
+      "name": "TR Punching Mega",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Crabominite",
+      "moves": [
+        "Ice Hammer",
+        "Drain Punch",
+        "Mach Punch",
+        "Thunder Punch"
+      ]
+    },
+    {
+      "pokemon": "Lycanroc-Midday",
+      "name": "Adamant Sand Offense",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 1,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Rock Slide",
+        "Close Combat",
+        "Psychic Fangs",
+        "Howl"
+      ]
+    },
+    {
+      "pokemon": "Lycanroc-Midday",
+      "name": "Jolly Endeavor Accelerock",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 1,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Focus Sash",
+      "moves": [
+        "Rock Slide",
+        "Endeavor",
+        "Accelerock",
+        "Quick Guard"
+      ]
+    },
+    {
+      "pokemon": "Lycanroc-Midnight",
+      "name": "Scarf No Guard Offense?",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 1,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "ability": "No Guard",
+      "item": "Choice Scarf",
+      "moves": [
+        "Stone Edge",
+        "Rock Slide",
+        "Iron Tail",
+        "Close Combat"
+      ]
+    },
+    {
+      "pokemon": "Lycanroc-Dusk",
+      "name": "Adamant Sash",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 1,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Rock Slide",
+        "Close Combat",
+        "Accelerock",
+        "Psychic Fangs"
+      ]
+    },
+    {
+      "pokemon": "Toxapex",
+      "name": "Standard Toxic Stall Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 18,
+        "sa": 0,
+        "sd": 16,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Leftovers",
+      "moves": [
+        "Infestation",
+        "Toxic",
+        "Baneful Bunker",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Mudsdale",
+      "name": "TR Life Orb Offense",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "ability": "Inner Focus",
+      "item": "Life Orb",
+      "moves": [
+        "High Horsepower",
+        "Rock Slide",
+        "Heavy Slam",
+        "Earthquake"
+      ]
+    },
+    {
+      "pokemon": "Araquanid",
+      "name": "Mystic Water Liquidation + Support",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 2,
+        "sa": 0,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Mystic Water",
+      "moves": [
+        "Liquidation",
+        "Leech Life",
+        "Infestation",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Salazzle",
+      "name": "Sash Dual STABs",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Overheat",
+        "Sludge Bomb",
+        "Fake Out",
+        "Encore"
+      ]
+    },
+    {
+      "pokemon": "Tsareena",
+      "name": "Adamant Sash Offense",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Trop Kick",
+        "Low Kick",
+        "Triple Axel",
+        "Power Whip"
+      ]
+    },
+    {
+      "pokemon": "Oranguru",
+      "name": "Colbur TR Instruct",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 32,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Colbur Berry",
+      "moves": [
+        "Psychic",
+        "Foul Play",
+        "Trick Room",
+        "Instruct"
+      ]
+    },
+    {
+      "pokemon": "Passimian",
+      "name": "Scarf Offense?",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Close Combat",
+        "Knock Off",
+        "Rock Slide",
+        "U-turn"
+      ]
+    },
+    {
+      "pokemon": "Mimikyu",
+      "name": "Max Attack Life Orb",
+      "sps": {
+        "hp": 29,
+        "at": 32,
+        "df": 5,
+        "sa": 0,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Life Orb",
+      "moves": [
+        "Shadow Claw",
+        "Play Rough",
+        "Shadow Sneak",
+        "Wood Hammer"
+      ]
+    },
+    {
+      "pokemon": "Drampa",
+      "name": "TR Cloud Nine Life Orb",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Life Orb",
+      "moves": [
+        "Dragon Pulse",
+        "Hyper Voice",
+        "Earth Power",
+        "Flamethrower"
+      ]
+    },
+    {
+      "pokemon": "Drampa",
+      "name": "Same as above but Mega",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Drampanite",
+      "moves": [
+        "Dragon Pulse",
+        "Hyper Voice",
+        "Earth Power",
+        "Flamethrower"
       ]
     },
     {
@@ -11267,6 +14872,106 @@
       ]
     },
     {
+      "pokemon": "Corviknight",
+      "name": "Psychic Seed Power Trip",
+      "sps": {
+        "hp": 31,
+        "at": 7,
+        "df": 1,
+        "sa": 0,
+        "sd": 6,
+        "sp": 21
+      },
+      "nature": "Careful",
+      "item": "Psychic Seed",
+      "moves": [
+        "Brave Bird",
+        "Power Trip",
+        "Bulk Up",
+        "Roost"
+      ]
+    },
+    {
+      "pokemon": "Flapple",
+      "name": "Hustle Offense under Gravity",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Focus Sash",
+      "moves": [
+        "Grav Apple",
+        "Dragon Rush",
+        "Sucker Punch",
+        "Dragon Dance"
+      ]
+    },
+    {
+      "pokemon": "Appletun",
+      "name": "Leech Seed Lefties Stall",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 30,
+        "sa": 0,
+        "sd": 4,
+        "sp": 0
+      },
+      "nature": "Bold",
+      "item": "Leftovers",
+      "moves": [
+        "Apple Acid",
+        "Dragon Pulse",
+        "Leech Seed",
+        "Protect"
+      ]
+    },
+    {
+      "pokemon": "Sandaconda",
+      "name": "Coil Lefties Offense",
+      "sps": {
+        "hp": 32,
+        "at": 4,
+        "df": 1,
+        "sa": 0,
+        "sd": 25,
+        "sp": 4
+      },
+      "nature": "Adamant",
+      "item": "Leftovers",
+      "moves": [
+        "High Horsepower",
+        "Stone Edge",
+        "Body Press",
+        "Coil"
+      ]
+    },
+    {
+      "pokemon": "Polteageist",
+      "name": "Sash Smash Pass",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Focus Sash",
+      "moves": [
+        "Shadow Ball",
+        "Stored Power",
+        "Shell Smash",
+        "Baton Pass"
+      ]
+    },
+    {
       "pokemon": "Hatterene",
       "name": "Life Orb Trick Room",
       "sps": {
@@ -11287,6 +14992,106 @@
       ]
     },
     {
+      "pokemon": "Mr. Rime",
+      "name": "Sash Psyspam",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Focus Sash",
+      "moves": [
+        "Freeze-Dry",
+        "Expanding Force",
+        "Fake Out",
+        "Icy Wind"
+      ]
+    },
+    {
+      "pokemon": "Runerigus",
+      "name": "Bulky TR Leftovers",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 28,
+        "sa": 0,
+        "sd": 6,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Leftovers",
+      "moves": [
+        "Poltergeist",
+        "Body Press",
+        "Earthquake",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Alcremie",
+      "name": "Decorate Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 32,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Dazzling Gleam",
+        "Mystical Fire",
+        "Decorate",
+        "Helping Hand"
+      ]
+    },
+    {
+      "pokemon": "Morpeko",
+      "name": "Sash Endeavor Offense",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Aura Wheel",
+        "Knock Off",
+        "Fake Out",
+        "Endeavor"
+      ]
+    },
+    {
+      "pokemon": "Dragapult",
+      "name": "Life Orb Special",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Life Orb",
+      "moves": [
+        "Draco Meteor",
+        "Shadow Ball",
+        "Flamethrower",
+        "Will-O-Wisp"
+      ]
+    },
+    {
       "pokemon": "Dragapult",
       "name": "Physical Sash Wisp",
       "sps": {
@@ -11304,6 +15109,26 @@
         "Phantom Force",
         "Psychic Fangs",
         "Will-O-Wisp"
+      ]
+    },
+    {
+      "pokemon": "Wyrdeer",
+      "name": "Intim + Skill Swap Special",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 8,
+        "sa": 0,
+        "sd": 26,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Expanding Force",
+        "Earth Power",
+        "Trick Room",
+        "Skill Swap"
       ]
     },
     {
@@ -11451,6 +15276,27 @@
       ]
     },
     {
+      "pokemon": "Basculegion-F",
+      "name": "Sash Swift Swim",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "ability": "Swift Swim",
+      "item": "Focus Sash",
+      "moves": [
+        "Muddy Water",
+        "Shadow Ball",
+        "Ice Beam",
+        "Protect"
+      ]
+    },
+    {
       "pokemon": "Sneasler",
       "name": "Offensive White Herb Unburden",
       "sps": {
@@ -11461,7 +15307,7 @@
         "sd": 0,
         "sp": 32
       },
-      "nature": "Jolly",
+      "nature": "Adamant",
       "item": "White Herb",
       "moves": [
         "Close Combat",
@@ -11475,13 +15321,13 @@
       "name": "Psychic Seed Offense",
       "sps": {
         "hp": 0,
-        "at": 27,
+        "at": 30,
         "df": 0,
         "sa": 0,
-        "sd": 7,
+        "sd": 4,
         "sp": 32
       },
-      "nature": "Jolly",
+      "nature": "Adamant",
       "item": "Psychic Seed",
       "moves": [
         "Dire Claw",
@@ -11512,6 +15358,66 @@
       ]
     },
     {
+      "pokemon": "Meowscarada",
+      "name": "Max Speed Scarf",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Flower Trick",
+        "Knock Off",
+        "Triple Axel",
+        "U-turn"
+      ]
+    },
+    {
+      "pokemon": "Skeledirge",
+      "name": "Leftovers Slack Off Attacker",
+      "sps": {
+        "hp": 31,
+        "at": 0,
+        "df": 25,
+        "sa": 10,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Modest",
+      "item": "Leftovers",
+      "moves": [
+        "Torch Song",
+        "Shadow Ball",
+        "Earth Power",
+        "Slack Off"
+      ]
+    },
+    {
+      "pokemon": "Quaquaval",
+      "name": "Sash Adamant Offense",
+      "sps": {
+        "hp": 1,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Aqua Step",
+        "Close Combat",
+        "Ice Spinner",
+        "Aqua Jet"
+      ]
+    },
+    {
       "pokemon": "Maushold",
       "name": "Chople Support",
       "sps": {
@@ -11591,6 +15497,26 @@
         "Bite",
         "Feint",
         "Follow Me"
+      ]
+    },
+    {
+      "pokemon": "Garganacl",
+      "name": "Leftovers Bulk Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 3,
+        "sa": 0,
+        "sd": 31,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Leftovers",
+      "moves": [
+        "Salt Cure",
+        "Body Press",
+        "Wide Guard",
+        "Recover"
       ]
     },
     {
@@ -11634,6 +15560,26 @@
       ]
     },
     {
+      "pokemon": "Bellibolt",
+      "name": "Sitrus Electric Soak",
+      "sps": {
+        "hp": 28,
+        "at": 0,
+        "df": 12,
+        "sa": 10,
+        "sd": 16,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Parabolic Charge",
+        "Thunderbolt",
+        "Volt Switch",
+        "Soak"
+      ]
+    },
+    {
       "pokemon": "Scovillain",
       "name": "Bulky Moody Mega",
       "sps": {
@@ -11652,6 +15598,47 @@
         "Giga Drain",
         "Rage Powder",
         "Leech Seed"
+      ]
+    },
+    {
+      "pokemon": "Espathra",
+      "name": "Electric Seed CM Pass",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 14,
+        "sa": 1,
+        "sd": 4,
+        "sp": 15
+      },
+      "nature": "Timid",
+      "item": "Electric Seed",
+      "moves": [
+        "Lumina Crash",
+        "Calm Mind",
+        "Baton Pass",
+        "Protect"
+      ]
+    },
+    {
+      "pokemon": "Tinkaton",
+      "name": "Mold Breaker Occa Disruption",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "ability": "Mold Breaker",
+      "item": "Occa Berry",
+      "moves": [
+        "Gigaton Hammer",
+        "Fake Out",
+        "Feint",
+        "Encore"
       ]
     },
     {
@@ -11692,6 +15679,26 @@
         "Jet Punch",
         "Flip Turn",
         "Close Combat"
+      ]
+    },
+    {
+      "pokemon": "Orthworm",
+      "name": "Max SpDef Sitrus Shed Tail",
+      "sps": {
+        "hp": 31,
+        "at": 0,
+        "df": 3,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Careful",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Body Press",
+        "Heavy Slam",
+        "Shed Tail",
+        "Iron Defense"
       ]
     },
     {
@@ -11778,7 +15785,7 @@
     },
     {
       "pokemon": "Kingambit",
-      "name": "Black Glasses Offense",
+      "name": "Life Orb Offense",
       "sps": {
         "hp": 32,
         "at": 32,
@@ -11788,7 +15795,7 @@
         "sp": 0
       },
       "nature": "Adamant",
-      "item": "Black Glasses",
+      "item": "Life Orb",
       "moves": [
         "Kowtow Cleave",
         "Iron Head",
@@ -11897,153 +15904,32 @@
       ]
     },
     {
-      "pokemon": "Ninetales-Alola",
-      "name": "Ice Offense",
+      "pokemon": "Hydrapple",
+      "name": "Life Orb Coverage",
       "sps": {
-        "hp": 1,
+        "hp": 32,
         "at": 0,
-        "df": 1,
-        "sa": 32,
-        "sd": 0,
-        "sp": 32
-      },
-      "nature": "Timid",
-      "item": "Never-Melt Ice",
-      "moves": [
-        "Blizzard",
-        "Freeze-Dry",
-        "Icy Wind",
-        "Moonblast"
-      ]
-    },
-    {
-      "pokemon": "Ninetales-Alola",
-      "name": "Sash Veil Encore",
-      "sps": {
-        "hp": 1,
-        "at": 0,
-        "df": 1,
-        "sa": 32,
-        "sd": 0,
-        "sp": 32
-      },
-      "nature": "Timid",
-      "item": "Focus Sash",
-      "moves": [
-        "Blizzard",
-        "Icy Wind",
-        "Aurora Veil",
-        "Encore"
-      ]
-    },
-    {
-      "pokemon": "Arcanine-Hisui",
-      "name": "Scarf Full Offense",
-      "sps": {
-        "hp": 1,
-        "at": 32,
         "df": 0,
-        "sa": 0,
-        "sd": 1,
-        "sp": 32
-      },
-      "nature": "Adamant",
-      "item": "Choice Scarf",
-      "moves": [
-        "Flare Blitz",
-        "Rock Slide",
-        "Extreme Speed",
-        "Head Smash"
-      ]
-    },
-    {
-      "pokemon": "Arcanine-Hisui",
-      "name": "Jolly Sash Rock Head",
-      "sps": {
-        "hp": 1,
-        "at": 32,
-        "df": 0,
-        "sa": 0,
-        "sd": 1,
-        "sp": 32
-      },
-      "nature": "Jolly",
-      "ability": "Rock Head",
-      "item": "Focus Sash",
-      "moves": [
-        "Flare Blitz",
-        "Rock Slide",
-        "Extreme Speed",
-        "Head Smash"
-      ]
-    },
-    {
-      "pokemon": "Typhlosion-Hisui",
-      "name": "Scarf Eruption",
-      "sps": {
-        "hp": 1,
-        "at": 0,
-        "df": 1,
         "sa": 32,
-        "sd": 0,
-        "sp": 32
+        "sd": 2,
+        "sp": 0
       },
       "nature": "Modest",
-      "item": "Choice Scarf",
+      "item": "Life Orb",
       "moves": [
-        "Eruption",
-        "Shadow Ball",
-        "Heat Wave",
-        "Overheat"
+        "Giga Drain",
+        "Fickle Beam",
+        "Earth Power",
+        "Pollen Puff"
       ]
     },
     {
-      "pokemon": "Samurott-Hisui",
-      "name": "Jolly Scarf",
+      "pokemon": "Vileplume",
+      "name": "Sash Chlorophyll After You",
       "sps": {
         "hp": 2,
-        "at": 32,
-        "df": 0,
-        "sa": 0,
-        "sd": 0,
-        "sp": 32
-      },
-      "nature": "Jolly",
-      "item": "Choice Scarf",
-      "moves": [
-        "Sacred Sword",
-        "Aqua Cutter",
-        "Night Slash",
-        "Flip Turn"
-      ]
-    },
-    {
-      "pokemon": "Samurott-Hisui",
-      "name": "Adamant Sash",
-      "sps": {
-        "hp": 2,
-        "at": 32,
-        "df": 0,
-        "sa": 0,
-        "sd": 0,
-        "sp": 32
-      },
-      "nature": "Adamant",
-      "item": "Focus Sash",
-      "moves": [
-        "Sacred Sword",
-        "Aqua Cutter",
-        "Night Slash",
-        "Sucker Punch"
-      ]
-    },
-    {
-      "pokemon": "Zoroark-Hisui",
-      "name": "Sash Support/Offense",
-      "sps": {
-        "hp": 1,
         "at": 0,
-        "df": 1,
+        "df": 0,
         "sa": 32,
         "sd": 0,
         "sp": 32
@@ -12051,30 +15937,30 @@
       "nature": "Timid",
       "item": "Focus Sash",
       "moves": [
-        "Hyper Voice",
-        "Bitter Malice",
-        "Icy Wind",
-        "Psychic"
+        "Energy Ball",
+        "Sludge Bomb",
+        "Sleep Powder",
+        "After You"
       ]
     },
     {
-      "pokemon": "Lycanroc-Dusk",
-      "name": "Adamant Sash",
+      "pokemon": "Qwilfish",
+      "name": "Swift Swim Life Orb Twave",
       "sps": {
-        "hp": 1,
+        "hp": 2,
         "at": 32,
-        "df": 1,
+        "df": 0,
         "sa": 0,
         "sd": 0,
         "sp": 32
       },
       "nature": "Adamant",
-      "item": "Focus Sash",
+      "item": "Life Orb",
       "moves": [
-        "Rock Slide",
-        "Close Combat",
-        "Accelerock",
-        "Psychic Fangs"
+        "Liquidation",
+        "Barb Barrage",
+        "Aqua Jet",
+        "Thunder Wave"
       ]
     },
     {
@@ -12212,7 +16098,7 @@
       "nature": "Jolly",
       "item": "Metagrossite",
       "moves": [
-        "Iron Head",
+        "Steel Roller",
         "Psychic Fangs",
         "Body Press",
         "Ice Punch"
@@ -12259,6 +16145,128 @@
       ]
     },
     {
+      "pokemon": "Musharna",
+      "name": "Telepathy HH Support",
+      "sps": {
+        "hp": 30,
+        "at": 0,
+        "df": 25,
+        "sa": 0,
+        "sd": 11,
+        "sp": 0
+      },
+      "nature": "Relaxed",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Expanding Force",
+        "Moonblast",
+        "Helping Hand",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Scolipede",
+      "name": "Grassy Seed SD Pass",
+      "sps": {
+        "hp": 32,
+        "at": 7,
+        "df": 3,
+        "sa": 0,
+        "sd": 19,
+        "sp": 5
+      },
+      "nature": "Jolly",
+      "ability": "Speed Boost",
+      "item": "Grassy Seed",
+      "moves": [
+        "Poison Jab",
+        "Swords Dance",
+        "Baton Pass",
+        "Protect"
+      ]
+    },
+    {
+      "pokemon": "Scolipede",
+      "name": "They did EVERYTHING to make this Mega bad",
+      "sps": {
+        "hp": 32,
+        "at": 10,
+        "df": 2,
+        "sa": 0,
+        "sd": 22,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "ability": "Poison Point",
+      "item": "Scolipite",
+      "moves": [
+        "Leech Life",
+        "Gunk Shot",
+        "Rock Slide",
+        "Poison Jab"
+      ]
+    },
+    {
+      "pokemon": "Scrafty",
+      "name": "TR Mega Offense",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Scraftinite",
+      "moves": [
+        "Knock Off",
+        "Close Combat",
+        "Fake Out",
+        "Rock Slide"
+      ]
+    },
+    {
+      "pokemon": "Eelektross",
+      "name": "Fast Special Mega",
+      "sps": {
+        "hp": 4,
+        "at": 0,
+        "df": 0,
+        "sa": 30,
+        "sd": 1,
+        "sp": 31
+      },
+      "nature": "Timid",
+      "item": "Eelektrossite",
+      "moves": [
+        "Thunderbolt",
+        "Flamethrower",
+        "Giga Drain",
+        "Dragon Pulse"
+      ]
+    },
+    {
+      "pokemon": "Eelektross",
+      "name": "Coil Physical Mega",
+      "sps": {
+        "hp": 32,
+        "at": 15,
+        "df": 0,
+        "sa": 0,
+        "sd": 1,
+        "sp": 18
+      },
+      "nature": "Adamant",
+      "item": "Eelektrossite",
+      "moves": [
+        "Supercell Slam",
+        "Drain Punch",
+        "Iron Tail",
+        "Coil"
+      ]
+    },
+    {
       "pokemon": "Pyroar",
       "name": "Sun Offense Mega",
       "sps": {
@@ -12279,6 +16287,86 @@
       ]
     },
     {
+      "pokemon": "Malamar",
+      "name": "Specially Bulky TR Mega",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "item": "Malamarite",
+      "moves": [
+        "Superpower",
+        "Knock Off",
+        "Psycho Cut",
+        "Trick Room"
+      ]
+    },
+    {
+      "pokemon": "Malamar",
+      "name": "Beware the Psych Up Mixed Mega",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "item": "Malamarite",
+      "moves": [
+        "Superpower",
+        "Stored Power",
+        "Throat Chop",
+        "Psych Up"
+      ]
+    },
+    {
+      "pokemon": "Barbaracle",
+      "name": "Shell Smash Mega",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Barbaracite",
+      "moves": [
+        "Rock Slide",
+        "Close Combat",
+        "Liquidation",
+        "Shell Smash"
+      ]
+    },
+    {
+      "pokemon": "Dragalge",
+      "name": "Offensive Slow Pivot Mega",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 32,
+        "sd": 0,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Dragalgite",
+      "moves": [
+        "Draco Meteor",
+        "Sludge Bomb",
+        "Dragon Pulse",
+        "Flip Turn"
+      ]
+    },
+    {
       "pokemon": "Grimmsnarl",
       "name": "Screens Clay Support",
       "sps": {
@@ -12296,6 +16384,87 @@
         "Light Screen",
         "Spirit Break",
         "Foul Play"
+      ]
+    },
+    {
+      "pokemon": "Falinks",
+      "name": "Max HP No Retreat Mega",
+      "sps": {
+        "hp": 32,
+        "at": 30,
+        "df": 1,
+        "sa": 0,
+        "sd": 3,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Falinksite",
+      "moves": [
+        "Close Combat",
+        "Rock Slide",
+        "Throat Chop",
+        "No Retreat"
+      ]
+    },
+    {
+      "pokemon": "Overqwil",
+      "name": "Secondary Swift Swim Offense",
+      "sps": {
+        "hp": 7,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 27
+      },
+      "nature": "Adamant",
+      "item": "Life Orb",
+      "moves": [
+        "Gunk Shot",
+        "Throat Chop",
+        "Liquidation",
+        "Acid Spray"
+      ]
+    },
+    {
+      "pokemon": "Overqwil",
+      "name": "The Bane of Ladder",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 32,
+        "sp": 0
+      },
+      "nature": "Sassy",
+      "ability": "Intimidate",
+      "item": "Leftovers",
+      "moves": [
+        "Throat Chop",
+        "Poison Jab",
+        "Minimize",
+        "Stockpile"
+      ]
+    },
+    {
+      "pokemon": "Houndstone",
+      "name": "Life Orb Sand Rush",
+      "sps": {
+        "hp": 2,
+        "at": 29,
+        "df": 0,
+        "sa": 0,
+        "sd": 6,
+        "sp": 29
+      },
+      "nature": "Adamant",
+      "item": "Life Orb",
+      "moves": [
+        "Last Respects",
+        "Play Rough",
+        "Psychic Fangs",
+        "Ally Switch"
       ]
     },
     {
@@ -12379,8 +16548,150 @@
       ]
     },
     {
+      "pokemon": "Gholdengo",
+      "name": "Sanvy's Nice Top 4 Bulky Life Orb",
+      "sps": {
+        "hp": 27,
+        "at": 0,
+        "df": 12,
+        "sa": 0,
+        "sd": 17,
+        "sp": 10
+      },
+      "nature": "Modest",
+      "item": "Life Orb",
+      "moves": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Protect",
+        "Nasty Plot"
+      ]
+    },
+    {
+      "pokemon": "Wigglytuff",
+      "name": "TR Life Orb Coverage",
+      "sps": {
+        "hp": 4,
+        "at": 0,
+        "df": 9,
+        "sa": 26,
+        "sd": 27,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Life Orb",
+      "moves": [
+        "Moonblast",
+        "Hyper Voice",
+        "Thunderbolt",
+        "Flamethrower"
+      ]
+    },
+    {
+      "pokemon": "Persian",
+      "name": "Sash Endeavor Support",
+      "sps": {
+        "hp": 0,
+        "at": 31,
+        "df": 0,
+        "sa": 3,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Hasty",
+      "ability": "Technician",
+      "item": "Focus Sash",
+      "moves": [
+        "Icy Wind",
+        "Fake Out",
+        "Feint",
+        "Endeavor"
+      ]
+    },
+    {
+      "pokemon": "Persian-Alola",
+      "name": "Max HP Chople Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 2,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Chople Berry",
+      "moves": [
+        "Foul Play",
+        "Icy Wind",
+        "Fake Out",
+        "Parting Shot"
+      ]
+    },
+    {
+      "pokemon": "Farfetch'd",
+      "name": "Leek doesn't make Farfetch'd worth it",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Leek",
+      "moves": [
+        "Brave Bird",
+        "Night Slash",
+        "Close Combat",
+        "Feint"
+      ]
+    },
+    {
+      "pokemon": "Mr. Mime",
+      "name": "Max HP Defense Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 32,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Bold",
+      "ability": "Filter",
+      "item": "Sitrus Berry",
+      "moves": [
+        "Dazzling Gleam",
+        "Fake Out",
+        "Trick Room",
+        "Wide Guard"
+      ]
+    },
+    {
+      "pokemon": "Swalot",
+      "name": "Body Press Toxic Stall",
+      "sps": {
+        "hp": 28,
+        "at": 0,
+        "df": 17,
+        "sa": 0,
+        "sd": 21,
+        "sp": 0
+      },
+      "nature": "Bold",
+      "item": "Leftovers",
+      "moves": [
+        "Body Press",
+        "Gunk Shot",
+        "Stockpile",
+        "Toxic"
+      ]
+    },
+    {
       "pokemon": "Salamence",
-      "name": "Mixed Offense Mega",
+      "name": "Tailwind Special Mega",
       "sps": {
         "hp": 2,
         "at": 0,
@@ -12392,10 +16703,51 @@
       "nature": "Timid",
       "item": "Salamencite",
       "moves": [
+        "Hyper Voice",
+        "Draco Meteor",
+        "Flamethrower",
+        "Tailwind"
+      ]
+    },
+    {
+      "pokemon": "Salamence",
+      "name": "Mixed Offense Mega",
+      "sps": {
+        "hp": 13,
+        "at": 1,
+        "df": 0,
+        "sa": 0,
+        "sd": 28,
+        "sp": 24
+      },
+      "nature": "Hasty",
+      "item": "Salamencite",
+      "moves": [
         "Double-Edge",
         "Hyper Voice",
         "Draco Meteor",
         "Flamethrower"
+      ]
+    },
+    {
+      "pokemon": "Gogoat",
+      "name": "Grass Pelt Leftovers Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 16,
+        "sa": 0,
+        "sd": 18,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "ability": "Grass Pelt",
+      "item": "Leftovers",
+      "moves": [
+        "Horn Leech",
+        "Rock Slide",
+        "Leech Seed",
+        "Milk Drink"
       ]
     },
     {
@@ -12414,7 +16766,7 @@
       "moves": [
         "Leech Life",
         "Iron Head",
-        "First Impression",
+        "Drill Run",
         "Sucker Punch"
       ]
     },
@@ -12456,6 +16808,186 @@
         "Grassy Glide",
         "U-turn",
         "Fake Out"
+      ]
+    },
+    {
+      "pokemon": "Cinderace",
+      "name": "Libero Scarf",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Choice Scarf",
+      "moves": [
+        "Pyro Ball",
+        "U-turn",
+        "High Jump Kick",
+        "Gunk Shot"
+      ]
+    },
+    {
+      "pokemon": "Inteleon",
+      "name": "Scope Lens Sniper",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Timid",
+      "item": "Scope Lens",
+      "moves": [
+        "Snipe Shot",
+        "Ice Beam",
+        "Vacuum Wave",
+        "Focus Energy"
+      ]
+    },
+    {
+      "pokemon": "Thievul",
+      "name": "Psychic Seed Unburden Support",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 1,
+        "sa": 0,
+        "sd": 18,
+        "sp": 15
+      },
+      "nature": "Timid",
+      "item": "Psychic Seed",
+      "moves": [
+        "Snarl",
+        "Foul Play",
+        "Fake Tears",
+        "Taunt"
+      ]
+    },
+    {
+      "pokemon": "Toxtricity",
+      "name": "Life Orb Punk Rock",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Life Orb",
+      "moves": [
+        "Overdrive",
+        "Sludge Bomb",
+        "Boomburst",
+        "Snarl"
+      ]
+    },
+    {
+      "pokemon": "Toxtricity-Low-Key",
+      "name": "Life Orb Punk Rock",
+      "sps": {
+        "hp": 2,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Modest",
+      "item": "Life Orb",
+      "moves": [
+        "Overdrive",
+        "Sludge Bomb",
+        "Boomburst",
+        "Snarl"
+      ]
+    },
+    {
+      "pokemon": "Grapploct",
+      "name": "TR Technician Offense",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Brave",
+      "item": "Life Orb",
+      "moves": [
+        "Storm Throw",
+        "Mach Punch",
+        "Sucker Punch",
+        "Payback"
+      ]
+    },
+    {
+      "pokemon": "Perrserker",
+      "name": "Sash Steely Spirit",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Adamant",
+      "item": "Focus Sash",
+      "moves": [
+        "Iron Head",
+        "Fake Out",
+        "Close Combat",
+        "Helping Hand"
+      ]
+    },
+    {
+      "pokemon": "Sirfetch'd",
+      "name": "Scrappy Meteor Assault Deletion",
+      "sps": {
+        "hp": 32,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Adamant",
+      "item": "Leek",
+      "moves": [
+        "Meteor Assault",
+        "Close Combat",
+        "Feint",
+        "Leaf Blade"
+      ]
+    },
+    {
+      "pokemon": "Pincurchin",
+      "name": "Designated Electric Terrain Setter",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Life Orb",
+      "moves": [
+        "Rising Voltage",
+        "Scald",
+        "Sucker Punch",
+        "Electroweb"
       ]
     },
     {
@@ -12520,6 +17052,26 @@
     },
     {
       "pokemon": "Pawmot",
+      "name": "Sash Revival Blessing",
+      "sps": {
+        "hp": 2,
+        "at": 32,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Focus Sash",
+      "moves": [
+        "Double Shock",
+        "Close Combat",
+        "Revival Blessing",
+        "Fake Out"
+      ]
+    },
+    {
+      "pokemon": "Pawmot",
       "name": "Life Orb Offense",
       "sps": {
         "hp": 2,
@@ -12539,8 +17091,108 @@
       ]
     },
     {
-      "pokemon": "Pawmot",
-      "name": "Sash Revival Blessing",
+      "pokemon": "Arboliva",
+      "name": "Grassy Seed Sower",
+      "sps": {
+        "hp": 32,
+        "at": 0,
+        "df": 0,
+        "sa": 32,
+        "sd": 2,
+        "sp": 0
+      },
+      "nature": "Quiet",
+      "item": "Grassy Seed",
+      "moves": [
+        "Giga Drain",
+        "Earth Power",
+        "Pollen Puff",
+        "Hyper Voice"
+      ]
+    },
+    {
+      "pokemon": "Squawkabilly",
+      "name": "Scarf Gambit Support",
+      "sps": {
+        "hp": 32,
+        "at": 2,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Brave Bird",
+        "Final Gambit",
+        "Fake Tears",
+        "Parting Shot"
+      ]
+    },
+    {
+      "pokemon": "Squawkabilly-Blue",
+      "name": "Scarf Gambit Support",
+      "sps": {
+        "hp": 32,
+        "at": 2,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Brave Bird",
+        "Final Gambit",
+        "Fake Tears",
+        "Parting Shot"
+      ]
+    },
+    {
+      "pokemon": "Squawkabilly-White",
+      "name": "Scarf Gambit Support",
+      "sps": {
+        "hp": 32,
+        "at": 2,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Brave Bird",
+        "Final Gambit",
+        "Fake Tears",
+        "Parting Shot"
+      ]
+    },
+    {
+      "pokemon": "Squawkabilly-Yellow",
+      "name": "Scarf Gambit Support",
+      "sps": {
+        "hp": 32,
+        "at": 2,
+        "df": 0,
+        "sa": 0,
+        "sd": 0,
+        "sp": 32
+      },
+      "nature": "Jolly",
+      "item": "Choice Scarf",
+      "moves": [
+        "Brave Bird",
+        "Final Gambit",
+        "Fake Tears",
+        "Parting Shot"
+      ]
+    },
+    {
+      "pokemon": "Mabosstiff",
+      "name": "Scarf Guard Dog Offense",
       "sps": {
         "hp": 2,
         "at": 32,
@@ -12549,13 +17201,14 @@
         "sd": 0,
         "sp": 32
       },
-      "nature": "Jolly",
-      "item": "Focus Sash",
+      "nature": "Adamant",
+      "ability": "Guard Dog",
+      "item": "Choice Scarf",
       "moves": [
-        "Double Shock",
-        "Close Combat",
-        "Revival Blessing",
-        "Fake Out"
+        "Jaw Lock",
+        "Psychic Fangs",
+        "Ice Fang",
+        "Crunch"
       ]
     },
     {
@@ -12580,11 +17233,11 @@
     }
   ],
   "counts": {
-    "pokemon": 346,
-    "moves": 511,
-    "items": 166,
-    "abilities": 216,
-    "sets": 151,
-    "setPokemon": 90
+    "pokemon": 379,
+    "moves": 520,
+    "items": 178,
+    "abilities": 229,
+    "sets": 352,
+    "setPokemon": 265
   }
 }

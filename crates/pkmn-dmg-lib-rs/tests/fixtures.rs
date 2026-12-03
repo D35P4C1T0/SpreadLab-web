@@ -2548,6 +2548,18 @@ fn champions_item_json_names_align_with_typed_item_variants() {
         Item::LucarioniteZ,
         Item::Golisopite,
         Item::Baxcalibrite,
+        Item::ChoiceBand,
+        Item::ToxicOrb,
+        Item::FlameOrb,
+        Item::ChoiceSpecs,
+        Item::WeaknessPolicy,
+        Item::AssaultVest,
+        Item::Latiasite,
+        Item::Latiosite,
+        Item::AdrenalineOrb,
+        Item::MirrorHerb,
+        Item::Heatranite,
+        Item::Tatsugirinite,
     ];
     let variant_names = variants
         .into_iter()
@@ -2601,13 +2613,17 @@ fn normalized_champions_data_is_generated_from_champout() {
         serde_json::from_str(damage_calc::data::CHAMPIONS_DATA_JSON).expect("generated data JSON");
 
     assert_eq!(data["schemaVersion"], 1);
-    assert_eq!(data["counts"]["species"], 396);
+    assert_eq!(data["counts"]["species"], 428);
     assert_eq!(data["counts"]["regulationMAForms"], 321);
     assert_eq!(data["counts"]["regulationMARosterNames"], 209);
     assert_eq!(data["counts"]["regulationMBForms"], 359);
     assert_eq!(data["counts"]["regulationMBRosterNames"], 247);
+    assert_eq!(data["counts"]["regulationMCForms"], 394);
+    assert_eq!(data["counts"]["regulationMCRosterNames"], 279);
+    assert_eq!(data["counts"]["regulationMDForms"], 426);
+    assert_eq!(data["counts"]["regulationMDRosterNames"], 309);
     assert_eq!(data["counts"]["moves"], 920);
-    assert_eq!(data["counts"]["abilities"], 217);
+    assert_eq!(data["counts"]["abilities"], 230);
 
     let species = data["species"].as_array().expect("species array");
     let venusaur = species
@@ -2751,14 +2767,14 @@ fn pinned_reference_inventory_is_complete_and_battle_ready() {
         CHAMPIONS_REFERENCE_SPECIES,
     };
 
-    assert_eq!(CHAMPIONS_REFERENCE_SPECIES.len(), 346);
-    assert_eq!(CHAMPIONS_REFERENCE_MOVES.len(), 511);
+    assert_eq!(CHAMPIONS_REFERENCE_SPECIES.len(), 379);
+    assert_eq!(CHAMPIONS_REFERENCE_MOVES.len(), 520);
     assert_eq!(
         damage_calc::data::champions::CHAMPIONS_REFERENCE_ITEM_VALUES.len(),
-        166
+        178
     );
-    assert_eq!(CHAMPIONS_REFERENCE_ABILITIES.len(), 216);
-    assert_eq!(CHAMPIONS_REFERENCE_SETS.len(), 151);
+    assert_eq!(CHAMPIONS_REFERENCE_ABILITIES.len(), 229);
+    assert_eq!(CHAMPIONS_REFERENCE_SETS.len(), 352);
 
     for set in CHAMPIONS_REFERENCE_SETS {
         let pokemon = set
@@ -3210,6 +3226,179 @@ fn regulation_m_c_items_and_mega_stones_are_typed() {
 }
 
 #[test]
+fn regulation_m_d_additions_have_complete_current_data() {
+    use damage_calc::data::champions::*;
+    let additions: serde_json::Value = serde_json::from_str(REGULATION_M_D_ADDITIONS_JSON).unwrap();
+    let data: serde_json::Value =
+        serde_json::from_str(damage_calc::data::CHAMPIONS_DATA_JSON).unwrap();
+    assert_eq!(additions["regular"].as_array().unwrap().len(), 26);
+    assert_eq!(additions["mega"].as_array().unwrap().len(), 4);
+    assert_eq!(REGULATION_M_D_POKEMON.len(), 309);
+    assert_eq!(
+        REGULATION_M_D_POKEMON.iter().collect::<HashSet<_>>().len(),
+        309
+    );
+    assert!(REGULATION_M_C_POKEMON
+        .iter()
+        .all(|name| regulation_m_d_pokemon(name).is_some()));
+    for name in additions["regular"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .chain(additions["mega"].as_array().unwrap())
+    {
+        let name = name.as_str().unwrap();
+        assert_eq!(regulation_m_d_pokemon(name), Some(name));
+        assert!(regulation_m_c_pokemon(name).is_none());
+        let forms: Vec<_> = data["species"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|s| s["displayName"] == name)
+            .collect();
+        assert!(!forms.is_empty(), "missing {name}");
+        for form in forms {
+            assert_eq!(form["isRegulationMA"], false, "{name}");
+            assert_eq!(form["isRegulationMB"], false, "{name}");
+            assert_eq!(form["isRegulationMC"], false, "{name}");
+            assert_eq!(form["isRegulationMD"], true, "{name}");
+            assert!(!form["legalMoves"].as_array().unwrap().is_empty());
+            let metadata =
+                champions_current_species(form["displayName"].as_str().unwrap()).unwrap();
+            assert!(metadata.weight_kg > 0.0);
+            assert_ne!(metadata.default_ability, Ability::None);
+        }
+    }
+    let mega_heatran = champions_current_species("Mega Heatran").unwrap();
+    assert_eq!(
+        mega_heatran.base_stats,
+        StatTable::new(91, 120, 106, 175, 141, 67)
+    );
+    assert_eq!(mega_heatran.default_ability, Ability::WaterCompaction);
+    let mega_tatsugiri = champions_current_species("Mega Tatsugiri").unwrap();
+    assert_eq!(
+        mega_tatsugiri.base_stats,
+        StatTable::new(68, 65, 90, 135, 125, 92)
+    );
+    assert_eq!(mega_tatsugiri.default_ability, Ability::SpecialOrder);
+    let greninja_bb = champions_current_species("Greninja (Battle Bond)").unwrap();
+    assert_eq!(greninja_bb.default_ability, Ability::BattleBond);
+    let regidrago = champions_current_species("Regidrago").unwrap();
+    assert_eq!(regidrago.default_ability, Ability::DragonMaw);
+}
+
+#[test]
+fn regulation_m_d_items_and_mega_stones_are_typed() {
+    use damage_calc::data::{champions::*, items::*};
+    for name in [
+        "Choice Band",
+        "Toxic Orb",
+        "Flame Orb",
+        "Choice Specs",
+        "Weakness Policy",
+        "Assault Vest",
+        "Adrenaline Orb",
+        "Mirror Herb",
+        "Latiasite",
+        "Latiosite",
+        "Heatranite",
+        "Tatsugirinite",
+    ] {
+        assert_eq!(champions_item(name), Some(name));
+        assert!(CHAMPIONS_ITEM_VALUES.iter().any(|(n, _)| *n == name));
+    }
+    for (mega, base, stone) in [
+        ("Mega Latias", "Latias", Item::Latiasite),
+        ("Mega Latios", "Latios", Item::Latiosite),
+        ("Mega Heatran", "Heatran", Item::Heatranite),
+        ("Mega Tatsugiri", "Tatsugiri-Curly", Item::Tatsugirinite),
+        ("Mega Tatsugiri", "Tatsugiri-Droopy", Item::Tatsugirinite),
+        ("Mega Tatsugiri", "Tatsugiri-Stretchy", Item::Tatsugirinite),
+        (
+            "Mega Tatsugiri",
+            "Tatsugiri (Curly Form)",
+            Item::Tatsugirinite,
+        ),
+    ] {
+        assert_eq!(locked_item_for_species(mega), Some(stone));
+        assert!(can_mega(stone, base));
+        assert!(!can_mega(stone, "Pikachu"));
+        assert!(!can_fling(stone, base, Ability::None));
+    }
+    assert_eq!(fling_power(Item::WeaknessPolicy), Some(80));
+    assert_eq!(fling_power(Item::AssaultVest), Some(80));
+    assert_eq!(fling_power(Item::FlameOrb), Some(30));
+    assert_eq!(fling_power(Item::ToxicOrb), Some(30));
+    assert_eq!(fling_power(Item::AdrenalineOrb), Some(30));
+}
+
+#[test]
+fn regulation_m_d_mechanics_toxic_boost_special_order_slow_start_and_knock_off() {
+    let mut zangoose = stat_100_mon("Zangoose", PokemonType::Normal);
+    let target = stat_100_mon("Target", PokemonType::Normal);
+    let facade = Move::new("Body Slam", 85, PokemonType::Normal, Category::Physical);
+    let baseline = calc(
+        zangoose.clone(),
+        target.clone(),
+        facade.clone(),
+        Field::default(),
+    );
+    zangoose.ability = Ability::ToxicBoost;
+    zangoose.status = StatusCondition::Poisoned;
+    let boosted = calc(zangoose, target.clone(), facade, Field::default());
+    assert!(boosted
+        .applied_modifiers
+        .iter()
+        .any(|m| m.label == "Toxic Boost" && m.modifier == 0x2000));
+    assert!(boosted.max_damage > baseline.max_damage * 18 / 10);
+
+    let mut tatsu = stat_100_mon("Mega Tatsugiri", PokemonType::Dragon);
+    let pulse = Move::new("Dragon Pulse", 85, PokemonType::Dragon, Category::Special);
+    let base_tatsu = calc(
+        tatsu.clone(),
+        target.clone(),
+        pulse.clone(),
+        Field::default(),
+    );
+    tatsu.ability = Ability::SpecialOrder;
+    let order = calc(tatsu, target.clone(), pulse, Field::default());
+    assert!(order
+        .applied_modifiers
+        .iter()
+        .any(|m| m.label == "Special Order"));
+    assert!(order.max_damage > base_tatsu.max_damage);
+
+    let mut heatran = stat_100_mon("Mega Heatran", PokemonType::Fire);
+    heatran.ability = Ability::WaterCompaction;
+    let flame = Move::new("Flamethrower", 90, PokemonType::Fire, Category::Special);
+    let no_ff = calc(
+        heatran.clone(),
+        target.clone(),
+        flame.clone(),
+        Field::default(),
+    );
+    let with_ff = calc(
+        heatran,
+        target.clone(),
+        flame,
+        Field {
+            flash_fire_boost: true,
+            ..Field::default()
+        },
+    );
+    assert!(with_ff.max_damage > no_ff.max_damage);
+
+    let mut base_heatran = stat_100_mon("Heatran", PokemonType::Fire);
+    base_heatran.item = Item::Heatranite;
+    let knock = Move::new("Knock Off", 65, PokemonType::Dark, Category::Physical);
+    let knock_mega = calc(target, base_heatran, knock, Field::default());
+    assert!(!knock_mega
+        .applied_modifiers
+        .iter()
+        .any(|m| m.label == "Knock Off"));
+}
+
+#[test]
 fn aura_guard_halves_contact_damage_and_can_be_bypassed() {
     let attacker = stat_100_mon("Attacker", PokemonType::Normal);
     let mut defender = stat_100_mon("Defender", PokemonType::Normal);
@@ -3358,4 +3547,49 @@ fn mega_sol_is_personal_sun_in_single_and_two_direction_calculations() {
     .unwrap();
     assert_eq!(batch.left[0].damage_rolls, expected_outgoing.damage_rolls);
     assert_eq!(batch.right[0].damage_rolls, expected_incoming.damage_rolls);
+}
+
+#[test]
+fn pinch_abilities_and_defeatist_use_computed_max_hp_without_override() {
+    let defender = stat_100_mon("Defender", PokemonType::Normal);
+    let flamethrower = Move::new("Flamethrower", 90, PokemonType::Fire, Category::Special);
+
+    let mut blaze = stat_100_mon("Blaze Attacker", PokemonType::Fire);
+    blaze.ability = Ability::Blaze;
+    let full_hp = calc(
+        blaze.clone(),
+        defender.clone(),
+        flamethrower.clone(),
+        Field::default(),
+    );
+    blaze.current_hp = Some(1);
+    assert_eq!(blaze.max_hp_override, None);
+    let low_hp = calc(
+        blaze,
+        defender.clone(),
+        flamethrower.clone(),
+        Field::default(),
+    );
+    assert!(low_hp.min_damage > full_hp.max_damage);
+    assert!(low_hp
+        .applied_modifiers
+        .iter()
+        .any(|modifier| modifier.label == "attack ability 1.5"));
+
+    let mut defeatist = stat_100_mon("Defeatist Attacker", PokemonType::Normal);
+    defeatist.ability = Ability::Defeatist;
+    let healthy = calc(
+        defeatist.clone(),
+        defender.clone(),
+        flamethrower.clone(),
+        Field::default(),
+    );
+    defeatist.current_hp = Some(1);
+    assert_eq!(defeatist.max_hp_override, None);
+    let halved = calc(defeatist, defender, flamethrower, Field::default());
+    assert!(halved.max_damage < healthy.min_damage);
+    assert!(halved
+        .applied_modifiers
+        .iter()
+        .any(|modifier| modifier.label == "attack ability 0.5"));
 }

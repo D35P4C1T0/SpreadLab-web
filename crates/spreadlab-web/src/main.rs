@@ -44,17 +44,25 @@ enum Command {
     },
 }
 
+const UPSTREAM_SPRITE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
+
 #[derive(Clone)]
 struct AppState {
     data: Arc<ChampionsData>,
     admission: Arc<Admission>,
+    http: reqwest::Client,
 }
 
 impl AppState {
     fn new(data: Arc<ChampionsData>) -> Self {
+        let http = reqwest::Client::builder()
+            .timeout(UPSTREAM_SPRITE_TIMEOUT)
+            .build()
+            .expect("build HTTP client");
         Self {
             data,
             admission: Arc::new(Admission::new()),
+            http,
         }
     }
 }
@@ -128,6 +136,10 @@ enum WebError {
     Json(#[from] serde_json::Error),
     #[error("task failed: {0}")]
     Join(#[from] tokio::task::JoinError),
+    #[error("invalid sprite name: {0}")]
+    InvalidSprite(String),
+    #[error("sprite not found: {0}")]
+    NotFound(String),
     #[error("asset error: {0}")]
     Asset(String),
     #[error("Server is busy; another {0} calculation is already running. Retry in a moment.")]
@@ -140,6 +152,8 @@ impl IntoResponse for WebError {
             WebError::Api(api::ApiError::Showdown(_)) => StatusCode::BAD_REQUEST,
             WebError::Api(api::ApiError::Optimize(_)) => StatusCode::BAD_REQUEST,
             WebError::Json(_) => StatusCode::BAD_REQUEST,
+            WebError::InvalidSprite(_) => StatusCode::BAD_REQUEST,
+            WebError::NotFound(_) => StatusCode::NOT_FOUND,
             WebError::Busy(_) => StatusCode::SERVICE_UNAVAILABLE,
             _ => StatusCode::INTERNAL_SERVER_ERROR,
         };
@@ -314,57 +328,144 @@ async fn dev_asset_versions(paths: &[&str]) -> Vec<Option<(std::time::SystemTime
     versions
 }
 
-async fn api_sprite(Path(name): Path<String>) -> Result<impl IntoResponse, WebError> {
-    let slug = showdown_sprite_slug(&name);
+fn has_unsafe_path_chars(name: &str) -> bool {
+    name.contains('/') || name.contains('\\') || name.contains('\0') || name.contains("..")
+}
+
+fn is_valid_sprite_slug(slug: &str) -> bool {
+    !slug.is_empty()
+        && !slug.starts_with('-')
+        && slug
+            .bytes()
+            .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-')
+}
+
+fn resolve_pokemon_sprite_target(
+    data: &ChampionsData,
+    name: &str,
+) -> Result<Option<(String, String)>, WebError> {
+    if name == "__missingno" {
+        return Ok(None);
+    }
+    if has_unsafe_path_chars(name) {
+        return Err(WebError::InvalidSprite(name.to_owned()));
+    }
+    let species = data
+        .species(name)
+        .map_err(|_| WebError::NotFound(name.to_owned()))?;
+    let slug = showdown_sprite_slug(&species.display_name);
+    if !is_valid_sprite_slug(&slug) {
+        return Err(WebError::InvalidSprite(name.to_owned()));
+    }
+    let fallback_slug = pokeapi_slug(&sprite_slug(&species.display_name));
+    Ok(Some((slug, fallback_slug)))
+}
+
+fn resolve_item_sprite_slug(name: &str) -> Result<Option<String>, WebError> {
+    if has_unsafe_path_chars(name) {
+        return Err(WebError::InvalidSprite(name.to_owned()));
+    }
+    let trimmed = name.trim();
+    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("none") {
+        return Ok(None);
+    }
+    let allowed = trimmed.eq_ignore_ascii_case("Energy Root")
+        || spreadlab_rs::data::parse_item(trimmed).is_ok();
+    if !allowed {
+        return Err(WebError::NotFound(name.to_owned()));
+    }
+    let slug = item_slug(trimmed);
+    if !is_valid_sprite_slug(&slug) {
+        return Err(WebError::InvalidSprite(name.to_owned()));
+    }
+    Ok(Some(slug))
+}
+
+async fn write_cache_file_atomic(path: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+
+    let parent = path
+        .parent()
+        .ok_or_else(|| std::io::Error::other("cache path has no parent directory"))?;
+    tokio::fs::create_dir_all(parent).await?;
+    let file_name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .ok_or_else(|| std::io::Error::other("invalid cache file name"))?;
+    let seq = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let tmp_path = parent.join(format!(".{file_name}.{}.{seq}.tmp", std::process::id()));
+    if let Err(error) = tokio::fs::write(&tmp_path, bytes).await {
+        let _ = tokio::fs::remove_file(&tmp_path).await;
+        return Err(error);
+    }
+    if let Err(error) = tokio::fs::rename(&tmp_path, path).await {
+        let _ = tokio::fs::remove_file(&tmp_path).await;
+        return Err(error);
+    }
+    Ok(())
+}
+
+fn sprite_response(bytes: Vec<u8>, content_type: HeaderValue) -> (HeaderMap, Vec<u8>) {
+    let mut headers = HeaderMap::new();
+    headers.insert(header::CONTENT_TYPE, content_type);
+    headers.insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("public, max-age=604800"),
+    );
+    (headers, bytes)
+}
+
+async fn api_sprite(
+    State(state): State<AppState>,
+    Path(name): Path<String>,
+) -> Result<impl IntoResponse, WebError> {
+    let Some((slug, fallback_slug)) = resolve_pokemon_sprite_target(&state.data, &name)? else {
+        return Ok(sprite_response(
+            MISSINGNO_GEN3.to_vec(),
+            HeaderValue::from_static("image/png"),
+        ));
+    };
     let path = PathBuf::from("crates/spreadlab-web/assets/sprites-static/showdown-gen5")
         .join(format!("{slug}.img"));
-    if let Some(parent) = path.parent() {
-        tokio::fs::create_dir_all(parent)
-            .await
-            .map_err(|error| WebError::Asset(error.to_string()))?;
-    }
     if tokio::fs::metadata(&path).await.is_err() {
-        let bytes = match fetch_showdown_sprite(&slug).await {
+        let bytes = match fetch_showdown_sprite(&state.http, &slug).await {
             Some(bytes) => bytes,
-            None => {
-                let fallback_slug = pokeapi_slug(&sprite_slug(&name));
-                fetch_pokeapi_sprite(&fallback_slug)
-                    .await
-                    .unwrap_or_else(|| MISSINGNO_GEN3.to_vec())
-            }
+            None => fetch_pokeapi_sprite(&state.http, &fallback_slug)
+                .await
+                .unwrap_or_else(|| MISSINGNO_GEN3.to_vec()),
         };
-        tokio::fs::write(&path, bytes)
+        write_cache_file_atomic(&path, &bytes)
             .await
             .map_err(|error| WebError::Asset(error.to_string()))?;
     }
     let bytes = tokio::fs::read(path)
         .await
         .map_err(|error| WebError::Asset(error.to_string()))?;
-    let mut headers = HeaderMap::new();
-    headers.insert(header::CONTENT_TYPE, pokemon_sprite_content_type(&bytes));
-    headers.insert(
-        header::CACHE_CONTROL,
-        HeaderValue::from_static("public, max-age=604800"),
-    );
-    Ok((headers, bytes))
+    let content_type = pokemon_sprite_content_type(&bytes);
+    Ok(sprite_response(bytes, content_type))
 }
 
 const MISSINGNO_GEN3: &[u8] = include_bytes!("../assets/fallbacks/missingno-gen3.png");
 
-async fn fetch_showdown_sprite(slug: &str) -> Option<Vec<u8>> {
-    let response = reqwest::get(format!(
-        "https://play.pokemonshowdown.com/sprites/gen5/{slug}.png"
-    ))
-    .await
-    .ok()?;
+async fn fetch_showdown_sprite(client: &reqwest::Client, slug: &str) -> Option<Vec<u8>> {
+    let response = client
+        .get(format!(
+            "https://play.pokemonshowdown.com/sprites/gen5/{slug}.png"
+        ))
+        .send()
+        .await
+        .ok()?;
     if !response.status().is_success() {
         return None;
     }
     response.bytes().await.ok().map(|bytes| bytes.to_vec())
 }
 
-async fn fetch_pokeapi_sprite(slug: &str) -> Option<Vec<u8>> {
-    let response = reqwest::get(format!("https://pokeapi.co/api/v2/pokemon/{slug}"))
+async fn fetch_pokeapi_sprite(client: &reqwest::Client, slug: &str) -> Option<Vec<u8>> {
+    let response = client
+        .get(format!("https://pokeapi.co/api/v2/pokemon/{slug}"))
+        .send()
         .await
         .ok()?;
     if !response.status().is_success() {
@@ -384,9 +485,11 @@ async fn fetch_pokeapi_sprite(slug: &str) -> Option<Vec<u8>> {
                 .pointer("/sprites/other/official-artwork/front_default")
                 .and_then(Value::as_str)
         })?;
-    reqwest::get(sprite_url)
-        .await
-        .ok()?
+    let sprite_response = client.get(sprite_url).send().await.ok()?;
+    if !sprite_response.status().is_success() {
+        return None;
+    }
+    sprite_response
         .bytes()
         .await
         .ok()
@@ -401,43 +504,43 @@ fn pokemon_sprite_content_type(bytes: &[u8]) -> HeaderValue {
     }
 }
 
-async fn api_item_sprite(Path(name): Path<String>) -> Result<impl IntoResponse, WebError> {
-    let slug = item_slug(&name);
+async fn api_item_sprite(
+    State(state): State<AppState>,
+    Path(name): Path<String>,
+) -> Result<impl IntoResponse, WebError> {
+    let Some(slug) = resolve_item_sprite_slug(&name)? else {
+        return Ok(sprite_response(
+            TRANSPARENT_PNG.to_vec(),
+            HeaderValue::from_static("image/png"),
+        ));
+    };
     let path =
         PathBuf::from("crates/spreadlab-web/assets/item-sprites").join(format!("{slug}.png"));
-    if let Some(parent) = path.parent() {
-        tokio::fs::create_dir_all(parent)
-            .await
-            .map_err(|error| WebError::Asset(error.to_string()))?;
-    }
     let stale_empty_fallback = tokio::fs::metadata(&path)
         .await
-        .map(|metadata| slug != "none" && metadata.len() <= TRANSPARENT_PNG.len() as u64)
+        .map(|metadata| metadata.len() <= TRANSPARENT_PNG.len() as u64)
         .unwrap_or(true);
     if stale_empty_fallback {
-        let bytes = if slug == "none" {
-            TRANSPARENT_PNG.to_vec()
-        } else {
-            fetch_item_sprite(&slug).await
-        };
-        tokio::fs::write(&path, bytes)
+        let bytes = fetch_item_sprite(&state.http, &slug).await;
+        write_cache_file_atomic(&path, &bytes)
             .await
             .map_err(|error| WebError::Asset(error.to_string()))?;
     }
     let bytes = tokio::fs::read(path)
         .await
         .map_err(|error| WebError::Asset(error.to_string()))?;
-    let mut headers = HeaderMap::new();
-    headers.insert(header::CONTENT_TYPE, HeaderValue::from_static("image/png"));
-    headers.insert(
-        header::CACHE_CONTROL,
-        HeaderValue::from_static("public, max-age=604800"),
-    );
-    Ok((headers, bytes))
+    Ok(sprite_response(
+        bytes,
+        HeaderValue::from_static("image/png"),
+    ))
 }
 
-async fn fetch_item_sprite(slug: &str) -> Vec<u8> {
-    let Ok(response) = reqwest::get(format!("https://pokeapi.co/api/v2/item/{slug}")).await else {
+async fn fetch_item_sprite(client: &reqwest::Client, slug: &str) -> Vec<u8> {
+    let Ok(response) = client
+        .get(format!("https://pokeapi.co/api/v2/item/{slug}"))
+        .send()
+        .await
+    else {
         return TRANSPARENT_PNG.to_vec();
     };
     if !response.status().is_success() {
@@ -449,9 +552,12 @@ async fn fetch_item_sprite(slug: &str) -> Vec<u8> {
     let Some(sprite_url) = details.pointer("/sprites/default").and_then(Value::as_str) else {
         return MISSINGNO_GEN3.to_vec();
     };
-    let Ok(response) = reqwest::get(sprite_url).await else {
+    let Ok(response) = client.get(sprite_url).send().await else {
         return MISSINGNO_GEN3.to_vec();
     };
+    if !response.status().is_success() {
+        return MISSINGNO_GEN3.to_vec();
+    }
     match response.bytes().await {
         Ok(bytes) => bytes.to_vec(),
         Err(_) => MISSINGNO_GEN3.to_vec(),
@@ -483,7 +589,7 @@ async fn api_meta(State(state): State<AppState>) -> Result<Json<api::MetadataRes
     let response = tokio::task::spawn_blocking(move || {
         let mut response = api::MetadataResponse {
             species: data.species_names().map(str::to_owned).collect(),
-            regulation: data.regulation_m_c_names().map(str::to_owned).collect(),
+            regulation: data.regulation_m_d_names().map(str::to_owned).collect(),
             items: pokemon_champions_item_names().map(str::to_owned).collect(),
             abilities: data.ability_names().map(str::to_owned).collect(),
             moves: data.move_names().map(str::to_owned).collect(),
@@ -599,8 +705,14 @@ async fn api_species_abilities() -> Json<HashMap<String, Vec<String>>> {
             .find(|(_, ability)| *ability == species.default_ability)
         {
             let abilities = map.entry(species.name.to_owned()).or_default();
-            abilities.retain(|ability| ability != name);
-            abilities.insert(0, (*name).to_owned());
+            if let Some(pos) = abilities.iter().position(|ability| {
+                spreadlab_rs::data::parse_ability(ability).ok() == Some(species.default_ability)
+            }) {
+                let canonical = abilities.remove(pos);
+                abilities.insert(0, canonical);
+            } else {
+                abilities.insert(0, (*name).to_owned());
+            }
         }
     }
     Json(map)
@@ -1374,8 +1486,10 @@ fn ko_rolls_to_chance(value: f32) -> f32 {
 }
 
 fn normalize_showdown_set(text: &str) -> String {
-    let mut training_parts = Vec::new();
-    let mut insert_at = None;
+    let mut ev_parts = Vec::new();
+    let mut ev_insert_at = None;
+    let mut sp_parts = Vec::new();
+    let mut sp_insert_at = None;
     let mut is_mega_floette = false;
     let mut out = Vec::new();
     for line in text.lines() {
@@ -1390,13 +1504,27 @@ fn normalize_showdown_set(text: &str) -> String {
         if let Some(payload) = trimmed
             .strip_prefix("EVs:")
             .or_else(|| trimmed.strip_prefix("evs:"))
-            .or_else(|| trimmed.strip_prefix("SPs:"))
+        {
+            if ev_insert_at.is_none() {
+                ev_insert_at = Some(out.len());
+            }
+            ev_parts.extend(
+                payload
+                    .split('/')
+                    .map(str::trim)
+                    .filter(|part| !part.is_empty())
+                    .map(str::to_owned),
+            );
+            continue;
+        }
+        if let Some(payload) = trimmed
+            .strip_prefix("SPs:")
             .or_else(|| trimmed.strip_prefix("sps:"))
         {
-            if insert_at.is_none() {
-                insert_at = Some(out.len());
+            if sp_insert_at.is_none() {
+                sp_insert_at = Some(out.len());
             }
-            training_parts.extend(
+            sp_parts.extend(
                 payload
                     .split('/')
                     .map(str::trim)
@@ -1419,9 +1547,7 @@ fn normalize_showdown_set(text: &str) -> String {
         if is_mega_floette && trimmed.eq_ignore_ascii_case("Ability: Flower Veil") {
             line = "Ability: Fairy Aura".to_owned();
         }
-        if trimmed.to_ascii_lowercase().contains("@ floettite") {
-            out.push(line.replace("@ Floettite", "").replace("@ floettite", ""));
-        } else if let Some((name, item)) = line.split_once('@') {
+        if let Some((name, item)) = line.split_once('@') {
             if spreadlab_rs::data::parse_item(item.trim()).is_err()
                 && is_damage_neutral_unsupported_item(item.trim())
             {
@@ -1433,25 +1559,28 @@ fn normalize_showdown_set(text: &str) -> String {
             out.push(line);
         }
     }
-    if !training_parts.is_empty() {
-        let line = format!("SPs: {}", training_parts.join(" / "));
-        out.insert(insert_at.unwrap_or(1).min(out.len()), line);
+    let mut insertions = Vec::new();
+    if !ev_parts.is_empty() {
+        insertions.push((
+            ev_insert_at.unwrap_or(1),
+            format!("EVs: {}", ev_parts.join(" / ")),
+        ));
+    }
+    if !sp_parts.is_empty() {
+        insertions.push((
+            sp_insert_at.unwrap_or(1),
+            format!("SPs: {}", sp_parts.join(" / ")),
+        ));
+    }
+    insertions.sort_by_key(|(index, _)| *index);
+    for (offset, (index, line)) in insertions.into_iter().enumerate() {
+        out.insert((index + offset).min(out.len()), line);
     }
     out.join("\n")
 }
 
 fn is_damage_neutral_unsupported_item(item: &str) -> bool {
-    matches!(
-        normalize_item_key(item).as_str(),
-        "heavydutyboots"
-            | "shedshell"
-            | "terrainextender"
-            | "damprock"
-            | "heatrock"
-            | "icyrock"
-            | "smoothrock"
-            | "lightclay"
-    )
+    normalize_item_key(item) == "heavydutyboots"
 }
 
 fn normalize_item_key(item: &str) -> String {
@@ -1538,13 +1667,14 @@ fn showdown_sprite_slug(name: &str) -> String {
     let slug = name
         .trim()
         .to_ascii_lowercase()
+        .replace('é', "e")
         .replace(" (hisuian)", "-hisui")
         .replace(" (alolan)", "-alola")
         .replace(" (galarian)", "-galar")
         .replace(" (paldean combat breed)", "-paldea-combat-breed")
         .replace(" (paldean blaze breed)", "-paldea-blaze-breed")
         .replace(" (paldean aqua breed)", "-paldea-aqua-breed")
-        .replace(['(', ')', '.', '\'', '♀', '♂'], "")
+        .replace(['(', ')', '.', '\'', '’', '♀', '♂', ':'], "")
         .replace(" forme", "")
         .replace(" form", "")
         .replace(' ', "-");
@@ -1584,6 +1714,7 @@ fn showdown_formed_mega_slug(species: &str, form: &str) -> String {
 
 fn sprite_slug(name: &str) -> String {
     name.to_ascii_lowercase()
+        .replace('é', "e")
         .replace("mega ", "")
         .replace(" (hisuian)", "-hisui")
         .replace(" (alolan)", "-alola")
@@ -1591,7 +1722,7 @@ fn sprite_slug(name: &str) -> String {
         .replace(" (paldean combat breed)", "-paldea-combat-breed")
         .replace(" (paldean blaze breed)", "-paldea-blaze-breed")
         .replace(" (paldean aqua breed)", "-paldea-aqua-breed")
-        .replace(['(', ')', '.', '\'', '♀', '♂'], "")
+        .replace(['(', ')', '.', '\'', '’', '♀', '♂', ':'], "")
         .replace(" forme", "")
         .replace(" form", "")
         .replace(' ', "-")
@@ -1611,7 +1742,8 @@ fn item_slug(name: &str) -> String {
     }
     trimmed
         .to_ascii_lowercase()
-        .replace(['\'', '.'], "")
+        .replace('é', "e")
+        .replace(['\'', '’', '.'], "")
         .replace(' ', "-")
 }
 
@@ -1812,6 +1944,115 @@ mod tests {
             "Pyro Ball",
             "Snipe Shot",
             "Glaive Rush",
+        ] {
+            assert!(
+                meta.moves.iter().any(|entry| entry == name),
+                "missing {name}"
+            );
+            assert!(data.move_data(name).unwrap().to_damage_move().is_ok());
+        }
+    }
+
+    #[tokio::test]
+    async fn regulation_m_d_catalog_reaches_web_endpoints() {
+        let data = Arc::new(ChampionsData::load().unwrap());
+        let state = AppState::new(data.clone());
+        let meta = api_meta(State(state.clone())).await.unwrap().0;
+        let types = api_species_types(State(state)).await.0;
+        let abilities = api_species_abilities().await.0;
+        assert_eq!(
+            abilities["Mega Heatran"].first().map(String::as_str),
+            Some("Water Compaction")
+        );
+        assert_eq!(
+            abilities["Mega Tatsugiri"].first().map(String::as_str),
+            Some("Special Order")
+        );
+        assert_eq!(abilities["Regidrago"], vec!["Dragon’s Maw".to_owned()]);
+        let additions = [
+            "Grumpig",
+            "Flygon",
+            "Zangoose",
+            "Seviper",
+            "Kecleon",
+            "Regirock",
+            "Regice",
+            "Registeel",
+            "Latias",
+            "Latios",
+            "Porygon-Z",
+            "Heatran",
+            "Regigigas",
+            "Cryogonal",
+            "Cobalion",
+            "Terrakion",
+            "Virizion",
+            "Greninja (Battle Bond)",
+            "Regieleki",
+            "Regidrago",
+            "Grafaiai",
+            "Flamigo",
+            "Dondozo",
+            "Tatsugiri (Curly Form)",
+            "Tatsugiri (Droopy Form)",
+            "Tatsugiri (Stretchy Form)",
+            "Mega Latias",
+            "Mega Latios",
+            "Mega Heatran",
+            "Mega Tatsugiri",
+        ];
+        for name in additions {
+            assert!(
+                meta.species.iter().any(|entry| entry == name),
+                "missing {name}"
+            );
+            assert!(
+                meta.regulation.iter().any(|entry| entry == name),
+                "missing regulation entry {name}"
+            );
+            assert!(types.contains_key(name), "missing types for {name}");
+            assert!(data.species(name).is_ok(), "cannot parse {name}");
+            for ability in &abilities[name] {
+                assert!(meta.abilities.contains(ability), "missing {ability}");
+                assert!(
+                    spreadlab_rs::data::parse_ability(ability).is_ok(),
+                    "cannot parse {ability}"
+                );
+            }
+        }
+        for item in [
+            "Choice Band",
+            "Toxic Orb",
+            "Flame Orb",
+            "Choice Specs",
+            "Weakness Policy",
+            "Assault Vest",
+            "Adrenaline Orb",
+            "Mirror Herb",
+            "Latiasite",
+            "Latiosite",
+            "Heatranite",
+            "Tatsugirinite",
+        ] {
+            assert!(
+                meta.items.iter().any(|entry| entry == item),
+                "missing {item}"
+            );
+            assert!(
+                spreadlab_rs::data::parse_item(item).is_ok(),
+                "cannot parse {item}"
+            );
+        }
+        for name in [
+            "Conversion",
+            "Conversion 2",
+            "Luster Purge",
+            "Mist Ball",
+            "Crush Grip",
+            "Magma Storm",
+            "Thunder Cage",
+            "Dragon Energy",
+            "Doodle",
         ] {
             assert!(
                 meta.moves.iter().any(|entry| entry == name),
@@ -2279,5 +2520,130 @@ mod tests {
 
         drop(damage);
         drop(optimizer);
+    }
+
+    #[test]
+    fn sprite_endpoints_reject_traversal_and_unknown_names_while_allowing_catalog() {
+        let data = ChampionsData::load().unwrap();
+
+        for bad in ["/tmp/evil", "../etc/passwd", "a/b", "a\\b", ".."] {
+            assert!(
+                matches!(
+                    resolve_pokemon_sprite_target(&data, bad),
+                    Err(WebError::InvalidSprite(_))
+                ),
+                "pokemon sprite must reject path traversal: {bad}"
+            );
+            assert!(
+                matches!(
+                    resolve_item_sprite_slug(bad),
+                    Err(WebError::InvalidSprite(_))
+                ),
+                "item sprite must reject path traversal: {bad}"
+            );
+        }
+        assert!(matches!(
+            resolve_pokemon_sprite_target(&data, "NotARealPokemon"),
+            Err(WebError::NotFound(_))
+        ));
+        assert!(matches!(
+            resolve_item_sprite_slug("NotARealItem"),
+            Err(WebError::NotFound(_))
+        ));
+
+        assert_eq!(
+            resolve_pokemon_sprite_target(&data, "__missingno").unwrap(),
+            None
+        );
+        assert_eq!(resolve_item_sprite_slug("None").unwrap(), None);
+        assert_eq!(
+            resolve_item_sprite_slug("Energy Root").unwrap().as_deref(),
+            Some("energy-root")
+        );
+        assert_eq!(
+            resolve_pokemon_sprite_target(&data, "Floette-Mega")
+                .unwrap()
+                .map(|(slug, _)| slug)
+                .as_deref(),
+            Some("floette-mega")
+        );
+
+        for species in data.species_names() {
+            let (slug, _) = resolve_pokemon_sprite_target(&data, species)
+                .unwrap_or_else(|error| panic!("species {species} failed validation: {error}"))
+                .unwrap();
+            assert!(
+                is_valid_sprite_slug(&slug),
+                "invalid slug {slug} for {species}"
+            );
+        }
+        for item in pokemon_champions_item_names() {
+            let slug = resolve_item_sprite_slug(item)
+                .unwrap_or_else(|error| panic!("item {item} failed validation: {error}"))
+                .unwrap();
+            assert!(
+                is_valid_sprite_slug(&slug),
+                "invalid slug {slug} for {item}"
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn normalize_preserves_standard_evs_and_floettite_for_acrobatics() {
+        let classic = normalize_showdown_set(
+            "Kingambit @ Black Glasses\nAbility: Defiant\nEVs: 252 HP / 252 Atk / 4 SpD\nAdamant Nature\n- Iron Head",
+        );
+        let parsed = spreadlab_rs::showdown::parse_set(&classic).unwrap();
+        assert_eq!(parsed.stat_points.hp, 32);
+        assert_eq!(parsed.stat_points.attack, 32);
+        assert_eq!(parsed.stat_points.special_defense, 1);
+
+        let split = normalize_showdown_set(
+            "Kingambit\nAbility: Defiant\nEVs: 60 HP / 196 Atk\nAdamant Nature\n- Iron Head",
+        );
+        let parsed = spreadlab_rs::showdown::parse_set(&split).unwrap();
+        assert_eq!(parsed.stat_points.hp, 8);
+        assert_eq!(parsed.stat_points.attack, 25);
+
+        let floette = normalize_showdown_set(
+            "Floette-Mega @ Floettite\nAbility: Fairy Aura\nTimid Nature\n- Acrobatics",
+        );
+        assert!(floette.starts_with("Mega Floette @ Floettite\n"));
+        let state = AppState::new(Arc::new(ChampionsData::load().unwrap()));
+        let with_stone = api_damage(
+            State(state.clone()),
+            Json(
+                from_value(json!({
+                    "attacker_set": "Floette-Mega @ Floettite\nAbility: Fairy Aura\nTimid Nature",
+                    "defender_set": "Kingambit\nAbility: Defiant\nAdamant Nature",
+                    "move_name": "Acrobatics",
+                    "move_times_affected": 0
+                }))
+                .unwrap(),
+            ),
+        )
+        .await
+        .unwrap()
+        .0;
+        let without_stone = api_damage(
+            State(state),
+            Json(
+                from_value(json!({
+                    "attacker_set": "Mega Floette\nAbility: Fairy Aura\nTimid Nature",
+                    "defender_set": "Kingambit\nAbility: Defiant\nAdamant Nature",
+                    "move_name": "Acrobatics",
+                    "move_times_affected": 0
+                }))
+                .unwrap(),
+            ),
+        )
+        .await
+        .unwrap()
+        .0;
+        assert!(
+            with_stone["summary"]["max_damage"].as_u64().unwrap() * 2
+                <= without_stone["summary"]["max_damage"].as_u64().unwrap() + 1,
+            "holding Floettite must keep Acrobatics at 55 BP instead of 110 BP"
+        );
     }
 }

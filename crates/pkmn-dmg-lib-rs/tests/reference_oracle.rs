@@ -1871,7 +1871,7 @@ fn update_case_json(input: &CalcInput) -> serde_json::Value {
             "protect": f.protect, "spikes": f.defender_side.spikes, "saltCure": f.defender_side.salt_cure,
             "aquaRing": f.defender_aqua_ring, "ingrain": f.ingrain, "leechSeed": f.defender_leech_seed,
             "nightmare": f.defender_nightmare, "curse": f.defender_curse, "binding": f.defender_binding,
-            "seaOfFire": f.defender_sea_of_fire,
+            "seaOfFire": f.defender_sea_of_fire, "flashFireBoost": f.flash_fire_boost,
         }
     } })
 }
@@ -2196,4 +2196,78 @@ fn upstream_update_residuals_match_javascript() {
         }
     }
     assert_update_cases(cases, true);
+}
+
+#[test]
+fn upstream_update_reg_m_d_mechanics_match_javascript() {
+    use damage_calc::{Ability, Item, StatusCondition};
+    let mut cases = Vec::new();
+    for status in [
+        StatusCondition::Healthy,
+        StatusCondition::Poisoned,
+        StatusCondition::BadlyPoisoned,
+    ] {
+        for move_name in ["Body Slam", "Facade", "Flamethrower"] {
+            let mut c = update_case(move_name);
+            c.attacker.ability = Ability::ToxicBoost;
+            c.attacker.status = status;
+            cases.push(c);
+        }
+    }
+    for boost in [-1, 0, 5, 6] {
+        let mut c = update_case("Dragon Pulse");
+        c.attacker.ability = Ability::SpecialOrder;
+        c.attacker.boosts.special_attack = boost;
+        cases.push(c);
+    }
+    for active in [false, true] {
+        for move_name in ["Body Slam", "Gyro Ball", "Electro Ball", "Flamethrower"] {
+            let mut c = update_case(move_name);
+            c.attacker.ability = Ability::SlowStart;
+            c.attacker.ability_on = active;
+            cases.push(c);
+        }
+    }
+    for ability in [Ability::None, Ability::FlashFire, Ability::WaterCompaction] {
+        for ability_on in [false, true] {
+            for ff_boost in [false, true] {
+                for move_name in ["Flamethrower", "Earth Power"] {
+                    let mut c = update_case(move_name);
+                    c.attacker.ability = ability;
+                    c.attacker.ability_on = ability_on;
+                    c.field.flash_fire_boost = ff_boost;
+                    cases.push(c);
+                }
+            }
+        }
+    }
+    for (defender_name, item) in [
+        ("Heatran", Item::Heatranite),
+        ("Heatran", Item::Leftovers),
+        ("Tatsugiri-Curly", Item::Tatsugirinite),
+        ("Tatsugiri-Droopy", Item::Tatsugirinite),
+        ("Tatsugiri-Stretchy", Item::Tatsugirinite),
+        ("Latias", Item::Latiasite),
+        ("Latios", Item::Latiosite),
+        ("Pikachu", Item::Heatranite),
+    ] {
+        let mut c = update_case("Knock Off");
+        c.defender.name = defender_name.to_owned();
+        c.defender.item = item;
+        cases.push(c);
+    }
+    for move_name in [
+        "Luster Purge",
+        "Mist Ball",
+        "Crush Grip",
+        "Magma Storm",
+        "Thunder Cage",
+        "Dragon Energy",
+    ] {
+        let mut c = update_case(move_name);
+        c.attacker.current_hp = Some(100);
+        c.defender.current_hp = Some(100);
+        cases.push(c);
+    }
+    assert_update_cases(cases, false);
 }

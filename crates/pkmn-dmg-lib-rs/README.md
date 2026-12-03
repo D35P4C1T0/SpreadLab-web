@@ -10,9 +10,9 @@ especially integer floors, Game Freak rounding, and modifier chaining.
 
 ## Status
 
-**Updated to the pinned VGC 2026 Champions Regulation M-C normal-dex
+**Updated to the pinned VGC 2026 Champions Regulation M-D normal-dex
 calculator.** The reference baseline is upstream commit
-`1369b359b85f0a6343df006acde92cc4a7d07805`.
+`3c31b622c229ff1db7dabe328bf51ef955f9ddcd`.
 
 The suite executes the pinned JavaScript engine and compares more than 18,000
 generated partitions covering every active move, bundled set, ability and item

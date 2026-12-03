@@ -37,6 +37,53 @@ impl SpreadSearch {
     }
 }
 
+pub fn count_spreads(search: SpreadSearch) -> u64 {
+    let max_total = usize::from(search.max_total.min(MAX_TOTAL_STAT_POINTS));
+    let stats = [
+        search.locked.hp,
+        search.locked.attack,
+        search.locked.defense,
+        search.locked.special_attack,
+        search.locked.special_defense,
+        search.locked.speed,
+    ];
+    let mut ways = vec![0u64; max_total + 1];
+    ways[0] = 1;
+    for locked in stats {
+        let mut next = vec![0u64; max_total + 1];
+        let (low, high) = match locked {
+            Some(value) => {
+                let capped = usize::from(value.min(MAX_STAT_POINTS));
+                (capped, capped)
+            }
+            None => (0, usize::from(MAX_STAT_POINTS)),
+        };
+        for (total, &count) in ways.iter().enumerate() {
+            if count == 0 {
+                continue;
+            }
+            for add in low..=high {
+                if total + add > max_total {
+                    break;
+                }
+                next[total + add] = next[total + add].saturating_add(count);
+            }
+        }
+        ways = next;
+    }
+    match search.exact_total {
+        Some(exact) => {
+            let exact = usize::from(exact);
+            if exact <= max_total {
+                ways[exact]
+            } else {
+                0
+            }
+        }
+        None => ways.into_iter().fold(0u64, u64::saturating_add),
+    }
+}
+
 pub fn generate_spreads(search: SpreadSearch) -> Vec<StatPoints> {
     let max_total = search.max_total.min(MAX_TOTAL_STAT_POINTS);
     let hp_values = values(search.locked.hp);
@@ -105,9 +152,16 @@ mod tests {
             },
         };
         let spreads = generate_spreads(search);
+        assert_eq!(count_spreads(search), spreads.len() as u64);
         assert!(spreads.contains(&StatPoints::new(0, 32, 2, 0, 0, 32)));
         assert!(spreads
             .iter()
             .all(|spread| spread.total() == MAX_TOTAL_STAT_POINTS));
+    }
+
+    #[test]
+    fn count_spreads_matches_unconstrained_without_allocating_spreads() {
+        assert!(count_spreads(SpreadSearch::all_legal()) > 10_000_000);
+        assert!(count_spreads(SpreadSearch::full_spend()) > 1_000_000);
     }
 }

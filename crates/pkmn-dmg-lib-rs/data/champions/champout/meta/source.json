@@ -10,27 +10,27 @@
     {
       "path": "raw/personal.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/masterdata/personal.json",
-      "sha256": "5ab5444e4e08cc692c1c309dc0c113e8ba63e23187f9f6331cc4505db3ab96a7"
+      "sha256": "c78b3fe3a00a44ff848add0f19a3883c136da8943c0f47d102112ca159098a02"
     },
     {
       "path": "raw/waza.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/masterdata/waza.json",
-      "sha256": "f6bfc143b78410ead2d69bebf52dff7ddbed9bb08bfaf7fd0ca2d28f21838ffa"
+      "sha256": "60de666c5bfe80d2a8f72171d81594d3e039183b05b586c5062493ba6bef8ce6"
     },
     {
       "path": "raw/waza_learn.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/masterdata/waza_learn.json",
-      "sha256": "fa40af93a85ad57b7308332e498437bed35be42c526a237b02f0af314e766b1a"
+      "sha256": "421110459f2f921a8e4d515f978d0aa1501d2bf48220a8945c1fdd057e16ddc8"
     },
     {
       "path": "raw/wazaname.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/rom-txt/usa/wazaname.json",
-      "sha256": "033353da2891bf9ac3d1e7883df3c6749a161aeb22dae7857de32b40c3fd4a3c"
+      "sha256": "f0e79ed8c69cea0022fd92b91d6efb52b314ac75260828441cdb77d60cfc63b7"
     },
     {
       "path": "raw/wazainfo_syn.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/rom-txt/usa/wazainfo_syn.json",
-      "sha256": "bf2f6247a7b159f5c959709a43408462b3d25abf22046c46ff515a47d2e488fc"
+      "sha256": "8cc02fd06bf0fccbae2a11220f20994f92cae0fa2dde59126e2d0b6394167c06"
     },
     {
       "path": "raw/monsname_syn.json",
@@ -40,17 +40,17 @@
     {
       "path": "raw/zkn_form_syn.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/rom-txt/usa/zkn_form_syn.json",
-      "sha256": "f5aee898684e0ef87b167af6c66f1d6f75d2131bed68711d27cedac1f480100c"
+      "sha256": "41232600ac730d6cd0ac7f5895a8b1f7d92519989a1821e25ffb64cbf2601cd3"
     },
     {
       "path": "raw/tokusei.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/rom-txt/usa/tokusei.json",
-      "sha256": "49d306f1459604648b92f4997b203a4bc656670e1e21080bca3e009b8b0926dd"
+      "sha256": "f6232a5457d3725fe8c075a32a46f66ade2e49ff4a049646b3c44ef318539e12"
     },
     {
       "path": "raw/tokuseiinfo_syn.json",
       "url": "https://raw.githubusercontent.com/projectpokemon/champout/main/rom-txt/usa/tokuseiinfo_syn.json",
-      "sha256": "c34916fbc3be357146b3dda25aaf09a53523ebf76de159b205587c5100159813"
+      "sha256": "992410a3a56be9c101f4d868b2068b20d6a208611663d9ad63e2b65582426dbf"
     }
   ]
 }

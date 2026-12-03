@@ -185,6 +185,8 @@ pub struct FieldRequest {
     #[serde(default)]
     pub defender_sea_of_fire: bool,
     #[serde(default)]
+    pub flash_fire_boost: bool,
+    #[serde(default)]
     pub defender_stealth_rock: bool,
     #[serde(default)]
     pub defender_salt_cure: bool,
@@ -365,7 +367,7 @@ pub fn load_metadata() -> Result<MetadataResponse, ApiError> {
     let data = ChampionsData::load()?;
     let mut response = MetadataResponse {
         species: data.species_names().map(str::to_owned).collect(),
-        regulation: data.regulation_m_c_names().map(str::to_owned).collect(),
+        regulation: data.regulation_m_d_names().map(str::to_owned).collect(),
         items: data.item_names().map(str::to_owned).collect(),
         abilities: data.ability_names().map(str::to_owned).collect(),
         moves: data.move_names().map(str::to_owned).collect(),
@@ -639,6 +641,7 @@ impl FieldRequest {
             defender_curse: self.defender_curse,
             defender_binding: self.defender_binding,
             defender_sea_of_fire: self.defender_sea_of_fire,
+            flash_fire_boost: self.flash_fire_boost,
 
             defender_side: SideConditions {
                 reflect: self.defender_reflect,

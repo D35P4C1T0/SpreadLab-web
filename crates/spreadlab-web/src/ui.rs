@@ -150,9 +150,9 @@ fn render_shell(title: &str, body: String) -> String {
         <link rel="preload" href="/api/species-abilities" r#as="fetch" crossorigin="anonymous"/>
         <link rel="preload" href="/api/species-types" r#as="fetch" crossorigin="anonymous"/>
         <link rel="preload" href="/api/move-types" r#as="fetch" crossorigin="anonymous"/>
-        <script defer src="/assets/setdex_ncp-g10.js?v=1369b359"></script>
+        <script defer src="/assets/setdex_ncp-g10.js?v=3c31b622"></script>
         <script defer src="/assets/common-sets.js?v=202608-mb"></script>
-        <script defer src="/assets/app.js?v=20261005-9"></script>
+        <script defer src="/assets/app.js?v=20261203-1"></script>
             </head>
             <body inner_html=body></body>
         </html>
@@ -168,7 +168,7 @@ fn topbar(mode: Mode) -> String {
   <div class="brand">
     <div class="brand-mark"><img src="/api/item-sprite/Energy%20Root" alt="SpreadLab"/></div>
     <strong>SpreadLab</strong>
-                <span>Champions · Reg M-C</span>
+                <span>Champions · Reg M-D</span>
   </div>
   <nav class="mode-tabs" aria-label="Calculator mode">
     <a class="{defensive}" href="/survive">Defensive Calculator</a>
@@ -188,7 +188,7 @@ fn sidebar() -> String {
     <button type="button" data-open-dialog="metagame" title="Metagame presets"><span class="nav-icon" aria-hidden="true">{metagame_icon}</span><span>Metagame</span></button>
     <button type="button" data-open-dialog="guides" title="Guides"><span class="nav-icon" aria-hidden="true">{guides_icon}</span><span>Guides</span></button>
   </nav>
-  <small><a class="version-link" href="https://github.com/D35P4C1T0/SpreadLab-web" target="_blank" rel="noopener noreferrer" aria-label="SpreadLab source code on GitHub"><span class="sidebar-context">SpreadLab </span>v{version}</a><span class="sidebar-context"><br/>Champions · Reg M-C</span></small>
+  <small><a class="version-link" href="https://github.com/D35P4C1T0/SpreadLab-web" target="_blank" rel="noopener noreferrer" aria-label="SpreadLab source code on GitHub"><span class="sidebar-context">SpreadLab </span>v{version}</a><span class="sidebar-context"><br/>Champions · Reg M-D</span></small>
 </aside>
 <dialog id="shell-dialog" aria-labelledby="shell-dialog-title">
   <div class="dialog-heading"><h2 id="shell-dialog-title"></h2><button type="button" data-close-dialog aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>

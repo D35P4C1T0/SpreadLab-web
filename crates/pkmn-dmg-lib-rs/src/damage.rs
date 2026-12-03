@@ -1,5 +1,5 @@
 use crate::data::items::{
-    drive_type, item_boost_type, locked_item_for_species, memory_type, natural_gift,
+    can_mega, drive_type, item_boost_type, locked_item_for_species, memory_type, natural_gift,
 };
 use crate::data::type_chart::move_effectiveness;
 use crate::mechanics::modifiers::{
@@ -646,6 +646,7 @@ fn calculate_champions_single_hit(
         &move_,
         &attacker,
         &defender,
+        def_ability,
         &field,
         base_power,
         ate_ize_boosted,
@@ -723,6 +724,8 @@ fn calculate_champions_single_hit(
     let at_mods = calc_attack_mods(
         &move_,
         &attacker,
+        attacker_current_hp,
+        attacker_max_hp,
         attacker_highest_stat,
         def_ability,
         &field,
@@ -846,11 +849,7 @@ fn calculate_champions_single_hit(
         if quartered_by_protect {
             damage = apply_mod(damage, 0x0400);
         }
-        damage = damage.max(1);
-        if damage > 65535 {
-            damage %= 65536;
-        }
-        rolls.push(damage as u16);
+        rolls.push(damage.clamp(0, i32::from(u16::MAX)) as u16);
     }
     rolls.sort_unstable();
 
@@ -1398,6 +1397,7 @@ fn cannot_trace(ability: Ability) -> bool {
         Ability::AsOne
             | Ability::BattleBond
             | Ability::Comatose
+            | Ability::Commander
             | Ability::Disguise
             | Ability::FlowerGift
             | Ability::Forecast
@@ -1588,6 +1588,9 @@ fn check_sword_shield(pokemon: &mut Pokemon, modifiers: &mut Vec<ModifierBreakdo
     } else if pokemon.ability == Ability::DauntlessShield {
         boost_stat(pokemon, Stat::Defense, 1);
         modifiers.push(ModifierBreakdown::new("Dauntless Shield", 0));
+    } else if pokemon.ability == Ability::SpecialOrder {
+        boost_stat(pokemon, Stat::SpecialAttack, 1);
+        modifiers.push(ModifierBreakdown::new("Special Order", 0));
     }
 }
 
@@ -1851,10 +1854,10 @@ fn apply_move_metadata_defaults(move_: &mut Move) {
 }
 
 fn apply_hit_count_defaults(move_: &mut Move, attacker_ability: Ability) {
-    if attacker_ability == Ability::SkillLink && move_.hits <= 1 {
-        if move_.name == "Population Bomb" {
+    if attacker_ability == Ability::SkillLink {
+        if move_.name == "Population Bomb" && move_.hits <= 1 {
             move_.hits = 10;
-        } else if is_skill_link_move(&move_.name) {
+        } else if is_skill_link_move(&move_.name) && move_.hits <= 2 {
             move_.hits = 5;
         }
     }
@@ -1893,7 +1896,9 @@ fn is_skill_link_move(name: &str) -> bool {
             | "Icicle Spear"
             | "Pin Missile"
             | "Rock Blast"
+            | "Scale Shot"
             | "Tail Slap"
+            | "Water Shuriken"
     )
 }
 
@@ -1932,6 +1937,7 @@ fn is_champions_spread_move(name: &str) -> bool {
             | "Burning Jealousy"
             | "Mortal Spin"
             | "Matcha Gotcha"
+            | "Dragon Energy"
     )
 }
 
@@ -2033,10 +2039,7 @@ fn is_immune(
         || (move_.type_ == PokemonType::Water
             && matches!(
                 def_ability,
-                Ability::DrySkin
-                    | Ability::StormDrain
-                    | Ability::WaterAbsorb
-                    | Ability::WaterBubble
+                Ability::DrySkin | Ability::StormDrain | Ability::WaterAbsorb
             ))
         || (move_.type_ == PokemonType::Electric
             && matches!(
@@ -2495,20 +2498,6 @@ pub(super) fn push_mod(
     breakdown.push(ModifierBreakdown::new(label, modifier));
 }
 
-pub(super) fn is_half_hp(pokemon: &Pokemon) -> bool {
-    match (pokemon.current_hp, pokemon.max_hp_override) {
-        (Some(cur), Some(max)) => cur <= max / 2,
-        _ => false,
-    }
-}
-
-pub(super) fn is_third_hp(pokemon: &Pokemon) -> bool {
-    match (pokemon.current_hp, pokemon.max_hp_override) {
-        (Some(cur), Some(max)) => cur <= max / 3,
-        _ => false,
-    }
-}
-
 pub(super) fn count_positive_boosts(boosts: crate::types::Boosts) -> u16 {
     [
         boosts.attack,
@@ -2568,6 +2557,8 @@ fn final_speed(
     }
     if pokemon.ability == Ability::QuickFeet && pokemon.status != StatusCondition::Healthy {
         speed_mods.push(MOD_1_5);
+    } else if pokemon.ability == Ability::SlowStart {
+        speed_mods.push(MOD_HALF);
     }
     if !speed_mods.is_empty() {
         speed = apply_mod(speed, chain_mods(&speed_mods));
@@ -2596,7 +2587,7 @@ pub(super) fn cant_remove_item(item: Item, species: &str) -> bool {
     if matches!(item, Item::None | Item::KlutzSuppressed) {
         return true;
     }
-    if locked_item_for_species(species) == Some(item) {
+    if can_mega(item, species) || locked_item_for_species(species) == Some(item) {
         return true;
     }
     if species == "Arceus" && item_boost_type(item).is_some() {
